@@ -27,6 +27,6 @@
 - Webassebly on PlatON
 - Concurrent BFT
 - Probability POS
-- Security Multi-Party Computation
+- Secure Multi-Party Computation
 - Verifiable computation
 - RELOAD overlay network
