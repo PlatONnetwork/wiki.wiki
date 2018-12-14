@@ -1,7 +1,6 @@
 > PlatON不是一个狭义的区块链平台，PlatON更应该认为是大规模计算网络，一个基于密码学算法构建的Trustless计算基础设施。
 
 ![architecture](https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/architecture-cn.png)
-<img src="https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/architecture-cn.png" width="80%" height="80%" div align=center/>
 
 ### 区块链的挑战
 ["不可能三角"](https://github.com/ethereum/wiki/wiki/Sharding-FAQs) 提出了区块链的三个核心问题：可扩展性、去中心化和安全性。另外随着Google、Facebook、万豪酒店等公司数据“泄露门”的发生，以及欧盟《一般数据保护条例》（GDPR）的实施，隐私问题也日益成为区块链的第四个重要问题。从目前现状看，当人们谈论到区块链的大规模应用时，核心还是关注两个问题：可扩展性和隐私性。
@@ -16,7 +15,7 @@
 **隐私计算**。PlatON通过叠加同态加密（HE）和安全多方计算（MPC），实现真正的隐私计算，保证输入数据以及计算逻辑本身的隐私。与依赖第三方制造商提供的可信硬件或TEE（例如SGX）进行计算完整性的可信计算相比，PlatON 上的Trustless 计算仅依赖于可证伪的密码学假设，从而在其生命周期内提供前所未有的私有数据安全性，不存在信任边界。
 ## PlatON的基本概念
 ### 节点
-<img src="https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/nodes-cn.png" width="80%" height="80%" div align=center/>
+![nodes](https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/nodes-cn.png)
 
 PlatON 将交易执行跟区块链共识解耦，在链下构建可扩展Trustless 计算网络。因此，PlatON中的节点主要有以下几类：
 
@@ -26,9 +25,9 @@ PlatON 将交易执行跟区块链共识解耦，在链下构建可扩展Trustle
 
 **共识节点**负责执行交易并把交易数据打包成区块。在Giskard 共识协议中，共识节点基于VRF和概率分布随机产生，并通过并行BFT 协议达成共识。
 
-**计算节点**是PlatON独创性地引入到区块链生态中的一类节点。计算节点是Trutless计算网络的根基，主要提供算力，在链下执行复杂合约，并使用VC算法生成计算证明，供链上节点进行快速验证。
+**计算节点**是PlatON独创性地引入到区块链生态中的一类节点。计算节点是Trustless计算网络的根基，主要提供算力，在链下执行复杂合约，并使用VC算法生成计算证明，供链上节点进行快速验证。
 
-**数据节点**是Trutless计算网络的另外一个重要组成。基于同态加密（HE）和安全多方计算（MPC），数据节点可在保证隐私的情况下将本地数据输入到计算网络。
+**数据节点**是Trustless计算网络的另外一个重要组成。基于同态加密（HE）和安全多方计算（MPC），数据节点可在保证隐私的情况下将本地数据输入到计算网络。
 
 ### 账户
 相比账户模型，UTXO不支持智能合约，而很多的DAG项目也在积极探索智能合约，但是还没有成熟稳定的解决方案，因此PlatON选择成熟稳定支持智能合约的账户模型。PlatON中，每个账户都有一个与之关联的状态(state)和一个20字节的地址(address)。账户分为两类：
@@ -39,7 +38,7 @@ PlatON 将交易执行跟区块链共识解耦，在链下构建可扩展Trustle
 ### 智能合约
 从技术角度看，PlatON计算网络本质上是一个去中心化的FaaS平台，相应地，智能合约可以认为就是FaaS上的function。PlatON中的智能合约分为三类。
 
-<img src="https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/contracts-cn.png" width="80%" height="80%" div align=center/>
+![contracts](https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/contracts-cn.png)
 
 **普通合约**支持高级语言开发，编译成wasm执行。触发普通合约的交易由共识节点打包，全网节点重复执行验证。普通合约的状态保存在公共账本中。
 
