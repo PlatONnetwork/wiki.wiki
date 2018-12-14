@@ -3,7 +3,7 @@
 
 ## 单节点环境
 
-1.从[这里](http://192.168.9.66/PlatON/platon-go/tags)下载对应平台的公私钥对生成工具`ethkey`。
+1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/v0.1.0)下载对应平台的公私钥对生成工具`ethkey`。
 
 2.运行公私钥对生成工具`ethkey`生成节点ID。
 
