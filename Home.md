@@ -1,5 +1,5 @@
 # Welcome to the PlatON Wiki
-
+\frac{d}{dx}e^{ax}=ae^{ax}\quad \sum_{i=1}^{n}{(X_i - \overline{X})^2}
 > The wiki covering all things related to PlatON
 
 This is the community maintained wiki covering all sorts of information on the high-efficiency trustless computing network built by the PlatON Foundation.
