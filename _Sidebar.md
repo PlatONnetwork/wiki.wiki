@@ -2,7 +2,7 @@
 - [Home](https://github.com/PlatONnetwork/wiki/wiki/)
 - Whitepaper
 - [Introduction](https://github.com/PlatONnetwork/wiki/wiki/[English]Introduction)
-- [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[English]getting-started)
+- [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]快速指南)
 - [Releases](https://github.com/PlatONnetwork/wiki/wiki/Releases)
 - [FAQs](https://github.com/PlatONnetwork/wiki/wiki/FAQs)
 
