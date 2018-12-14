@@ -28,5 +28,5 @@
 - Concurrent BFT
 - Probability POS
 - Secure Multi-Party Computation
-- Verifiable computation
+- Verifiable Computation
 - RELOAD overlay network
