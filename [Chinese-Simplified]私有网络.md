@@ -1,5 +1,5 @@
 如果你不能或不想连接到外部网络，也可以选择搭建自己的私有网络。
-设置前确保已经按照[PlatON安装指南](installation-instructions)安装好PlatON。Ubuntu环境下节点文件保存在 `~/platon-node` 目录，Windows环境下节点文件保存在 `D:\platon-node` 目录。
+设置前确保已经按照[PlatON安装指南]([Chinese-Simplified]安装指南)安装好PlatON。Ubuntu环境下节点文件保存在 `~/platon-node` 目录，Windows环境下节点文件保存在 `D:\platon-node` 目录。
 
 ## 单节点环境
 
