@@ -2,7 +2,7 @@
 
 > An introductory paper to PlatON.
 
-# Summary
+## Summary
 
 The scalability issue of blockchain is intrinsic to the consensus algorithm that it relies on to validate transaction or computation in a trustless way. The more nodes participate in replicating a single computation, the more confidence is bestowed on the correctness of the results. However, the time to consensus and resources committed on the work increase drastically with the number of nodes prohibiting blockchain being adopted in a large scale. The flipside is consensus is not the essence of blockchain’s appeal but the trustless feature which can be attained cryptographically. 
 
