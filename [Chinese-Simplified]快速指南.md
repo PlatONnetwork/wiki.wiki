@@ -1,7 +1,7 @@
 > 快速安装、搭建、测试PlatON网络
 
 ## 安装PlatON
-PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装指南请参考[PlatON安装指南](installation-instructions)。
+PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装指南请参考[PlatON安装指南]([Chinese Simplified]安装指南)。
 
 ## 创建一个PlatON账户
 我们可以利用platon程序方便的创建一个账户。当然通常我们建议用户使用`platon`控制台交互来创建，以下方法是为了在生成私有网络创世块之前生成一个账户以便收`pre-fund`。为了做到这点，现在创建一个目录platon-node，用于将节点信息保存在该目录下。进入目录，开始生成第一个钱包账户。
@@ -24,7 +24,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 贝莱世界测试网络将在2018年12月底上线，敬请期待。
 
 ### 搭建私有网络
-如果限制于网络条件不能连接到外部网络，或者希望在本地测试验证PlatON，可[搭建私有网络](create-private-network)。
+如果限制于网络条件不能连接到外部网络，或者希望在本地测试验证PlatON，可[搭建私有网络]([Chinese Simplified]私有网络)。
 
 ### 连接到节点
 
