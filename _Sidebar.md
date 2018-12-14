@@ -1,8 +1,8 @@
 **Basics**
 - [Home](https://github.com/PlatONnetwork/wiki/wiki/)
 - Whitepaper
-- [Introduction](https://github.com/PlatONnetwork/wiki/wiki/introduction)
-- [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/getting-started)
+- [Introduction](https://github.com/PlatONnetwork/wiki/wiki/[English]Introduction)
+- [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[English]getting-started)
 - [Releases](https://github.com/PlatONnetwork/wiki/wiki/Releases)
 - [FAQs](https://github.com/PlatONnetwork/wiki/wiki/FAQs)
 
