@@ -1,6 +1,6 @@
 **Basics**
 - [Home](https://github.com/PlatONnetwork/wiki/wiki/)
-- Whitepaper
+- Whitepaper([https://github.com/PlatONnetwork/wiki/wiki/English]Whitepaper)
 - [Introduction](https://github.com/PlatONnetwork/wiki/wiki/[English]Introduction)
 - [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]快速指南)
 - [Installation Instructions](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]安装指南)
