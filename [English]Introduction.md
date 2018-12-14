@@ -1,6 +1,6 @@
 > PlatON is more than a blockchain platform. PlatON should be considered as a large-scale computing network, and a trustless computing infrastructure built on cryptographic algorithms.
 
-<img src="https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/architecture-en.png" width="80%" height="80%" div align=center/>
+![architecture](https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/architecture-en.png)
 
 ### Challenges of Blockchain
 ["The Scalability Trilemma"](https://github.com/ethereum/wiki/wiki/Sharding-FAQs) raises three core issues of blockchain: scalability, decentralization, and security. In addition, with the occurrence of data leak scandals of companies such as Google, Facebook, and Marriott, and the EU General Data Protection Regulation (GDPR) taking effect, privacy issues are increasingly becoming a fourth important issue of blockchains. In fact, when people now talk about large-scale applications of the blockchain the problems of scalability and privacy are at the heart of the discussion.
@@ -16,7 +16,7 @@
 
 ## PlatON Basic Concepts
 ### Nodes
-<img src="https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/nodes-en.png" width="80%" height="80%" div align=center/>
+![nodes](https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/nodes-en.png)
 
 PlatON decouples transaction execution from blockchain consensus and builds a scalable trustless computing network off the chain. Therefore, the nodes in PlatON mainly are of the following categories:
 
@@ -39,8 +39,7 @@ Compared to the account model, UTXO does not support smart contracts, and many D
 
 ### Smart Contracts
 From a technical point of view, the PlatON computing network is essentially a decentralized FaaS platform. Correspondingly, smart contracts can be thought of as FaaS functions. The smart contracts in PlatON fall into three categories.
-
-<img src="https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/contracts-en.png" width="80%" height="80%" div align=center/>
+![contracts](https://raw.githubusercontent.com/wiki/PlatONnetwork/wiki/contracts-en.png)
 
 **Basic Contracts** support high-level language development and compiles to executable Wasm. Transactions that trigger basic contracts are packaged by the consensus nodes, and the nodes in the entire network repeat the verification. The statuses of the basic contracts are saved to the public ledger.
 
@@ -51,7 +50,7 @@ From a technical point of view, the PlatON computing network is essentially a de
 ## Consensus in PlatON
 In blockchain, decentralization of block production can be quantified as the number of block producers. Scalability can be quantified as the number of transactions per unit of time that the system can process. Safety can be quantified as the cost of mounting a Byzantine attack that affects liveness or transaction ordering. Considering the trade-offs between these quantitative indicators, PlatON's Giskard consensus finally decided on combining the PoS and BFT mechanisms.
 
-**PPoS (PoS based on probability distribution)**, in fact, all PoS systems have trade-offs between the number of consensus nodes and performance. DPoS is biased towards fewer consensus nodes in exchange for higher performance. Algorand uses a random method to select consensus nodes across the network, but can only run on strongly synchronous networks. These are two typical extreme methods. PlatON adopts a compromise approach. Any Energon holder can participate in the consensus node through stoking. Other Energon holders continue to vote through stoking to maintain a small list of dynamic consensus node candidates, and randomly select candidates from the list using VRF and probability distribution. This method narrows the selection of consensus nodes and effectively avoids the problem of over-centralization.
+**PPoS (PoS based on probability distribution)**, in fact, all PoS systems have trade-offs between the number of consensus nodes and performance. DPoS is biased towards fewer consensus nodes in exchange for higher performance. Algorand uses a random method to select consensus nodes across the network, but can only run on strongly synchronous networks. These are two typical extreme methods. PlatON adopts a compromise approach. Any Energon holder can participate in the consensus node through staking. Other Energon holders continue to vote through staking to maintain a small list of dynamic consensus node candidates, and randomly select candidates from the list using VRF and probability distribution. This method narrows the selection of consensus nodes and effectively avoids the problem of over-centralization.
 
 ## PlatON Computational Ecosystem
 Computing power and data are necessary for computation. PlatON naturally forms a computing power and data trading market, constituting a complete computing ecology.
