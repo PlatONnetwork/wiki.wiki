@@ -1,0 +1,132 @@
+PlatON支持不同的运行环境。
++ Linux/Unix环境安装
+  - [Ubuntu](#install-for-ubuntu)
+  - Arch
+  - FreeBSD
++ [Windows环境安装](#install-for-windows)
++ Docker环境运行
+
+## <a name="install-for-ubuntu"></a>Ubuntu安装
+Ubuntu运行环境需要符合以下条件：
+- 系统版本：`Ubuntu 16.04.1 LTS`
+- go语言开发包：`go(1.7+)`
+
+先检查是否安装 go 语言开发包
+```
+$ go version
+```
+如果提示为空表示没有安装，执行安装程序
+```
+$ sudo apt-get install golang
+```
+验证 `golang` 是否安装成功
+```
+$ go version
+go version go1.6.2 linux/amd64
+```
+如果go版本低于1.7，执行`sudo apt-get upgrade golang` 命令进行升级。
+
+### 官方二进制下载安装
+所有版本的PlatON都已构建，可从[这里](http://192.168.9.66/PlatON/platon-go/tags)下载。下载后无需安装即可使用。
+
+### PPA安装
+待补充。
+
+### 源码编译安装
+Ubuntu编译环境需要符合以下条件：
+- 系统版本：`Ubuntu 16.04.1 LTS`
+- 编译器：`gcc(4.8.0+)`
+- go语言开发包：`go(1.7+)`
+
+PlatON编译安装过程如下：
+
+1.升级gcc
+```
+$ gcc --version
+```
+如果gcc版本低于4.8.0，需要升级gcc
+```
+$ sudo apt-get update
+$ sudo apt-get upgrade gcc
+```
+
+2.从官方源码库克隆 `platon` 源代码
+```
+$ git clone git@192.168.9.66:PlatON/platon-go.git
+```
+
+4.执行如下命令编译生成 `platon` 可执行文件
+
+```shell
+$ cd platon-go
+$ find ./build -name "*.sh" -exec chmod u+x {} \;
+$ make all
+```
+生成的 `platon 程序` 可在 platon-go/build/bin 下找到。
+
+## <a name="install-for-windows"></a>Windows安装
+Windows运行环境需要符合以下条件：
+- go语言开发包：`go(1.7+)`
+- mingw：`mingw（V6.0.0）`
+
+用管理员权限打开命令提示符使用Chocolatey安装golang和mingw,如果你还没有chocolatey，可以按照[chocolatey](https://chocolatey.org)上的说明进行安装。
+
+```
+C:\Windows\system32> choco install golang
+C:\Windows\system32> choco install mingw
+```
+利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。安装完之后请确保已安装的Go版本为1.7（或更高版本）。
+
+### 官方二进制下载安装
+所有版本的PlatON都已构建，可从[这里](http://192.168.9.66/PlatON/platon-go/tags)下载。下载后无需安装即可使用。
+
+### Chocolatey安装
+待补充。
+
+### 源码编译安装
+Windows编译环境需要符合以下条件：
+- git：`2.19.1`
+- go语言开发包：`go(1.11.1+)`
+- mingw：`mingw（V6.0.0）`
+
+编译过程如下:
+
+1.我们使用chocolatey包管理器来安装所需的构建工具。如果你还没有chocolatey，可以按照[chocolatey](https://chocolatey.org)上的说明进行安装。
+
+2.用管理员权限打开命令提示符并安装git：
+```
+C:\Windows\system32> choco install git
+```
+利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。安装完之后请确保已安装的Go版本为1.7（或更高版本）。
+
+3.设置Go工作区目录布局
+
+以下步骤不需要管理员权限，请打开新的命令提示符。如果你的Go工作区目录为 *%USERPROFILE%* 请直接跳到第4步。
+```
+C:\Users\PlatON> set "GOPATH=%USERPROFILE%"
+C:\Users\PlatON> set "Path=%USERPROFILE%\bin;%Path%"
+C:\Users\PlatON> setx GOPATH "%GOPATH%"
+C:\Users\PlatON> setx Path "%Path%"
+```
+
+如果在以上命令中，收到以下消息：
+```
+WARNING: The data being saved is truncated to 1024 characters.
+```
+
+那意味着setx命令将失败，并且继续将截断Path/GOPATH。如果发生这种情况，最好中止，并在Path中腾出更多空间尝试之后再试。
+
+4.获取platon源代码
+```
+C:\Users\PlatON> git clone git@192.168.9.66:PlatON/platon-go.git
+C:\Users\PlatON> cd platon-go
+```
+
+5.开始构建
+
+编译platon的命令是：
+```
+C:\Users\PlatON\platon-go> go install -v ./cmd/platon
+```
+
+生成的 `platon 可执行文件` 在 %GOPATH%\bin 下可找到。
