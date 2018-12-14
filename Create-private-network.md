@@ -1,0 +1,209 @@
+如果你不能或不想连接到外部网络，也可以选择搭建自己的私有网络。
+设置前确保已经按照[PlatON安装指南](installation-instructions)安装好PlatON。Ubuntu环境下节点文件保存在 `~/platon-node` 目录，Windows环境下节点文件保存在 `D:\platon-node` 目录。
+
+## 单节点环境
+
+1.从[这里](http://192.168.9.66/PlatON/platon-go/tags)下载对应平台的公私钥对生成工具`ethkey`。
+
+2.运行公私钥对生成工具`ethkey`生成节点ID。
+
+- Windows命令行：
+```
+C:\Users\xxx>./ethkey genkeypair
+Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
+PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
+PublicKey :  8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
+```
+
+- Ubuntu命令行：
+```
+$ chmod u+x ethkey
+$ ./ethkey genkeypair
+Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
+PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
+PublicKey :  8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
+```
+PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
+
+3.生成节点coinbase账户，以便成功启动节点，并可以为该账户打入一定的 pre-fund 资金
+- Windows命令行：
+```
+D:\platon-node> platon.exe --datadir .\data account new
+```
+
+- Ubuntu命令行：
+```
+$ pwd
+/home/platon/platon-node
+$ ./platon --datadir ./data account new
+```
+记下生成的**Account**
+
+4.复制以下创世文件保存到platon.json中，并存放在platon-node目录下，修改 `your-node-pubkey` 为生成的节点ID，使本地普通节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的Account。
+```
+{
+    "config": {
+    "chainId": 300,
+    "homesteadBlock": 1,
+    "eip150Block": 2,
+    "eip150Hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "eip155Block": 3,
+    "eip158Block": 3,
+    "byzantiumBlock": 4,
+    "cbft": {
+      "initialNodes": ["enode://your-node-pubkey@127.0.0.1:16789"]
+    }
+  },
+  "nonce": "0x0",
+  "timestamp": "0x5c074288",
+  "extraData": "0x00",
+  "gasLimit": "0x47b760",
+  "difficulty": "0x40000",
+  "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "alloc": {
+    "your-account-address": {
+      "balance": "999000000000000000000"
+    }
+  },
+  "number": "0x0",
+  "gasUsed": "0x0",
+  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+}
+```
+
+5.配置节点私钥文件
+
+- Windows命令行：
+```
+D:\platon-node> mkdir .\data\platon
+D:\platon-node> echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > .\data\platon\nodekey
+D:\platon-node> type .\data\platon\nodekey
+```
+
+- Ubuntu命令行：
+```
+$ pwd
+/home/platon/platon-node
+$ mkdir -p ./data/platon
+$ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./data/platon/nodekey
+$ cat ./data/platon/nodekey
+```
+
+6.利用创世文件执行以下命令初始化创世节点信息
+
+- Windows命令行：
+```
+D:\platon-node> platon.exe --datadir .\data init platon.json
+```
+
+- Ubuntu命令行：
+```
+$ ./platon --datadir ./data init platon.json
+```
+出现以下提示说明初始化创世节点完成。
+```
+Successfully wrote genesis state
+```
+
+7.启动节点
+
+- Windows命令行：
+```
+D:\platon-node> platon.exe --identity "platon" --datadir .\data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey ".\data\platon\nodekey"
+```
+
+- Ubuntu命令行：
+```
+$ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data/platon/nodekey"
+```
+
+***提示：***
+
+| 选项 | 描述 |
+| :------------ | :------------ |
+| --identity | 指定网络名称 |
+| --datadir  | 指定data目录路径 |
+| --rpcaddr  | 指定rpc服务器地址 |
+| --rpcport  | 指定rpc协议通信端口 |
+| --rpcapi   | 指定节点开放的rpcapi名称 |
+| --rpc      | 指定http-rpc通讯方式 |
+| --nodiscover | 不开启节点发现功能 |
+| --nodekey | 指定节点私钥文件保存路径 |
+
+此时在标准输出中出现 blockNumber 增长的日志记录，**表示共识成功，链成功启动，并成功出块**。
+
+至此我们就搭建好了一个拥有单节点的 PlatON 私有网络。网络名称为 `platon`， 网络 `ID` 为`300`，你可以在你的私有 `PlatON` 网络中像在公网一样的单节点中执行任何操作。
+
+8.后台不挂起运行
+一般情况下，platon 进程一直在前台进行，这样我们就不能进行其他操作了，并且如果中途退出该终端，程序将退出。
+
+Ubuntu下以nohup方式启动程序：
+```
+$ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data/platon/nodekey" &
+```
+当shell中提示nohup成功后再按下一次回车，确保不会因为误关闭终端引起的进程退出。
+
+
+## PlatON 集群环境
+`PlatON集群`是有多节点参与的网络环境，这里我们假设你已经可以构建一个PlatON单节点。并且，我们将构建的是两个节点组成的网络。等多的节点在操作流程上类似。
+
+为了在本地运行platon多节点，你要确保：
+- 每个节点实例拥有单独的data目录（--datadir）
+- 每个实例运行在不同的端口上，不管是platon还是rpc（--port and --rpcport ）
+- 节点必须知道对方的存在
+- ipc端口要么禁止，要么唯一
+
+1.指定两个节点的data目录分别为data0和data1。生成两个节点的coinbase账户。
+```
+$ ./platon --datadir ./data0 account new
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {9a568e649c3a9d43b7f565ff2c835a24934ba447}
+
+$ ./platon --datadir ./data1 account new
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
+```
+
+2.运行公私钥对生成工具生成两组节点ID，其中PublicKey为节点ID，PrivateKey为节点私钥。
+
+
+3.修改创世块文件platon.json。
+
+将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。其中`our-node-pubkey`为节点ID，端口为节点网络端口。
+将节点0的coinbase账户为集群网络的pre-fund账户，为其设定一定的余额：
+```
+……
+  "cbft": {
+  "initialNodes": [
+    "enode://your-node-pubkey0@127.0.0.1:16789",
+    "enode://your-node-pubkey1@127.0.0.1:16790"]
+  }
+……
+  "alloc": {
+    "9a568e649c3a9d43b7f565ff2c835a24934ba447": {
+      "balance": "999000000000000000000"
+    }
+  },
+……
+```
+
+4.配置两个节点的nodekey文件，文件内容为节点ID对应的私钥
+
+5.为节点0初始化创世块文件，拉起节点1
+```
+$ ./platon --datadir ./data0 init platon.json
+$ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data0/platon/nodekey"
+```
+
+6.拉起节点1
+```
+$ ./platon --datadir ./data1 init platon.json
+$ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data1/platon/nodekey"
+```
+
+7.当两个节点都提示共识成功，区块插入到链，则集群环境启动成功。
