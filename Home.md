@@ -2,7 +2,7 @@
 
 > The wiki covering all things related to PlatON
 
-This is the community maintained wiki covering all sorts of information on the hight-efficiency trustless computing network built by the PlatON Foundation.
+This is the community maintained wiki covering all sorts of information on the high-efficiency trustless computing network built by the PlatON Foundation.
 
 ## Getting started
 
@@ -21,7 +21,7 @@ For getting started guides, see here
 PlatON Clients and Tools include:
 - [Go PlatON](https://github.com//PlatONnetwork/PlatON-Go), fully working, Golang implementation of the PlatON protocol
 - [Java PlatON](https://github.com//PlatONnetwork/PlatON-Java), Java implementation of the PlatON protocol
-- [Private Contract Compiler], the Compiler for private contract based on security multi-party computation
+- [Private Contract Compiler], the Compiler for private contract based on secure multi-party computation
 - [llvm-jit], the wrapper around the LLVM JIT
 - [pWASM], PlatON flavored WebAssembly
 - [pWASM-compiler], the compiler for PWasm
