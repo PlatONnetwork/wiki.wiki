@@ -24,8 +24,8 @@ $ ./platon attach http://localhost:6789
 $ ./platon attach ipc:./data/platon.ipc
 ```
 
-## 创建一个PlatON账户
-我们可以利用`platon`程序方便的创建一个账户。当然通常我们建议用户使用`platon`控制台交互来创建。进入platon-node目录，开始生成一个钱包账户。
+## 创建PlatON账户
+为了后面测试方便，我们可以利用`platon`程序方便的创建一个账户。当然通常我们建议用户使用`platon`控制台交互来创建。进入platon-node目录，开始生成一个钱包账户。
 
 ```
 $ pwd
