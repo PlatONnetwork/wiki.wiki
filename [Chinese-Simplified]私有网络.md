@@ -73,7 +73,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
   "gasLimit": "0x47b760",
   "difficulty": "0x40000",
   "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-  "coinbase": "your-account-address",
+  "coinbase": "0x0000000000000000000000000000000000000000",
   "alloc": {
     "your-account-address": {
       "balance": "999000000000000000000"
@@ -159,7 +159,7 @@ $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0
 
 
 ## PlatON 集群环境
-`PlatON集群`是有多节点参与的网络环境，这里我们假设你已经可以构建一个PlatON单节点。并且，我们将构建的是两个节点组成的网络。等多的节点在操作流程上类似。
+`PlatON集群`是有多节点参与的网络环境，这里我们假设你已经可以构建一个PlatON单节点。并且，我们将构建的是两个节点组成的网络。更多的节点在操作流程上类似。
 
 为了在本地运行platon多节点，你要确保：
 - 每个节点实例拥有单独的data目录（--datadir）
@@ -167,7 +167,7 @@ $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0
 - 节点必须知道对方的存在
 - ipc端口要么禁止，要么唯一
 
-1.指定两个节点的data目录分别为data0和data1。生成两个节点的coinbase账户。
+1. 在platon-node目录下创建目录data0和data1，作为两个节点的数据目录。分别生成两个节点的coinbase账户。
 ```
 $ ./platon --datadir ./data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
@@ -182,12 +182,11 @@ Repeat passphrase:
 Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 ```
 
-2.运行公私钥对生成工具生成两组节点ID，其中PublicKey为节点ID，PrivateKey为节点私钥。
+2. 使用ethkey工具分别为两个节点生成节点ID和节点私钥。
 
+3. 生成创世块配置文件platon.json。
 
-3.修改创世块文件platon.json。
-
-将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。其中`our-node-pubkey`为节点ID，端口为节点网络端口。
+将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。其中`your-node-pubkey`为节点ID，端口为节点网络端口。
 将节点0的coinbase账户为集群网络的pre-fund账户，为其设定一定的余额：
 ```
 ……
@@ -205,15 +204,16 @@ Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 ……
 ```
 
-4.配置两个节点的nodekey文件，文件内容为节点ID对应的私钥
+4. 生成两个节点的nodekey文件，文件内容为节点私钥
+   节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下
 
-5.为节点0初始化创世块文件，拉起节点1
+5. 为节点0初始化创世块文件，拉起节点0
 ```
 $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data0/platon/nodekey"
 ```
 
-6.拉起节点1
+6. 为节点1初始化创世块文件，拉起节点1
 ```
 $ ./platon --datadir ./data1 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data1/platon/nodekey"
