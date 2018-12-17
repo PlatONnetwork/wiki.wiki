@@ -9,7 +9,7 @@ Follow the appropriate link below to find installation instructions for your pla
  
 ## <a name="install-on-ubuntu"></a>Installing on Ubuntu
 The Ubuntu runtime environment needs to meet the following requirements:
-- System version: `Ubuntu 16.04.1 LTS`
+- System version: `Ubuntu 16.04.1 above`
 - go language development kit: `go(1.7+)`
 
 First check if the go language development kit is installed.
@@ -37,7 +37,7 @@ Todo.
 
 ### Installing from source
 The Ubuntu build environment needs to meet the following requirements:
-- System version: `Ubuntu 16.04.1 LTS`
+- System version: `Ubuntu 16.04.1 above`
 - Compiler: `gcc(4.8.0+)`
 - go language development kit: `go(1.7+)`
 
