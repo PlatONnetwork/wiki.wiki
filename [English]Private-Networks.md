@@ -1,19 +1,19 @@
 ﻿
 Sometimes you might not need to connect to the live public network, you can instead choose to create your own private testnet. This is very useful if you don't need to test external contracts and want just to test the technology, because you won't have to compete with other minters and will easily generate a lot of test energon play around.
 
-We assume you are able to install `platon` following the [Installation Instructions](installation-instructions).
+We assume you are able to install `platon` following the [Installation Instructions]([English]installation-instructions).
 
-Under Ubuntu the node files are saved in the `~/platon-node` directory. Under Windows, the node files are saved in the `D:\platon-node` directory.
+We assumes that the working directory is ~/platon-node on Ubuntu and is D:\platon-node on Windows. Please ensure that the platon program generated in Installation Instructions is copied to the working directory. Note that the following operations are performed in the working directory.
 
 ## Single node environment
 
-1. Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](http://192.168.9.66/PlatON/platon-go/tags).
+1. Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0).
 
-2. Run the public and private key pair generation tool `ethkey` to generate a node ID.
+2. Run the public and private key pair generation tool `ethkey` to generate a node ID and a node private key.
 
 - Windows command line:
 ```
-C:\Users\xxx>./ethkey genkeypair
+C:\Users\xxx>.\ethkey genkeypair
 Address : 0xA9051ACCa5d9a7592056D07659f3F607923173ad
 PrivateKey: 1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
 PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
@@ -29,21 +29,31 @@ PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f52
 ```
 PublicKey is the ***node ID***, and PrivateKey its corresponding ***node private key***.
 
-3. Generate a node coinbase account to launch a node and pre-fund the account:
+3. Generate a node coinbase account. For testing, you can pre-fund the account in the genesis block:
 - Windows command line:
 ```
 D:\platon-node> platon.exe --datadir .\data account new
+WARN [12-08|18:15:35.628] Sanitizing cache to Go's GC limits provided=1024 updated=660
+INFO [12-08|18:15:35.630] Maximum peer count ETH=50 LES=0 total=50
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 
 - Ubuntu command line:
 ```
-$ pwd
-/home/platon/platon-node
 $ ./platon --datadir ./data account new
+WARN [12-08|18:15:35.628] Sanitizing cache to Go's GC limits provided=1024 updated=660
+INFO [12-08|18:15:35.630] Maximum peer count ETH=50 LES=0 total=50
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
-Be sure to note the generated **account**.
+Be sure to note the generated **Address**.
 
-4. Copy the following genesis file and save it to a file called `platon.json` in the platon-node directory. Change `your-node-pubkey` into the previously generated node ID to make the local common nodes participate in the consensus. Change `your-account-address` into the account generated in step 3.
+4. Download `platon.json` from [here] (https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json) to the working directory. Change `your-node-pubkey` into the previously generated node ID to make the local common nodes participate in the consensus. Change `your-account-address` into the account generated in step 3. The contents of platon.json are as follows:
 ```
 {
     "config": {
@@ -77,6 +87,7 @@ Be sure to note the generated **account**.
 ```
 
 5. Configure the private key file of the node:
+Note that the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
 
 - Windows command line:
 ```
@@ -94,7 +105,7 @@ $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./da
 $ cat ./data/platon/nodekey
 ```
 
-6. Use the genesis file to execute the following command to initialize the genesis node:
+6. Use the genesis file to execute the following command to initialize the genesis information:
 
 - Windows command line:
 ```
@@ -159,7 +170,7 @@ In order to run multiple `platon` nodes locally, you must ensure that:
 - Each node must know about the other
 - The IPC port must be restricted or unique
 
-1. Create two data directories called data0 and data1 and two new coinbase accounts:
+1. Create two data directories called data0 and data1 in platon-node directory and two new coinbase accounts for each of the two nodes:
 ```
 $ ./platon --datadir ./data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
@@ -173,11 +184,9 @@ Passphrase:
 Repeat passphrase:
 Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 ```
+2. Run`ethkey` to generate a node ID and a node private key for each of the two nodes.
 
-2. Run the public-private key pair generation tool to generate two sets of node IDs, where PublicKey is the node ID and PrivateKey is the node private key.
-
-
-3. Modify the genesis file platon.json.
+3. Modify the genesis configuration file platon.json.
 
 Add the node information of the two nodes to the **initialNodes** array. Since we are generating a cluster consisting of two nodes, the array length will be two. `your-node-pubkey` is the node ID and the port is the node network port.
 Make the coinbase account of node 0 the pre-fund account of the cluster and set an initial balance:
@@ -199,13 +208,13 @@ Make the coinbase account of node 0 the pre-fund account of the cluster and set 
 
 4. Create a file called `nodekey` for each node and save the node's private key to it.
 
-5. Initialize the genesis block file for node 0 and start the node:
+5. Initialize the genesis information for node 0 and start the node:
 ```
 $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data0/platon/nodekey"
 ```
 
-6. Start node 1:
+6. Initialize the genesis information for node 1 and start the node:
 ```
 $ ./platon --datadir ./data1 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data1/platon/nodekey"
