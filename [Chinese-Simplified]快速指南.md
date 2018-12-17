@@ -35,7 +35,7 @@ Repeat passphrase:
 "0x3dea985c48e82ce4023263dbb380fc5ce9de95fd"
 ```
 
-输出结果中，Address为生成的账户地址。
+输出结果为生成的账户地址。
 
 ### 查看账户列表
 ```
