@@ -76,7 +76,7 @@ Open the command prompt with administrator privileges. Install golang and mingw 
 C:\Windows\system32> choco install golang
 C:\Windows\system32> choco install mingw
 ```
-Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override** the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. After installation, please make sure that the installed version of Go is 1.7 (or higher).
+Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. After installation, please make sure that the installed version of Go is 1.7 (or higher).
 
 ### Installing official binary 
 All versions of PlatON have been pre-built and can be downloaded [here](http://192.168.9.66/PlatON/platon-go/tags). No setup required.
