@@ -119,7 +119,7 @@ D:\platon-node> platon.exe --identity "platon" --datadir .\data --port 16789 --r
 
 - Ubuntu command line:
 ```
-$ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc - -nodiscover --nodekey "./data/platon/nodekey"
+$ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data/platon/nodekey"
 ```
 
 ***Prompt:***
@@ -202,13 +202,13 @@ Make the coinbase account of node 0 the pre-fund account of the cluster and set 
 5. Initialize the genesis block file for node 0 and start the node:
 ```
 $ ./platon --datadir ./data0 init platon.json
-$ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" - -rpc --nodekey "./data0/platon/nodekey"
+$ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data0/platon/nodekey"
 ```
 
 6. Start node 1:
 ```
 $ ./platon --datadir ./data1 init platon.json
-$ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" - -rpc --nodekey "./data1/platon/nodekey"
+$ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data1/platon/nodekey"
 ```
 
 7. The cluster is set up successfully when both nodes indicate that consensus was reached and that blocks are being inserted into the chain.
