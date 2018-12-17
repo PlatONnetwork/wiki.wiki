@@ -60,7 +60,7 @@ $ git clone git@github.com:PlatONnetwork/PlatON-Go.git
 4.执行如下命令编译生成 `platon` 可执行文件
 
 ```shell
-$ cd platon-go
+$ cd PlatON-Go
 $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all
 ```
@@ -104,7 +104,7 @@ Windows编译环境需要符合以下条件：
 ```
 C:\Windows\system32> choco install git
 ```
-利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。安装完之后请确保已安装的Go版本为1.7（或更高版本）。
+利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。
 
 3.设置Go工作区目录布局
 
