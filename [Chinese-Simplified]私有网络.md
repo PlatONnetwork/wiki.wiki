@@ -1,15 +1,16 @@
 如果你不能或不想连接到外部网络，也可以选择搭建自己的私有网络。
-设置前确保已经按照[PlatON安装指南]([Chinese-Simplified]安装指南)安装好PlatON。Ubuntu环境下节点文件保存在 `~/platon-node` 目录，Windows环境下节点文件保存在 `D:\platon-node` 目录。
+设置前确保已经按照[PlatON安装指南]([Chinese-Simplified]安装指南)安装好PlatON。
+假设Ubuntu环境下工作目录为 `~/platon-node` ，Windows环境下工作目录为 `D:\platon-node`，请确保将[PlatON安装指南]([Chinese-Simplified]安装指南)中生成的`platon`程序拷贝到工作目录。注意后续均在工作目录下进行。
 
 ## 单节点环境
 
-1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/v0.1.0)下载对应平台的公私钥对生成工具`ethkey`。
+1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
 
 2.运行公私钥对生成工具`ethkey`生成节点ID。
 
 - Windows命令行：
 ```
-C:\Users\xxx>./ethkey genkeypair
+D:\platon-node> .\ethkey genkeypair
 Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
 PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
 PublicKey :  8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
@@ -21,25 +22,35 @@ $ chmod u+x ethkey
 $ ./ethkey genkeypair
 Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
 PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
-PublicKey :  8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
+PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3.生成节点coinbase账户，以便成功启动节点，并可以为该账户打入一定的 pre-fund 资金
+3. 生成节点coinbase账户，以便成功启动节点，并可以为该账户打入一定的 pre-fund 资金
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data account new
+WARN [12-08|18:15:35.628] Sanitizing cache to Go's GC limits provided=1024 updated=660
+INFO [12-08|18:15:35.630] Maximum peer count ETH=50 LES=0 total=50
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 
 - Ubuntu命令行：
 ```
-$ pwd
-/home/platon/platon-node
 $ ./platon --datadir ./data account new
+WARN [12-08|18:15:35.628] Sanitizing cache to Go's GC limits provided=1024 updated=660
+INFO [12-08|18:15:35.630] Maximum peer count ETH=50 LES=0 total=50
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
-记下生成的**Account**
+记下生成的**Address**
 
-4.复制以下创世文件保存到platon.json中，并存放在platon-node目录下，修改 `your-node-pubkey` 为生成的节点ID，使本地普通节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的Account。
+4.复制以下创世文件保存到platon.json中，并存放在platon-node目录下，修改 `your-node-pubkey` 为第2步生成的***节点ID***，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的***Address***。
 ```
 {
     "config": {
@@ -60,7 +71,7 @@ $ ./platon --datadir ./data account new
   "gasLimit": "0x47b760",
   "difficulty": "0x40000",
   "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-  "coinbase": "0x0000000000000000000000000000000000000000",
+  "coinbase": "your-account-address",
   "alloc": {
     "your-account-address": {
       "balance": "999000000000000000000"
@@ -72,19 +83,19 @@ $ ./platon --datadir ./data account new
 }
 ```
 
-5.配置节点私钥文件
+5.生成节点私钥文件
+
+注意需要将echo命令行中的私钥修改为第2步生成的***节点私钥***。
 
 - Windows命令行：
 ```
 D:\platon-node> mkdir .\data\platon
-D:\platon-node> echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > .\data\platon\nodekey
+D:\platon-node> echo 1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36 > .\data\platon\nodekey
 D:\platon-node> type .\data\platon\nodekey
 ```
 
 - Ubuntu命令行：
 ```
-$ pwd
-/home/platon/platon-node
 $ mkdir -p ./data/platon
 $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./data/platon/nodekey
 $ cat ./data/platon/nodekey
