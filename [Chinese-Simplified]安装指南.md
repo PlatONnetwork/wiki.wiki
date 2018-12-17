@@ -79,7 +79,7 @@ C:\Windows\system32> choco install mingw
 ```
 利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。安装完之后请确保已安装的Go版本为1.7（或更高版本）。
 ```
-$ go version
+C:\Windows\system32> go version
 go version go1.11.4 windows/amd64
 ```
 Window环境支持以下三种安装方式。
