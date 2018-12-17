@@ -28,7 +28,7 @@ PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f52
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3. 生成节点coinbase账户，以便成功启动节点，并可以为该账户打入一定的 pre-fund 资金
+3. 生成coinbase账户，为方便测试，可以在创世区块为该账户预先分配一定的资金
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data account new
