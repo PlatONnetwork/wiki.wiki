@@ -2,7 +2,7 @@
 > Quickstart: Installing and running PlatON nodes
 
 ## Installing PlatON
-PlatON supports various Linux flavors as well as Windows and Docker. For each platform installation instructions, please refer to [PlatON Installation Instructions](installation-instructions).
+PlatON supports various Linux flavors as well as Windows and Docker. For each platform installation instructions, please refer to [PlatON Installation Instructions]([English]installation-instructions).
 
 ## Creating PlatON accounts
 Accounts are easily created using the `platon` program, although we do recommend using the interactive `platon` console. The commands below will create an account before creating the private network genesis block so the account can receive a `pre-fund`. First create a directory called "platon-node" to store node information, then enter the directory and generate your first wallet account.
