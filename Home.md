@@ -10,12 +10,12 @@ To get the basic concepts of PlatON visit [https://www.platon.network](https://w
 
 For getting started guides, see here
 
-* [Step-by-Step Guide: Getting Started with PlatON](getting-started)
+* [Step-by-Step Guide: Getting Started with PlatON]([English]getting-started)
 * [Step-by-Step Guide: Getting Started with PlatON Wallet]
 * [Create a Normal Contract in PlatON]
 * [Create a Private Contract in PlatON]
 * [Create a Verifiable Contract in PlatON]
-* [How to create a private PlatON network Comments Feed](create-private-network)
+* [How to create a private PlatON network Comments Feed]([English]private-networks)
 
 ## Downloads
 PlatON Clients and Tools include:
