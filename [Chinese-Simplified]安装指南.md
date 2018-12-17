@@ -8,7 +8,7 @@ PlatON支持不同的运行环境。
 
 ## <a name="install-for-ubuntu"></a>Ubuntu安装
 Ubuntu运行环境需要符合以下条件：
-- 系统版本：`Ubuntu 16.04.1 LTS`
+- 系统版本：`Ubuntu 16.04.1 以上`
 - go语言开发包：`go(1.7+)`
 
 先检查是否安装 go 语言开发包
@@ -36,7 +36,7 @@ Ubuntu版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go
 
 ### 源码编译安装
 Ubuntu编译环境需要符合以下条件：
-- 系统版本：`Ubuntu 16.04.1 LTS`
+- 系统版本：`Ubuntu 16.04.1 以上`
 - 编译器：`gcc(4.8.0+)`
 - go语言开发包：`go(1.7+)`
 
