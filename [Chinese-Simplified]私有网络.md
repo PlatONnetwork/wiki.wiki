@@ -52,7 +52,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 记下生成的**Address**
 
-4.复制以下创世文件保存到platon.json中，并存放在platon-node目录下，修改 `your-node-pubkey` 为第2步生成的***节点ID***，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的***Address***。
+4.复制以下创世文件保存到platon.json中，并存放在platon-node目录下，修改 `your-node-pubkey` 为第2步生成的***节点ID***，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。
 ```
 {
     "config": {
@@ -87,7 +87,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 
 5.生成节点私钥文件
 
-注意需要将echo命令行中的私钥修改为第2步生成的***节点私钥***。
+注意需要将echo命令行中的私钥修改为第2步生成的 ***节点私钥***。
 
 - Windows命令行：
 ```
