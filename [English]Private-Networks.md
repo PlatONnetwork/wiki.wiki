@@ -1,7 +1,7 @@
 ﻿
 Sometimes you might not need to connect to the live public network, you can instead choose to create your own private testnet. This is very useful if you don't need to test external contracts and want just to test the technology, because you won't have to compete with other minters and will easily generate a lot of test energon play around.
 
-We assume you are able to install `platon` following the [PlatON Installation Guide](installation-instructions).
+We assume you are able to install `platon` following the [Installation Instructions](installation-instructions).
 
 Under Ubuntu the node files are saved in the `~/platon-node` directory. Under Windows, the node files are saved in the `D:\platon-node` directory.
 
