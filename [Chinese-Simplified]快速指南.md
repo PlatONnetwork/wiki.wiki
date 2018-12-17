@@ -2,21 +2,7 @@
 
 ## 安装PlatON
 PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装指南请参考[PlatON安装指南]([Chinese-Simplified]安装指南)。
-
-## 创建一个PlatON账户
-我们可以利用`platon`程序方便的创建一个账户。当然通常我们建议用户使用`platon`控制台交互来创建，以下方法是为了在生成私有网络创世块之前生成一个账户以便收`pre-fund`。为了做到这点，现在创建一个目录platon-node，用于将节点信息保存在该目录下。进入目录，开始生成第一个钱包账户。
-```
-$ pwd
-/home/plalton/
-$ mkdir platon-node && cd platon-node
-$ ./platon --datadir ./data account new
-WARN [12-08|18:15:35.628] Sanitizing cache to Go's GC limits       provided=1024 updated=660
-INFO [12-08|18:15:35.630] Maximum peer count                       ETH=50 LES=0 total=50
-Your new account is locked with a password. Please give a password. Do not forget this password.
-Passphrase:
-Repeat passphrase:
-Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
-```
+现在创建一个目录platon-node，将[PlatON安装指南]([Chinese-Simplified]安装指南)生成的`platon`拷贝到在目录platon-node下。
 
 ## 连接到网络
 
@@ -36,6 +22,22 @@ $ ./platon attach http://localhost:6789
 或者通过以下 `ipc方式` 进入控制台
 ```
 $ ./platon attach ipc:./data/platon.ipc
+```
+
+## 创建一个PlatON账户
+我们可以利用`platon`程序方便的创建一个账户。当然通常我们建议用户使用`platon`控制台交互来创建。进入platon-node目录，开始生成一个钱包账户。
+
+```
+$ pwd
+/home/plalton/
+$ mkdir platon-node && cd platon-node
+$ ./platon --datadir ./data account new
+WARN [12-08|18:15:35.628] Sanitizing cache to Go's GC limits       provided=1024 updated=660
+INFO [12-08|18:15:35.630] Maximum peer count                       ETH=50 LES=0 total=50
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 
 ## 发送交易
