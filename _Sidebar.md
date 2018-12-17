@@ -2,7 +2,7 @@
 - [Home](https://github.com/PlatONnetwork/wiki/wiki/)
 - [Whitepaper](https://github.com/PlatONnetwork/wiki/wiki/[English]Whitepaper)
 - [Introduction](https://github.com/PlatONnetwork/wiki/wiki/[English]Introduction)
-- [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]快速指南)
+- [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[English]Getting-Started)
 - [Installation Instructions](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]安装指南)
 - [Create Private Network](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]私有网络)
 - [FAQs](https://github.com/PlatONnetwork/wiki/wiki/FAQs)
