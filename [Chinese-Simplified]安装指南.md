@@ -26,6 +26,8 @@ go version go1.11.4 linux/amd64
 ```
 如果go版本低于1.7，执行`sudo apt-get upgrade golang` 命令进行升级。
 
+Ubuntu环境下支持以下三种安装方式。
+
 ### 官方二进制下载安装
 Ubuntu版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/v0.1.0)下载。下载后无需安装即可使用。
 
@@ -80,6 +82,7 @@ C:\Windows\system32> choco install mingw
 $ go version
 go version go1.11.4 windows/amd64
 ```
+Window环境下支持以下三种安装方式。
 
 ### 官方二进制下载安装
 Windows版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/v0.1.0)下载。下载后无需安装即可使用。
