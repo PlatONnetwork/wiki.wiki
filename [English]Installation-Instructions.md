@@ -27,6 +27,8 @@ Go version go1.6.2 linux/amd64
 ```
 If the go version is lower than 1.7, execute the `sudo apt-get upgrade golang` command to upgrade.
 
+There are three installation methods on Ubuntu.
+
 ### Installing official binary 
 All versions of PlatON have been pre-built and can be downloaded [here](http://192.168.9.66/PlatON/platon-go/tags). No setup required.
 
@@ -81,6 +83,8 @@ Most of the software installed with the Chocolatey package manager use the defau
 $ go version
 go version go1.11.4 windows/amd64
 ```
+
+There are three installation methods on Windows.
 
 ### Installing official binary 
 All versions of PlatON have been pre-built and can be downloaded [here](http://192.168.9.66/PlatON/platon-go/tags). No setup required.
