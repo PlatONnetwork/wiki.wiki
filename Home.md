@@ -1,6 +1,6 @@
 # Welcome to the PlatON Wiki
 
-> The wiki covering all things related to PlatON
+> The wiki covering all things related to PlatON.
 
 This is the community maintained wiki covering all sorts of information on the high-efficiency trustless computing network built by the PlatON Foundation.
 
