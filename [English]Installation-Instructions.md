@@ -30,7 +30,7 @@ If the go version is lower than 1.7, execute the `sudo apt-get upgrade golang` c
 There are three installation methods on Ubuntu.
 
 ### Installing official binary 
-All versions of PlatON have been pre-built and can be downloaded [here](http://192.168.9.66/PlatON/platon-go/tags). No setup required.
+Ubuntu version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64). No setup required.
 
 ### Installing using PPA
 Todo.
@@ -61,7 +61,7 @@ $ git clone git@github.com:PlatONnetwork/PlatON-Go.git
 4. Execute the following commands to compile the `platon` executable:
 
 ```shell
-$ cd platon-go
+$ cd PlatON-Go
 $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all
 ```
@@ -87,7 +87,7 @@ go version go1.11.4 windows/amd64
 There are three installation methods on Windows.
 
 ### Installing official binary 
-All versions of PlatON have been pre-built and can be downloaded [here](http://192.168.9.66/PlatON/platon-go/tags). No setup required.
+Windows version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe). No setup required.
 
 ### Installing Chocolatey
 Todo.
@@ -106,7 +106,7 @@ The compilation process is as follows:
 ```
 C:\Windows\system32> choco install git
 ```
-Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. After installation, please make sure that the installed version of Go is 1.7 (or higher).
+Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. 
 
 3. Set up Go workspace:
 
@@ -127,8 +127,8 @@ If this happens, abort and make more room in Path and try again.
 
 4. Get `platon` source code:
 ```
-C:\Users\PlatON> git clone https://github.com/PlatONnetwork/platon-go.git
-C:\Users\PlatON> cd platon-go
+C:\Users\PlatON> git clone git@github.com:PlatONnetwork/PlatON-Go.git
+C:\Users\PlatON> cd PlatON-Go
 ```
 
 5. Start building:
