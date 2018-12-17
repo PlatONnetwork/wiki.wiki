@@ -22,7 +22,7 @@ $ sudo apt-get install golang
 验证 `golang` 是否安装成功
 ```
 $ go version
-go version go1.6.2 linux/amd64
+go version go1.11.4 linux/amd64
 ```
 如果go版本低于1.7，执行`sudo apt-get upgrade golang` 命令进行升级。
 
@@ -76,6 +76,10 @@ C:\Windows\system32> choco install golang
 C:\Windows\system32> choco install mingw
 ```
 利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。安装完之后请确保已安装的Go版本为1.7（或更高版本）。
+```
+$ go version
+go version go1.11.4 windows/amd64
+```
 
 ### 官方二进制下载安装
 Windows版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/v0.1.0)下载。下载后无需安装即可使用。
