@@ -4,7 +4,7 @@
 - [Introduction](https://github.com/PlatONnetwork/wiki/wiki/[English]Introduction)
 - [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[English]Getting-Started)
 - [Installation Instructions](https://github.com/PlatONnetwork/wiki/wiki/[English]Installation-Instructions)
-- [Create Private Network](https://github.com/PlatONnetwork/wiki/wiki/[English]Private-Network)
+- [Create Private Networks](https://github.com/PlatONnetwork/wiki/wiki/[English]Private-Networks)
 - [FAQs](https://github.com/PlatONnetwork/wiki/wiki/FAQs)
 
 **User Interfaces**
