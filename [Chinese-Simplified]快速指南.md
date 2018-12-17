@@ -2,7 +2,7 @@
 
 ## 安装PlatON
 PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装指南请参考[PlatON安装指南]([Chinese-Simplified]安装指南)。
-现在创建一个目录platon-node，将[PlatON安装指南]([Chinese-Simplified]安装指南)生成的`platon`拷贝到在目录platon-node下。
+现在创建一个目录platon-node，将[PlatON安装指南]([Chinese-Simplified]安装指南)生成的`platon`程序拷贝到在目录platon-node下。
 
 ## 连接到网络
 
