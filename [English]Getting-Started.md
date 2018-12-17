@@ -1,5 +1,5 @@
 ﻿
-> Quickstart: PlatON network setup
+> Quickstart: Installing and running PlatON nodes
 
 ## Installing PlatON
 PlatON supports various Linux flavors as well as Windows and Docker. For each platform installation guide, please refer to [PlatON Installation Guide](installation-instructions).
