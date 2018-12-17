@@ -8,7 +8,7 @@
 
 1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
 
-2.运行公私钥对生成工具`ethkey`生成节点ID。
+2.运行公私钥对生成工具`ethkey`生成节点ID和节点私钥。
 
 - Windows命令行：
 ```
@@ -28,7 +28,7 @@ PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f52
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3. 生成coinbase账户，为方便测试，可以在创世区块为该账户预先分配一定的资金
+3. 生成coinbase账户，为方便测试，可以在创世区块为该账户预先分配一定的Energon
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data account new
@@ -52,7 +52,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 记下生成的**Address**
 
-4. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世文件模板文件platon.json保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的***节点ID***，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。platon.json内容如下：
+4. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世配置文件模板platon.json保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的***节点ID***，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。platon.json内容如下：
 ```
 {
     "config": {
@@ -103,7 +103,7 @@ $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./da
 $ cat ./data/platon/nodekey
 ```
 
-6.利用创世文件执行以下命令初始化创世节点信息
+6.根据创世配置文件初始化创世信息
 
 - Windows命令行：
 ```
@@ -114,7 +114,7 @@ D:\platon-node> platon.exe --datadir .\data init platon.json
 ```
 $ ./platon --datadir ./data init platon.json
 ```
-出现以下提示说明初始化创世节点完成。
+出现以下提示说明初始化创世信息完成。
 ```
 Successfully wrote genesis state
 ```
@@ -207,13 +207,13 @@ Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 4. 生成两个节点的nodekey文件，文件内容为节点私钥
    节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下
 
-5. 为节点0初始化创世块文件，拉起节点0
+5. 为节点0初始化创世块信息，拉起节点0
 ```
 $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data0/platon/nodekey"
 ```
 
-6. 为节点1初始化创世块文件，拉起节点1
+6. 为节点1初始化创世块信息，拉起节点1
 ```
 $ ./platon --datadir ./data1 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data1/platon/nodekey"
