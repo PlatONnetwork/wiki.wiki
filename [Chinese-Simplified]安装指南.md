@@ -54,7 +54,7 @@ $ sudo apt-get upgrade gcc
 
 2.从官方源码库克隆 `platon` 源代码
 ```
-$ git clone git@192.168.9.66:PlatON/platon-go.git
+$ git clone git@github.com:PlatONnetwork/PlatON-Go.git
 ```
 
 4.执行如下命令编译生成 `platon` 可执行文件
