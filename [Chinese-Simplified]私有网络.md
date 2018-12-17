@@ -103,7 +103,7 @@ $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./da
 $ cat ./data/platon/nodekey
 ```
 
-6.根据创世配置文件初始化创世信息
+6. 根据创世配置文件初始化创世信息
 
 - Windows命令行：
 ```
