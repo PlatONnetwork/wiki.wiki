@@ -53,7 +53,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 Be sure to note the generated **Address**.
 
-4. Download `platon.json` from [here] (https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json) to the working directory. Change `your-node-pubkey` into the previously generated node ID to make the local common nodes participate in the consensus. Change `your-account-address` into the account generated in step 3. The contents of platon.json are as follows:
+4. Download `platon.json` from [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json) to the working directory. Change `your-node-pubkey` into the previously generated node ID to make the local common nodes participate in the consensus. Change `your-account-address` into the account generated in step 3. The contents of platon.json are as follows:
 ```
 {
     "config": {
