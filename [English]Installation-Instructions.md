@@ -55,7 +55,7 @@ $ sudo apt-get upgrade gcc
 
 2. Clone `platon` source code from the official repository:
 ```
-$ git clone git@192.168.9.66: PlatON/platon-go.git
+$ git clone git@github.com:PlatONnetwork/PlatON-Go.git
 ```
 
 4. Execute the following commands to compile the `platon` executable:
