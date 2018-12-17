@@ -6,7 +6,7 @@
 
 ## 单节点环境
 
-1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
+1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
 
 2.运行公私钥对生成工具`ethkey`生成节点ID。
 
@@ -52,7 +52,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 记下生成的**Address**
 
-4.复制以下创世文件保存到platon.json中，并存放在platon-node目录下，修改 `your-node-pubkey` 为第2步生成的***节点ID***，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。
+4. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世文件模板文件platon.json保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的***节点ID***，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。platon.json内容如下：
 ```
 {
     "config": {
