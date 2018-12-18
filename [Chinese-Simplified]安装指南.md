@@ -7,6 +7,12 @@ PlatON支持不同的运行环境。
 + Docker环境运行
 
 ## <a name="install-for-ubuntu"></a>Ubuntu安装
+
+本文假设安装到~/platon-node目录下，请确保platon-node目录已经创建。
+```
+$ mkdir -p ~/platon-node
+```
+
 Ubuntu运行环境需要符合以下条件：
 - 系统版本：`Ubuntu 16.04.1 以上`
 - go语言开发包：`go(1.7+)`
@@ -48,7 +54,11 @@ go version go1.11.4 linux/amd64
 Ubuntu环境支持以下三种安装方式。
 
 ### 官方二进制下载安装
-Ubuntu版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64)下载。下载后无需安装即可使用。
+Ubuntu版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64)下载。下载后无需安装直接拷贝到`~/platon-node`目录即可使用。
+```
+$ wget ps://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64
+$ mv platon-linux-amd64 ~/platon-node/platon
+```
 
 ### PPA安装
 待补充。
@@ -89,9 +99,18 @@ $ cd PlatON-Go
 $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all
 ```
-生成的 `platon 程序` 可在 PlatON-Go/build/bin 下找到。
+
+5. 将编译生成的`platon`文件拷贝到`~/platon-node`目录
+```
+$ mv build/bin/platon ~/platon-node
+```
 
 ## <a name="install-for-windows"></a>Windows安装
+本文假设安装到D:\platon-node目录下，请确保platon-node目录已经创建。
+```
+C:\Users\PlatON> mkdir D:\platon-node
+```
+
 Windows运行环境需要符合以下条件：
 - go语言开发包：`go(1.7+)`
 - mingw：`mingw（V6.0.0）`
@@ -99,18 +118,21 @@ Windows运行环境需要符合以下条件：
 用管理员权限打开命令提示符使用Chocolatey安装golang和mingw,如果你还没有chocolatey，可以按照[chocolatey](https://chocolatey.org)上的说明进行安装。
 
 ```
-C:\Windows\system32> choco install golang
-C:\Windows\system32> choco install mingw
+C:\Users\PlatON> choco install golang
+C:\Users\PlatON> choco install mingw
 ```
 利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。安装完之后请确保已安装的Go版本为1.7（或更高版本）。
 ```
-C:\Windows\system32> go version
+C:\Users\PlatON> go version
 go version go1.11.4 windows/amd64
 ```
 Window环境支持以下三种安装方式。
 
 ### 官方二进制下载安装
-Windows版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe)下载。下载后无需安装即可使用。
+Windows版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe)下载。下载后无需安装直接拷贝到`D:\platon-node`目录即可使用。
+```
+$ mv platon-linux-amd64 D:\platon-node\platon
+```
 
 ### Chocolatey安装
 待补充。
@@ -127,7 +149,7 @@ Windows编译环境需要符合以下条件：
 
 2.用管理员权限打开命令提示符并安装git：
 ```
-C:\Windows\system32> choco install git
+C:\Users\PlatON> choco install git
 ```
 利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。
 
@@ -161,4 +183,7 @@ C:\Users\PlatON> cd PlatON-Go
 C:\Users\PlatON\PlatON-Go> go install -v ./cmd/platon
 ```
 
-生成的 `platon 可执行文件` 在 %GOPATH%\bin 下可找到。
+6. 将编译生成的`platon.exe`文件拷贝到`D:\platon-node`目录
+```
+C:\Users\PlatON> mv %GOPATH%\bin\platon.exe D:\platon-node
+```
