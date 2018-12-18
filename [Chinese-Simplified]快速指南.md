@@ -26,17 +26,6 @@ D:\platon-node> platon.exe attach http://localhost:6789
 $ ./platon attach http://localhost:6789
 ```
 
-或者通过以下 `ipc方式` 进入控制台
-- Windows命令行
-```
-D:\platon-node> platon.exe attach ipc:./data/platon.ipc
-```
-
-- Linux命令行：
-```
-$ ./platon attach ipc:./data/platon.ipc
-```
-
 ## 创建PlatON账户
 为方便测试，我们可以在控制台方便地创建多个账户。
 
