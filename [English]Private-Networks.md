@@ -243,26 +243,37 @@ PublicKey is the ***node ID***, and PrivateKey its corresponding ***node private
 
 3. Modify the genesis configuration file platon.json.
 
-Add the node information of the two nodes to the **initialNodes** array. Since we are generating a cluster consisting of two nodes, the array length will be two. `your-node-pubkey` is the node ID and the port is the node network port.
-Make the coinbase account of node 0 the pre-fund account of the cluster and set an initial balance:
+Add the node information of the two nodes to the **initialNodes** array. Since we are generating a cluster consisting of two nodes, the array length will be two. 
+
+Modify the platon.json file:
+- Replace `node0-pubkey` with the ***node ID*** of node 0 generated in step 2.
+- Replace `node1-pubkey` with the ***node ID*** of node 1 generated in step 2.
+- Replace `node0-account-address` with the ***Address*** of node 0 generated in step 1.
+- Replace `node1-account-address` with the ***Address*** of node 1 generated in step 1.
+
 ```
-......
+……
   "cbft": {
   "initialNodes": [
-    "enode://your-node-pubkey0@127.0.0.1:16789",
-    "enode://your-node-pubkey1@127.0.0.1:16790"]
+    "enode://node0-pubkey0@127.0.0.1:16789",
+    "enode://node1-pubkey1@127.0.0.1:16790"]
   }
-......
+……
   "alloc": {
-    "9a568e649c3a9d43b7f565ff2c835a24934ba447": {
+    "node0-account-address": {
+      "balance": "999000000000000000000"
+    },
+    "node1-account-address": {
       "balance": "999000000000000000000"
     }
   },
-......
+……
 ```
 
 4. Create a file called `nodekey` for each node and save the node's private key to it.
+
 Note that the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
+
 - Windows command line:
 ```
 D:\platon-node> mkdir .\data0\platon
