@@ -300,26 +300,26 @@ $ cat ./data1/platon/nodekey
 - Windows command line:
 ```
 D:\platon-node> platon.exe --datadir .\data0 init platon.json
-D:\platon-node> platon.exe --identity "platon" --ipcdisable --datadir .\data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data0\platon\nodekey"
+D:\platon-node> platon.exe --identity "platon" --datadir .\data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey ".\data0\platon\nodekey"
 ```
 
 - Ubuntu command line:
 ```
 $ ./platon --datadir ./data0 init platon.json
-$ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data0/platon/nodekey"
+$ ./platon --identity "platon" --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data0/platon/nodekey"
 ```
 
 6. Initialize the genesis information for node 1 and start the node:
 - Windows command line:
 ```
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
-D:\platon-node> platon.exe --identity "platon" --ipcdisable --datadir .\data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data1\platon\nodekey"
+D:\platon-node> platon.exe --identity "platon" --datadir .\data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey ".\data1\platon\nodekey"
 ```
 
 - Ubuntu command line:
 ```
 $ ./platon --datadir ./data1 init platon.json
-$ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data1/platon/nodekey"
+$ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data1/platon/nodekey"
 ```
 
 7. The cluster is set up successfully when both nodes indicate that consensus was reached and that blocks are being inserted into the chain.
