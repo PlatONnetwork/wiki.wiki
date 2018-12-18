@@ -11,20 +11,39 @@ Ubuntu运行环境需要符合以下条件：
 - 系统版本：`Ubuntu 16.04.1 以上`
 - go语言开发包：`go(1.7+)`
 
-先检查是否安装 go 语言开发包
+1. 先检查是否安装 go 语言开发包
 ```
 $ go version
 ```
-如果提示为空表示没有安装，执行安装程序
+2. 如果go版本已经安装并且版本是1.7及以上，则不需要执行以下步骤
+
+3. 如果go版本低于1.7，需要执行`whereis go`查找go安装目录并删除
+
+4. 下载 `go` 安装包
 ```
-$ sudo apt-get install golang
+$ wget https://dl.google.com/go/go1.11.1.linux-amd64.tar.gz
 ```
-验证 `golang` 是否安装成功
+
+5. 解压到 `/usr/local/` 路径
+```
+$ sudo tar -C /usr/local/ -xzf go1.11.1.linux-amd64.tar.gz
+```
+
+6. 配置环境变量，打开`~/.bash_profile`并添加
+```
+export PATH=$PATH:/usr/local/go/bin
+```
+
+7. 环境变量生效
+```
+$ source ~/.bash_profile
+```
+
+8. 验证 `golang` 是否安装成功
 ```
 $ go version
 go version go1.11.4 linux/amd64
 ```
-如果go版本低于1.7，执行`sudo apt-get upgrade golang` 命令进行升级。
 
 Ubuntu环境支持以下三种安装方式。
 
