@@ -128,7 +128,7 @@ There are three installation methods on Windows.
 ### Installing official binary 
 Windows version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe). After downloading, you can copy it to `D:\platon-node` directory and use it directly.
 ```
-$ mv platon-windows-amd64.exe D:\platon-node\platon.exe
+C:\Users\PlatON> move platon-windows-amd64.exe D:\platon-node\platon.exe
 ```
 
 ### Installing Chocolatey
