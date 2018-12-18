@@ -131,7 +131,7 @@ Window环境支持以下三种安装方式。
 ### 官方二进制下载安装
 Windows版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe)下载。下载后无需安装直接拷贝到`D:\platon-node`目录即可使用。
 ```
-$ mv platon-linux-amd64 D:\platon-node\platon
+C:\Users\PlatON> mv platon-linux-amd64 D:\platon-node\platon
 ```
 
 ### Chocolatey安装
@@ -140,20 +140,20 @@ $ mv platon-linux-amd64 D:\platon-node\platon
 ### 源码编译安装
 Windows编译环境需要符合以下条件：
 - git：`2.19.1以上`
-- go语言开发包：`go(1.11.1+)`
+- go语言开发包：`go(1.7+)`
 - mingw：`mingw（V6.0.0）`
 
 编译过程如下:
 
-1.我们使用chocolatey包管理器来安装所需的构建工具。如果你还没有chocolatey，可以按照[chocolatey](https://chocolatey.org)上的说明进行安装。
+1. 我们使用chocolatey包管理器来安装所需的构建工具。如果你还没有chocolatey，可以按照[chocolatey](https://chocolatey.org)上的说明进行安装。
 
-2.用管理员权限打开命令提示符并安装git：
+2. 用管理员权限打开命令提示符并安装git：
 ```
 C:\Users\PlatON> choco install git
 ```
 利用chocolatey包管理器安装的软件大部分有默认的安装路径，部分软件可能会有各种各样的路径，这取决于软件的发布者。安装这些包将修改Path环境变量。最后安装路径可查看PATH。
 
-3.设置Go工作区目录布局
+3. 设置Go工作区目录布局
 
 以下步骤不需要管理员权限，请打开新的命令提示符。如果你的Go工作区目录为 *%USERPROFILE%* 请直接跳到第4步。
 ```
@@ -170,13 +170,13 @@ WARNING: The data being saved is truncated to 1024 characters.
 
 那意味着setx命令将失败，并且继续将截断Path/GOPATH。如果发生这种情况，最好中止，并在Path中腾出更多空间尝试之后再试。
 
-4.获取platon源代码
+4. 获取platon源代码
 ```
 C:\Users\PlatON> git clone https://github.com/PlatONnetwork/PlatON-Go.git
 C:\Users\PlatON> cd PlatON-Go
 ```
 
-5.开始构建
+5. 开始构建
 
 编译platon的命令是：
 ```
