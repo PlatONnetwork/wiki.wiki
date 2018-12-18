@@ -169,18 +169,20 @@ If this happens, abort and make more room in Path and try again.
 
 4. Get `platon` source code:
 ```
+C:\Users\PlatON> mkdir %GOPATH%\src\github.com\PlatONnetwork\ %GOPATH%\bin 
 C:\Users\PlatON> git clone https://github.com/PlatONnetwork/PlatON-Go.git
-C:\Users\PlatON> cd PlatON-Go
+C:\Users\PlatON> move PlatON-Go %GOPATH%\src\github.com\PlatONnetwork
+C:\Users\PlatON> cd %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go
 ```
 
 5. Start building:
 
 The command to compile `platon` is:
 ```
-C:\Users\PlatON\PlatON-Go> go install -v ./cmd/platon
+C:\Users\PlatON\src\github.com\PlatONnetwork\PlatON-Go> go install -v ./cmd/platon
 ```
 
 6. Copy the compiled `platon.exe` file to `D:\platon-node`
 ```
-C:\Users\PlatON> mv %GOPATH%\bin\platon.exe D:\platon-node
+C:\Users\PlatON\src\github.com\PlatONnetwork\PlatON-Go> move %GOPATH%\bin\platon.exe D:\platon-node
 ```
