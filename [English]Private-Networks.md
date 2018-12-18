@@ -212,6 +212,34 @@ Repeat passphrase:
 Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 ```
 2. Run`ethkey` to generate a node ID and a node private key for each of the two nodes.
+- Windows command line:
+```
+D:\platon-node> ethkey.exe genkeypair
+Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
+PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
+PublicKey :  8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
+
+D:\platon-node> ethkey.exe genkeypair
+Address   :  0x44b8d81F443DdEF731CE02831203afcd9F2027da
+PrivateKey:  9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320
+PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d061aa66058df501b90dc329369ecee475c7ba52b31b25edad44aac0d9847e06
+```
+
+- Ubuntu command line:
+```
+$ chmod u+x ethkey
+$ ./ethkey genkeypair
+Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
+PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
+PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
+
+$ chmod u+x ethkey
+$ ./ethkey genkeypair
+Address   :  0x44b8d81F443DdEF731CE02831203afcd9F2027da
+PrivateKey:  9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320
+PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d061aa66058df501b90dc329369ecee475c7ba52b31b25edad44aac0d9847e06
+```
+PublicKey is the ***node ID***, and PrivateKey its corresponding ***node private key***.
 
 3. Modify the genesis configuration file platon.json.
 
@@ -234,6 +262,28 @@ Make the coinbase account of node 0 the pre-fund account of the cluster and set 
 ```
 
 4. Create a file called `nodekey` for each node and save the node's private key to it.
+Note that the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
+- Windows command line:
+```
+D:\platon-node> mkdir .\data0\platon
+D:\platon-node> echo 1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36 > .\data0\platon\nodekey
+D:\platon-node> type .\data0\platon\nodekey
+
+D:\platon-node> mkdir .\data1\platon
+D:\platon-node> echo 9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320> .\data1\platon\nodekey
+D:\platon-node> type .\data1\platon\nodekey
+```
+
+- Ubuntu command line:
+```
+$ mkdir -p ./data0/platon
+$ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./data0/platon/nodekey
+$ cat ./data0/platon/nodekey
+
+$ mkdir -p ./data1/platon
+$ echo "9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320" > ./data1/platon/nodekey
+$ cat ./data1/platon/nodekey
+```
 
 5. Initialize the genesis information for node 0 and start the node:
 - Windows command line:
@@ -252,7 +302,7 @@ $ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpc
 - Windows command line:
 ```
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
-D:\platon-node> platon.exe --identity "platon" --ipcdisable --datadir .\data1 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data1\platon\nodekey"
+D:\platon-node> platon.exe --identity "platon" --ipcdisable --datadir .\data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data1\platon\nodekey"
 ```
 
 - Ubuntu command line:
