@@ -6,9 +6,9 @@
 
 ## 单节点环境
 
-1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
+1. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
 
-2.运行公私钥对生成工具`ethkey`生成节点ID和节点私钥。
+2. 运行公私钥对生成工具`ethkey`生成节点ID和节点私钥。
 
 - Windows命令行：
 ```
@@ -85,7 +85,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 }
 ```
 
-5.生成节点私钥文件
+5. 生成节点私钥文件
 
 注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
 
@@ -119,7 +119,7 @@ $ ./platon --datadir ./data init platon.json
 Successfully wrote genesis state
 ```
 
-7.启动节点
+7. 启动节点
 
 - Windows命令行：
 ```
@@ -148,7 +148,7 @@ $ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 -
 
 至此我们就搭建好了一个拥有单节点的 PlatON 私有网络。网络名称为 `platon`， 网络 `ID` 为`300`，你可以在你的私有 `PlatON` 网络中像在公网一样的单节点中执行任何操作。
 
-8.后台不挂起运行
+8. 后台不挂起运行
 一般情况下，platon 进程一直在前台进行，这样我们就不能进行其他操作了，并且如果中途退出该终端，程序将退出。
 
 Ubuntu下以nohup方式启动程序：
