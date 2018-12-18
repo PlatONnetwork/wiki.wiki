@@ -3,7 +3,9 @@ Sometimes you might not need to connect to the live public network, you can inst
 
 We assume you are able to install `platon` following the [Installation Instructions]([English]installation-instructions).
 
-We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\platon-node` on Windows. Please ensure that the platon program generated in Installation Instructions is copied to the working directory. Note that the following operations are performed in the working directory.
+We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\platon-node` on Windows. Please ensure that the platon program generated in Installation Instructions is copied to the working directory. 
+
+Please note: the following operations are performed in the working directory.
 
 ## Single node environment
 
@@ -103,7 +105,7 @@ Download `platon.json` from [here](https://github.com/PlatONnetwork/PlatON-Go/re
 
 5. **Configure the private key file of the node.**
 
-Note that the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
+Please note: the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
 
 - Windows command line:
 ```
@@ -284,7 +286,7 @@ Modify the platon.json file:
 
 4. **Create a file called `nodekey` for each node and save the node's private key to it.**
 
-Note that the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
+Please note: the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
 
 - Windows command line:
 ```
@@ -329,7 +331,7 @@ $ ./platon --identity "platon" --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
 D:\platon-node> platon.exe --identity "platon" --datadir .\data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --ipcdisable --nodekey ".\data1\platon\nodekey"
 ```
-Note that all nodes except the first node must be started with --ipcdisable option under Windows.
+Please note: all nodes except the first node must be started with --ipcdisable option under Windows.
 
 - Ubuntu command line:
 ```
