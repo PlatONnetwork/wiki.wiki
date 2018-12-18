@@ -9,7 +9,7 @@
 1. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
 - Windows通过浏览器下载后修改文件名
 ```
-D:\platon-node> mv ethkey-windows-amd64.exe ethkey.exe
+D:\platon-node> move ethkey-windows-amd64.exe ethkey.exe
 ```
 
 - Ubuntu命令行
