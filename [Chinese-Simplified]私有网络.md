@@ -62,7 +62,9 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 记下生成的**Address**
 
-4. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世配置文件模板platon.json保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的 ***节点ID*** ，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。platon.json内容如下：
+4. 生成创世块配置文件`platon.json`
+
+从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世配置文件模板`platon.json`保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的 ***节点ID*** ，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。`platon.json`内容如下：
 ```
 {
     "config": {
@@ -243,10 +245,10 @@ PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d06
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3. 修改创世块配置文件platon.json。
+3. 修改创世块配置文件`platon.json`。
 
 将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。
-需要修改platon.json文件：
+需要修改`platon.json`文件：
 - `node0-pubkey`为步骤2生成的节点0的 ***节点ID*** 
 - `node1-pubkey`为步骤2生成的节点1的 ***节点ID*** 
 - `node0-account-address`为步骤1生成的节点0的 ***Address***
