@@ -172,18 +172,20 @@ WARNING: The data being saved is truncated to 1024 characters.
 
 4. 获取platon源代码
 ```
+C:\Users\PlatON> mkdir %GOPATH%\src\github.com\PlatONnetwork\ %GOPATH%\bin
 C:\Users\PlatON> git clone https://github.com/PlatONnetwork/PlatON-Go.git
-C:\Users\PlatON> cd PlatON-Go
+C:\Users\PlatON> move PlatON-Go %GOPATH%\src\github.com\PlatONnetwork
+C:\Users\PlatON> cd %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go
 ```
 
 5. 开始构建
 
 编译platon的命令是：
 ```
-C:\Users\PlatON\PlatON-Go> go install -v ./cmd/platon
+C:\Users\PlatON\src\github.com\PlatONnetwork\PlatON-Go> go install -v ./cmd/platon
 ```
 
 6. 将编译生成的`platon.exe`文件拷贝到`D:\platon-node`目录
 ```
-C:\Users\PlatON> mv %GOPATH%\bin\platon.exe D:\platon-node
+C:\Users\PlatON\src\github.com\PlatONnetwork\PlatON-Go> move %GOPATH%\bin\platon.exe D:\platon-node
 ```
