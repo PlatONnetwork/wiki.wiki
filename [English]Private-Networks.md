@@ -327,8 +327,9 @@ $ ./platon --identity "platon" --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 
 - Windows command line:
 ```
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
-D:\platon-node> platon.exe --identity "platon" --datadir .\data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey ".\data1\platon\nodekey"
+D:\platon-node> platon.exe --identity "platon" --datadir .\data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --ipcdisable --nodekey ".\data1\platon\nodekey"
 ```
+Note that all nodes except the first node must be started with --ipcdisable option under Windows.
 
 - Ubuntu command line:
 ```
