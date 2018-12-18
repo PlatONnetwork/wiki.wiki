@@ -62,7 +62,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 记下生成的**Address**
 
-4. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世配置文件模板platon.json保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的***节点ID***，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。platon.json内容如下：
+4. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世配置文件模板platon.json保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的 ***节点ID*** ，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。platon.json内容如下：
 ```
 {
     "config": {
@@ -209,30 +209,91 @@ Repeat passphrase:
 Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 ```
 
-2. 使用ethkey工具分别为两个节点生成节点ID和节点私钥。
+2. 使用ethkey工具分别为两个节点生成节点ID和节点私钥
+- Windows命令行：
+```
+D:\platon-node> ethkey.exe genkeypair
+Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
+PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
+PublicKey :  8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
 
-3. 生成创世块配置文件platon.json。
+D:\platon-node> ethkey.exe genkeypair
+Address   :  0x44b8d81F443DdEF731CE02831203afcd9F2027da
+PrivateKey:  9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320
+PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d061aa66058df501b90dc329369ecee475c7ba52b31b25edad44aac0d9847e06
+```
 
-将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。其中`your-node-pubkey`为节点ID，端口为节点网络端口。
-将节点0的coinbase账户为集群网络的pre-fund账户，为其设定一定的余额：
+- Ubuntu命令行：
+```
+$ chmod u+x ethkey
+$ ./ethkey genkeypair
+Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
+PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
+PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
+
+$ chmod u+x ethkey
+$ ./ethkey genkeypair
+Address   :  0x44b8d81F443DdEF731CE02831203afcd9F2027da
+PrivateKey:  9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320
+PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d061aa66058df501b90dc329369ecee475c7ba52b31b25edad44aac0d9847e06
+```
+PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
+
+3. 修改创世块配置文件platon.json。
+
+将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。
+需要修改platon.json文件：
+- `node0-pubkey`为步骤2生成的节点0的 ***节点ID*** 
+- `node1-pubkey`为步骤2生成的节点1的 ***节点ID*** 
+- `node0-account-address`为步骤1生成的节点0的 ***Address***
+- `node1-account-address`为步骤1生成的节点1的 ***Address***
+
 ```
 ……
   "cbft": {
   "initialNodes": [
-    "enode://your-node-pubkey0@127.0.0.1:16789",
-    "enode://your-node-pubkey1@127.0.0.1:16790"]
+    "enode://node0-pubkey0@127.0.0.1:16789",
+    "enode://node1-pubkey1@127.0.0.1:16790"]
   }
 ……
   "alloc": {
-    "9a568e649c3a9d43b7f565ff2c835a24934ba447": {
+    "node0-account-address": {
+      "balance": "999000000000000000000"
+    },
+    "node1-account-address": {
       "balance": "999000000000000000000"
     }
   },
 ……
 ```
 
-4. 生成两个节点的nodekey文件，文件内容为节点私钥
-   节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下
+4. 分别生成两个节点的nodekey文件，文件内容为节点私钥
+
+   节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下。
+
+   注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
+
+- Windows命令行：
+```
+D:\platon-node> mkdir .\data0\platon
+D:\platon-node> echo 1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36 > .\data0\platon\nodekey
+D:\platon-node> type .\data0\platon\nodekey
+
+D:\platon-node> mkdir .\data1\platon
+D:\platon-node> echo 9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320> .\data1\platon\nodekey
+D:\platon-node> type .\data1\platon\nodekey
+```
+
+- Ubuntu命令行：
+```
+$ mkdir -p ./data0/platon
+$ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./data0/platon/nodekey
+$ cat ./data0/platon/nodekey
+
+$ mkdir -p ./data1/platon
+$ echo "9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320" > ./data1/platon/nodekey
+$ cat ./data1/platon/nodekey
+```
 
 5. 为节点0初始化创世块信息，拉起节点0
 - Windows命令行：
