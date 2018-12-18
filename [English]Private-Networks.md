@@ -11,7 +11,7 @@ We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\pl
 
 - Modify the file name after downloading to `D:\platon-node` through the browser under Windows
 ```
-D:\platon-node> mv ethkey-windows-amd64.exe ethkey.exe
+D:\platon-node> move ethkey-windows-amd64.exe ethkey.exe
 ```
 
 - Ubuntu command line
