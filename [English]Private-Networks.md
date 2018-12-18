@@ -184,12 +184,14 @@ In order to run multiple `platon` nodes locally, you must ensure that:
 1. Create two data directories called data0 and data1 in platon-node directory and two new coinbase accounts for each of the two nodes:
 - Windows command line:
 ```
+D:\platon-node> mkdir data0
 D:\platon-node> platon.exe --datadir .\data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
 Repeat passphrase:
 Address: {9a568e649c3a9d43b7f565ff2c835a24934ba447}
 
+D:\platon-node> mkdir data1
 D:\platon-node> platon.exe --datadir .\data1 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
@@ -199,12 +201,14 @@ Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 
 - Ubuntu command line:
 ```
+$ mkdir -p data0
 $ ./platon --datadir ./data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
 Repeat passphrase:
 Address: {9a568e649c3a9d43b7f565ff2c835a24934ba447}
 
+$ mkdir -p data1
 $ ./platon --datadir ./data1 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
