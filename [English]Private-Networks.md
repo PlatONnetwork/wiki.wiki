@@ -11,7 +11,7 @@ Please note: the following operations are performed in the working directory.
 
 1. **Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0).**
 
-- Modify the file name after downloading to `D:\platon-node` through the browser under Windows
+- Modify the file name after downloading to `D:\platon-node` through the browser on Windows
 ```
 D:\platon-node> move ethkey-windows-amd64.exe ethkey.exe
 ```
@@ -172,8 +172,8 @@ You can perform any operation on it, just like on a single node in a public netw
 8. **Running in the background**
 
 So far we have let the `platon` process run in the foreground, which locks the terminal, and if we quit the terminal the program will exit.
-Background running is not supported under Windows.
-Now start the program with nohup under Ubuntu:
+Background running is not supported on Windows.
+Now start the program with nohup on Ubuntu:
 ```
 $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data/platon/nodekey" &
 ```
@@ -331,7 +331,7 @@ $ ./platon --identity "platon" --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
 D:\platon-node> platon.exe --identity "platon" --datadir .\data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --ipcdisable --nodekey ".\data1\platon\nodekey"
 ```
-Please note: all nodes except the first node must be started with --ipcdisable option under Windows.
+Please note: all nodes except the first node must be started with --ipcdisable option on Windows.
 
 - Ubuntu command line:
 ```
