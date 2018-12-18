@@ -17,11 +17,23 @@ If you are unable to connect to external networks, or if you want to test Platon
 ### Connecting to nodes
 
 The `platon` console can be accessed over HTTP:
+- Windows command line
+```
+D:\platon-node> .\platon.exe attach http://localhost:6789
+```
+
+- Linux command line
 ```
 $ ./platon attach http://localhost:6789
 ```
 
 Or using IPC:
+- Windows command line
+```
+D:\platon-node> .\platon.exe attach ipc:./data/platon.ipc
+```
+
+- Linux command line
 ```
 $ ./platon attach ipc:./data/platon.ipc
 ```
