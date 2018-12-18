@@ -8,12 +8,22 @@ We assumes that the working directory is ~/platon-node on Ubuntu and is D:\plato
 ## Single node environment
 
 1. Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0).
+- Modify the file name after downloading through the browser under Windows
+```
+D:\platon-node> mv ethkey-windows-amd64.exe ethkey.exe
+```
+
+- Ubuntu command line
+```
+$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/ethkey-linux-amd64
+$ mv ethkey-linux-amd64 ethkey
+```
 
 2. Run the public and private key pair generation tool `ethkey` to generate a node ID and a node private key.
 
 - Windows command line:
 ```
-C:\Users\xxx>.\ethkey genkeypair
+D:\platon-node> ethkey.exe genkeypair
 Address : 0xA9051ACCa5d9a7592056D07659f3F607923173ad
 PrivateKey: 1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
 PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
@@ -105,7 +115,7 @@ $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./da
 $ cat ./data/platon/nodekey
 ```
 
-6. Use the genesis file to execute the following command to initialize the genesis information:
+6. Execute the following command to initialize the genesis state:
 
 - Windows command line:
 ```
@@ -154,6 +164,7 @@ You can perform any operation on it, just like on a single node in a public netw
 8. Running in the background
 
 So far we have let the `platon` process run in the foreground, which locks the terminal, and if we quit the terminal the program will exit.
+Background running is not supported under Windows.
 Now start the program with nohup under Ubuntu:
 ```
 $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data/platon/nodekey" &
@@ -171,6 +182,22 @@ In order to run multiple `platon` nodes locally, you must ensure that:
 - The IPC port must be restricted or unique
 
 1. Create two data directories called data0 and data1 in platon-node directory and two new coinbase accounts for each of the two nodes:
+- Windows command line:
+```
+D:\platon-node> platon.exe --datadir .\data0 account new
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {9a568e649c3a9d43b7f565ff2c835a24934ba447}
+
+D:\platon-node> platon.exe --datadir .\data1 account new
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
+```
+
+- Ubuntu command line:
 ```
 $ ./platon --datadir ./data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
@@ -209,12 +236,26 @@ Make the coinbase account of node 0 the pre-fund account of the cluster and set 
 4. Create a file called `nodekey` for each node and save the node's private key to it.
 
 5. Initialize the genesis information for node 0 and start the node:
+- Windows command line:
+```
+D:\platon-node> platon.exe --datadir .\data0 init platon.json
+D:\platon-node> platon.exe --identity "platon" --ipcdisable --datadir .\data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data0\platon\nodekey"
+```
+
+- Ubuntu command line:
 ```
 $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data0/platon/nodekey"
 ```
 
 6. Initialize the genesis information for node 1 and start the node:
+- Windows command line:
+```
+D:\platon-node> platon.exe --datadir .\data1 init platon.json
+D:\platon-node> platon.exe --identity "platon" --ipcdisable --datadir .\data1 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data1\platon\nodekey"
+```
+
+- Ubuntu command line:
 ```
 $ ./platon --datadir ./data1 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data1/platon/nodekey"
