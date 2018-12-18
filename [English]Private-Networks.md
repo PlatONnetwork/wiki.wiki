@@ -8,7 +8,7 @@ We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\pl
 ## Single node environment
 
 1. Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0).
-- Modify the file name after downloading through the browser under Windows
+- Modify the file name after downloading to `D:\platon-node` through the browser under Windows
 ```
 D:\platon-node> mv ethkey-windows-amd64.exe ethkey.exe
 ```
