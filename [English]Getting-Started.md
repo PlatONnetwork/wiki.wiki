@@ -27,12 +27,6 @@ D:\platon-node> platon.exe attach http://localhost:6789
 $ ./platon attach http://localhost:6789
 ```
 
-Or using IPC:
-- Windows command line
-```
-D:\platon-node> platon.exe attach ipc:./data/platon.ipc
-```
-
 - Linux command line
 ```
 $ ./platon attach ipc:./data/platon.ipc
