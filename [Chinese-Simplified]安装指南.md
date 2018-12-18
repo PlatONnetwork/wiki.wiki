@@ -131,7 +131,7 @@ Window环境支持以下三种安装方式。
 ### 官方二进制下载安装
 Windows版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe)下载。下载后无需安装直接拷贝到`D:\platon-node`目录即可使用。
 ```
-C:\Users\PlatON> mv platon-linux-amd64 D:\platon-node\platon
+C:\Users\PlatON> mv platon-windows-amd64.exe D:\platon-node\platon.exe
 ```
 
 ### Chocolatey安装
