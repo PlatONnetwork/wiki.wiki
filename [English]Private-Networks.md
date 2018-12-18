@@ -267,8 +267,8 @@ Modify the platon.json file:
 ……
   "cbft": {
   "initialNodes": [
-    "enode://node0-pubkey0@127.0.0.1:16789",
-    "enode://node1-pubkey1@127.0.0.1:16790"]
+    "enode://node0-pubkey@127.0.0.1:16789",
+    "enode://node1-pubkey@127.0.0.1:16790"]
   }
 ……
   "alloc": {
