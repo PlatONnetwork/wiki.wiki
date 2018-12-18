@@ -18,7 +18,7 @@ PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装�
 可通过以下`http`方式 进入`platon`控制台
 - Windows命令行
 ```
-D:\platon-node> .\platon.exe attach http://localhost:6789
+D:\platon-node> platon.exe attach http://localhost:6789
 ```
 
 - Linux命令行：
@@ -29,7 +29,7 @@ $ ./platon attach http://localhost:6789
 或者通过以下 `ipc方式` 进入控制台
 - Windows命令行
 ```
-D:\platon-node> .\platon.exe attach ipc:./data/platon.ipc
+D:\platon-node> platon.exe attach ipc:./data/platon.ipc
 ```
 
 - Linux命令行：
