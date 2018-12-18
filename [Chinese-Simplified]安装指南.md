@@ -37,6 +37,7 @@ Ubuntu版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go
 ### 源码编译安装
 Ubuntu编译环境需要符合以下条件：
 - 系统版本：`Ubuntu 16.04.1 以上`
+- git：`2.19.1以上`
 - 编译器：`gcc(4.8.0+)`
 - go语言开发包：`go(1.7+)`
 
@@ -52,9 +53,14 @@ $ sudo apt-get update
 $ sudo apt-get upgrade gcc
 ```
 
-2.从官方源码库克隆 `platon` 源代码
+2. 安装git
 ```
-$ git clone git@github.com:PlatONnetwork/PlatON-Go.git
+$ sudo apt-get install git
+```
+
+3. 从官方源码库克隆 `platon` 源代码
+```
+$ git clone https://github.com/PlatONnetwork/PlatON-Go.git
 ```
 
 4.执行如下命令编译生成 `platon` 可执行文件
@@ -64,7 +70,7 @@ $ cd PlatON-Go
 $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all
 ```
-生成的 `platon 程序` 可在 platon-go/build/bin 下找到。
+生成的 `platon 程序` 可在 PlatON-Go/build/bin 下找到。
 
 ## <a name="install-for-windows"></a>Windows安装
 Windows运行环境需要符合以下条件：
@@ -92,7 +98,7 @@ Windows版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-G
 
 ### 源码编译安装
 Windows编译环境需要符合以下条件：
-- git：`2.19.1`
+- git：`2.19.1以上`
 - go语言开发包：`go(1.11.1+)`
 - mingw：`mingw（V6.0.0）`
 
@@ -125,7 +131,7 @@ WARNING: The data being saved is truncated to 1024 characters.
 
 4.获取platon源代码
 ```
-C:\Users\PlatON> git clone git@github.com:PlatONnetwork/PlatON-Go.git
+C:\Users\PlatON> git clone https://github.com/PlatONnetwork/PlatON-Go.git
 C:\Users\PlatON> cd PlatON-Go
 ```
 
@@ -133,7 +139,7 @@ C:\Users\PlatON> cd PlatON-Go
 
 编译platon的命令是：
 ```
-C:\Users\PlatON\platon-go> go install -v ./cmd/platon
+C:\Users\PlatON\PlatON-Go> go install -v ./cmd/platon
 ```
 
 生成的 `platon 可执行文件` 在 %GOPATH%\bin 下可找到。
