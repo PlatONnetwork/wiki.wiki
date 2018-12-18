@@ -8,29 +8,58 @@ Follow the appropriate link below to find installation instructions for your pla
 + Usage instructions for Docker 
  
 ## <a name="install-on-ubuntu"></a>Installing on Ubuntu
+We assumes that the installation directory is ~/platon-node. Make sure the platon-node directory has been created.
+```
+$ mkdir -p ~/platon-node
+```
+
 The Ubuntu runtime environment needs to meet the following requirements:
 - System version: `Ubuntu 16.04.1 above`
 - go language development kit: `go(1.7+)`
 
-First check if the go language development kit is installed.
+1. First check if the go language development kit is installed.
 ```
 $ go version
 ```
-If the prompt is empty, it means that go is not installed. If so, install it with the command below:
+If the prompt is empty, it means that golang is not installed. If so, install it with the following steps.
+If golang is already installed and the version is 1.7 and above, skip the following steps.
+If golang version is lower than 1.7, you need to execute `whereis go` to find the installation directory and delete it before installing.
+
+2. Download golang package
 ```
-$ sudo apt-get install golang
+$ wget https://dl.google.com/go/go1.11.1.linux-amd64.tar.gz
 ```
-Verify that `golang` was installed successfully:
+
+3. Extract to `/usr/local/`
+```
+$ sudo tar -C /usr/local/ -xzf go1.11.1.linux-amd64.tar.gz
+```
+
+4. Modify environment variables，open file `~/.bash_profile` and add the following：
+```
+export PATH=$PATH:/usr/local/go/bin
+```
+
+5. Make environment variables take effect
+```
+$ source ~/.bash_profile
+```
+
+6. Verify that `golang` was installed successfully:
 ```
 $ go version
-Go version go1.6.2 linux/amd64
+Go version go1.11.4 linux/amd64
 ```
-If the go version is lower than 1.7, execute the `sudo apt-get upgrade golang` command to upgrade.
+If the prompt is not empty, it means that golang was installed successfully. 
 
 There are three installation methods on Ubuntu.
 
 ### Installing official binary 
-Ubuntu version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64). No setup required.
+Ubuntu version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64). After downloading, you can copy it to `~/platon-node` directory and use it directly.
+```
+$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64
+$ mv platon-linux-amd64 ~/platon-node/platon
+```
 
 ### Installing using PPA
 Todo.
@@ -38,6 +67,7 @@ Todo.
 ### Installing from source
 The Ubuntu build environment needs to meet the following requirements:
 - System version: `Ubuntu 16.04.1 above`
+- git：`2.19.1 above`
 - Compiler: `gcc(4.8.0+)`
 - go language development kit: `go(1.7+)`
 
@@ -55,7 +85,7 @@ $ sudo apt-get upgrade gcc
 
 2. Clone `platon` source code from the official repository:
 ```
-$ git clone git@github.com:PlatONnetwork/PlatON-Go.git
+$ git clone https://github.com/PlatONnetwork/PlatON-Go.git
 ```
 
 4. Execute the following commands to compile the `platon` executable:
@@ -65,9 +95,18 @@ $ cd PlatON-Go
 $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all
 ```
-The compiled `platon` executable can be found under platon-go/build/bin.
+
+5. Copy the compiled `platon` file to `~/platon-node`
+```
+$ mv build/bin/platon ~/platon-node
+```
 
 ## <a name="install-on-windows"></a>Installing on Windows
+We assumes that the installation directory is D:\platon-node. Make sure the platon-node directory has been created.
+```
+C:\Users\PlatON> mkdir D:\platon-node
+```
+
 The Windows runtime environment needs to meet the following requirements:
 - go language development kit: `go(1.7+)`
 - mingw: `mingw(V6.0.0)`
@@ -75,19 +114,22 @@ The Windows runtime environment needs to meet the following requirements:
 Open the command prompt with administrator privileges. Install golang and mingw using Chocolatey. If you don't have Chocolatey, you can follow the instructions on [Chocolatey](https://chocolatey.org).
 
 ```
-C:\Windows\system32> choco install golang
-C:\Windows\system32> choco install mingw
+C:\Users\PlatON> choco install golang
+C:\Users\PlatON> choco install mingw
 ```
 Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. After installation, please make sure that the installed version of Go is 1.7 (or higher).
 ```
-$ go version
+C:\Users\PlatON> go version
 go version go1.11.4 windows/amd64
 ```
 
 There are three installation methods on Windows.
 
 ### Installing official binary 
-Windows version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe). No setup required.
+Windows version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe). After downloading, you can copy it to `D:\platon-node` directory and use it directly.
+```
+$ mv platon-windows-amd64.exe D:\platon-node\platon.exe
+```
 
 ### Installing Chocolatey
 Todo.
@@ -104,7 +146,7 @@ The compilation process is as follows:
 
 2. Open a command prompt with administrator privileges and install git:
 ```
-C:\Windows\system32> choco install git
+C:\Users\PlatON> choco install git
 ```
 Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. 
 
@@ -127,7 +169,7 @@ If this happens, abort and make more room in Path and try again.
 
 4. Get `platon` source code:
 ```
-C:\Users\PlatON> git clone git@github.com:PlatONnetwork/PlatON-Go.git
+C:\Users\PlatON> git clone https://github.com/PlatONnetwork/PlatON-Go.git
 C:\Users\PlatON> cd PlatON-Go
 ```
 
@@ -135,7 +177,10 @@ C:\Users\PlatON> cd PlatON-Go
 
 The command to compile `platon` is:
 ```
-C:\Users\PlatON\platon-go> go install -v ./cmd/platon
+C:\Users\PlatON\PlatON-Go> go install -v ./cmd/platon
 ```
 
-The generated `platon` executable can be found under %GOPATH%\bin.
+6. Copy the compiled `platon.exe` file to `D:\platon-node`
+```
+C:\Users\PlatON> mv %GOPATH%\bin\platon.exe D:\platon-node
+```
