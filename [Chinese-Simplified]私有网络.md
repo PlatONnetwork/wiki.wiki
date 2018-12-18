@@ -168,6 +168,22 @@ $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0
 - ipc端口要么禁止，要么唯一
 
 1. 在platon-node目录下创建目录data0和data1，作为两个节点的数据目录。分别生成两个节点的coinbase账户。
+- Windows命令行：
+```
+D:\platon-node> .\platon --datadir .\data0 account new
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {9a568e649c3a9d43b7f565ff2c835a24934ba447}
+
+D:\platon-node> .\platon --datadir .\data1 account new
+Your new account is locked with a password. Please give a password. Do not forget this password.
+Passphrase:
+Repeat passphrase:
+Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
+```
+
+- Ubuntu命令行：
 ```
 $ ./platon --datadir ./data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
@@ -208,12 +224,26 @@ Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
    节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下
 
 5. 为节点0初始化创世块信息，拉起节点0
+- Windows命令行：
+```
+D:\platon-node> .\platon --datadir .\data0 init platon.json
+D:\platon-node> .\platon --identity "platon" --ipcdisable --datadir .\data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data0\platon\nodekey"
+```
+
+- Ubuntu命令行：
 ```
 $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data0/platon/nodekey"
 ```
 
 6. 为节点1初始化创世块信息，拉起节点1
+- Windows命令行：
+```
+D:\platon-node> .\platon --datadir .\data1 init platon.json
+D:\platon-node> .\platon --identity "platon" --ipcdisable --datadir .\data1 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data1\platon\nodekey"
+```
+
+- Ubuntu命令行：
 ```
 $ ./platon --datadir ./data1 init platon.json
 $ ./platon --identity "platon" --ipcdisable --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey "./data1/platon/nodekey"
