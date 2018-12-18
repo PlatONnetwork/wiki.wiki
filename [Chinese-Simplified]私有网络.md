@@ -7,12 +7,22 @@
 ## 单节点环境
 
 1. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
+- Windows通过浏览器下载后修改文件名
+```
+D:\platon-node> mv ethkey-windows-amd64.exe ethkey.exe
+```
+
+- Ubuntu命令行
+```
+$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/ethkey-linux-amd64
+$ mv ethkey-linux-amd64 ethkey
+```
 
 2. 运行公私钥对生成工具`ethkey`生成节点ID和节点私钥。
 
 - Windows命令行：
 ```
-D:\platon-node> .\ethkey genkeypair
+D:\platon-node> ethkey.exe genkeypair
 Address   :  0xA9051ACCa5d9a7592056D07659f3F607923173ad
 PrivateKey:  1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36
 PublicKey :  8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f5235757abf9873de469498d8cf45f5bb42c215da79d59940e17fcb22dfc127
@@ -151,12 +161,13 @@ $ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 -
 8. 后台不挂起运行
 一般情况下，platon 进程一直在前台进行，这样我们就不能进行其他操作了，并且如果中途退出该终端，程序将退出。
 
+Windows不支持后台运行。
+
 Ubuntu下以nohup方式启动程序：
 ```
 $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data/platon/nodekey" &
 ```
 当shell中提示nohup成功后再按下一次回车，确保不会因为误关闭终端引起的进程退出。
-
 
 ## PlatON 集群环境
 `PlatON集群`是有多节点参与的网络环境，这里我们假设你已经可以构建一个PlatON单节点。并且，我们将构建的是两个节点组成的网络。更多的节点在操作流程上类似。
@@ -170,13 +181,13 @@ $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0
 1. 在platon-node目录下创建目录data0和data1，作为两个节点的数据目录。分别生成两个节点的coinbase账户。
 - Windows命令行：
 ```
-D:\platon-node> .\platon --datadir .\data0 account new
+D:\platon-node> platon.exe --datadir .\data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
 Repeat passphrase:
 Address: {9a568e649c3a9d43b7f565ff2c835a24934ba447}
 
-D:\platon-node> .\platon --datadir .\data1 account new
+D:\platon-node> platon.exe --datadir .\data1 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
 Repeat passphrase:
@@ -226,8 +237,8 @@ Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 5. 为节点0初始化创世块信息，拉起节点0
 - Windows命令行：
 ```
-D:\platon-node> .\platon --datadir .\data0 init platon.json
-D:\platon-node> .\platon --identity "platon" --ipcdisable --datadir .\data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data0\platon\nodekey"
+D:\platon-node> platon.exe --datadir .\data0 init platon.json
+D:\platon-node> platon.exe --identity "platon" --ipcdisable --datadir .\data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data0\platon\nodekey"
 ```
 
 - Ubuntu命令行：
@@ -239,8 +250,8 @@ $ ./platon --identity "platon" --ipcdisable --datadir ./data0 --port 16789 --rpc
 6. 为节点1初始化创世块信息，拉起节点1
 - Windows命令行：
 ```
-D:\platon-node> .\platon --datadir .\data1 init platon.json
-D:\platon-node> .\platon --identity "platon" --ipcdisable --datadir .\data1 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data1\platon\nodekey"
+D:\platon-node> platon.exe --datadir .\data1 init platon.json
+D:\platon-node> platon.exe --identity "platon" --ipcdisable --datadir .\data1 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodekey ".\data1\platon\nodekey"
 ```
 
 - Ubuntu命令行：
