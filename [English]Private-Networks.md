@@ -7,7 +7,8 @@ We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\pl
 
 ## Single node environment
 
-1. Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0).
+1. **Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0).**
+
 - Modify the file name after downloading to `D:\platon-node` through the browser under Windows
 ```
 D:\platon-node> mv ethkey-windows-amd64.exe ethkey.exe
@@ -19,7 +20,7 @@ $ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v
 $ mv ethkey-linux-amd64 ethkey
 ```
 
-2. Run the public and private key pair generation tool `ethkey` to generate a node ID and a node private key.
+2. **Run the public and private key pair generation tool `ethkey` to generate a node ID and a node private key.**
 
 - Windows command line:
 ```
@@ -39,7 +40,8 @@ PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f52
 ```
 PublicKey is the ***node ID***, and PrivateKey its corresponding ***node private key***.
 
-3. Generate a node coinbase account. For testing, you can pre-fund the account in the genesis block:
+3. **Generate a node coinbase account. For testing, you can pre-fund the account in the genesis block.**
+
 - Windows command line:
 ```
 D:\platon-node> platon.exe --datadir .\data account new
@@ -63,7 +65,10 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 Be sure to note the generated **Address**.
 
-4. Download `platon.json` from [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json) to the working directory. Change `your-node-pubkey` into the previously generated node ID to make the local common nodes participate in the consensus. Change `your-account-address` into the account generated in step 3. The contents of platon.json are as follows:
+4. **Generate the genesis configuration file.**
+
+Download `platon.json` from [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json) to the working directory. Change `your-node-pubkey` into the previously generated node ID to make the local common nodes participate in the consensus. Change `your-account-address` into the account generated in step 3. The contents of platon.json are as follows:
+
 ```
 {
     "config": {
@@ -96,7 +101,8 @@ Be sure to note the generated **Address**.
 }
 ```
 
-5. Configure the private key file of the node:
+5. **Configure the private key file of the node.**
+
 Note that the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
 
 - Windows command line:
@@ -115,7 +121,7 @@ $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./da
 $ cat ./data/platon/nodekey
 ```
 
-6. Execute the following command to initialize the genesis state:
+6. **Execute the following command to initialize the genesis state.**
 
 - Windows command line:
 ```
@@ -131,7 +137,7 @@ The following prompt indicates that a genesis node was successfully created:
 Successfully wrote genesis state
 ```
 
-7. Start nodes
+7. **Start nodes**
 
 - Windows command line:
 ```
@@ -161,7 +167,7 @@ At this time, log records containing the words "blockNumber" and "growth" appear
 We have now built a Platon private network containing a single node with the network name `platon` and a network `ID` of `300`.
 You can perform any operation on it, just like on a single node in a public network.
 
-8. Running in the background
+8. **Running in the background**
 
 So far we have let the `platon` process run in the foreground, which locks the terminal, and if we quit the terminal the program will exit.
 Background running is not supported under Windows.
@@ -181,7 +187,8 @@ In order to run multiple `platon` nodes locally, you must ensure that:
 - Each node must know about the other
 - The IPC port must be restricted or unique
 
-1. Create two data directories called data0 and data1 in platon-node directory and two new coinbase accounts for each of the two nodes:
+1. **Create two data directories called data0 and data1 in platon-node directory and two new coinbase accounts for each of the two nodes.**
+
 - Windows command line:
 ```
 D:\platon-node> mkdir data0
@@ -215,7 +222,8 @@ Passphrase:
 Repeat passphrase:
 Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 ```
-2. Run`ethkey` to generate a node ID and a node private key for each of the two nodes.
+2. **Run`ethkey` to generate a node ID and a node private key for each of the two nodes.**
+
 - Windows command line:
 ```
 D:\platon-node> ethkey.exe genkeypair
@@ -245,7 +253,7 @@ PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d06
 ```
 PublicKey is the ***node ID***, and PrivateKey its corresponding ***node private key***.
 
-3. Modify the genesis configuration file platon.json.
+3. **Modify the genesis configuration file platon.json.**
 
 Add the node information of the two nodes to the **initialNodes** array. Since we are generating a cluster consisting of two nodes, the array length will be two. 
 
@@ -274,7 +282,7 @@ Modify the platon.json file:
 ……
 ```
 
-4. Create a file called `nodekey` for each node and save the node's private key to it.
+4. **Create a file called `nodekey` for each node and save the node's private key to it.**
 
 Note that the echo command line argument is the node private key and needs to be replaced with the node private key generated in step 2.
 
@@ -300,7 +308,8 @@ $ echo "9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320" > ./da
 $ cat ./data1/platon/nodekey
 ```
 
-5. Initialize the genesis information for node 0 and start the node:
+5. **Initialize the genesis information for node 0 and start the node.**
+
 - Windows command line:
 ```
 D:\platon-node> platon.exe --datadir .\data0 init platon.json
@@ -313,7 +322,8 @@ $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data0/platon/nodekey"
 ```
 
-6. Initialize the genesis information for node 1 and start the node:
+6. **Initialize the genesis information for node 1 and start the node.**
+
 - Windows command line:
 ```
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
@@ -326,4 +336,4 @@ $ ./platon --datadir ./data1 init platon.json
 $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data1/platon/nodekey"
 ```
 
-7. The cluster is set up successfully when both nodes indicate that consensus was reached and that blocks are being inserted into the chain.
+7. **The cluster is set up successfully when both nodes indicate that consensus was reached and that blocks are being inserted into the chain.**
