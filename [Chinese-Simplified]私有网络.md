@@ -181,12 +181,14 @@ $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0
 1. 在platon-node目录下创建目录data0和data1，作为两个节点的数据目录。分别生成两个节点的coinbase账户。
 - Windows命令行：
 ```
+D:\platon-node> mkdir data0
 D:\platon-node> platon.exe --datadir .\data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
 Repeat passphrase:
 Address: {9a568e649c3a9d43b7f565ff2c835a24934ba447}
 
+D:\platon-node> mkdir data1
 D:\platon-node> platon.exe --datadir .\data1 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
@@ -196,12 +198,14 @@ Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 
 - Ubuntu命令行：
 ```
+$ mkdir -p data0
 $ ./platon --datadir ./data0 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
 Repeat passphrase:
 Address: {9a568e649c3a9d43b7f565ff2c835a24934ba447}
 
+$ mkdir -p data1
 $ ./platon --datadir ./data1 account new
 Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase:
