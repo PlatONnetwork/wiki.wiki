@@ -3,7 +3,7 @@ Sometimes you might not need to connect to the live public network, you can inst
 
 We assume you are able to install `platon` following the [Installation Instructions]([English]installation-instructions).
 
-We assumes that the working directory is ~/platon-node on Ubuntu and is D:\platon-node on Windows. Please ensure that the platon program generated in Installation Instructions is copied to the working directory. Note that the following operations are performed in the working directory.
+We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\platon-node` on Windows. Please ensure that the platon program generated in Installation Instructions is copied to the working directory. Note that the following operations are performed in the working directory.
 
 ## Single node environment
 
