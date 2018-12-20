@@ -37,7 +37,7 @@ The PlatON Foundation will support community partners to develop enterprise vers
 There are various community projects seeking to create a graphical interface for an PlatON wallet that you can refer to. However, PlatON does not endorse any of these projects, so you need to make your own evaluation of any such offering.
 
 ## What is Energon？
-Each dapp running on PlatON needs to consume a certain amount of resources (including computing power, bandwidth, storage, data, etc.). Energon is used to pay for transaction fees that are priced based on resource usage.
+Each Dapp running on PlatON needs to consume a certain amount of resources (including computing power, bandwidth, storage, data, etc.). Energon is used to pay for transaction fees that are priced based on resource usage.
 
 ## When I connect to TestNet, how do I apply for Energon to test the transfer function?
 
