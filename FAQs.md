@@ -1,4 +1,4 @@
-> Answers to questions about PlatON
+> Answers to frequently asked questions about PlatON
 
 These FAQs are provided for informational purposes only and should not be relied upon exclusively or considered representations or warranties of any kind. Please refer to the GitHub repository and other resources for more detailed information.
 
