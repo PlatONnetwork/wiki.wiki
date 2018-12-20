@@ -1,52 +1,53 @@
+> Answers to questions about PlatON
 
 These FAQs are provided for informational purposes only and should not be relied upon exclusively or considered representations or warranties of any kind. Please refer to the GitHub repository and other resources for more detailed information.
 
-1. What is PlatON?
+## What is PlatON?
 
 More than a blockchain platform, PlatON introduces a trustless computing architecture to address scalability and privacy issues. This is achieved through advanced encryption algorithms including verifiable computing, homomorphic encryption, secure multiparty computing, and more. This resulting technology allows the executing of more heavy, data-privated smart contracts. For more information, please read the PlatON Technical White Paper.
 
-2. Which programming language/s do you use?
+## Which programming language/s do you use?
 
 We use Golang to develop the PlatON. Besides Golang we use Python, Java, C++, and other languages to implement SDKs and applications.
 
-3. Is PlatON released under open-source software license?
+## Is PlatON released under open-source software license?
 
 Yes, PlatON has developed under an open-source LGPL3.0 software license.
 
-4. How can I access an PlatON network?
+## How can I access an PlatON network?
 
 You can access an PlatON network with your private key. The Baleyworld TestNet will be available at the end of December 2018, and Trantor mainnet will go alive at the end of September 2018. Please note the networks are run independently by the community and you need to do your own community research to find the networks that work for you. Please be mindful of applications requesting your private key - some of them may be scammers wishing to steal your key. Do thorough research before potentially giving out access to your account.
 
-5. Can I launch a blockchain myself using the PlatON software?
+## Can I launch a blockchain myself using the PlatON software?
 
 PlatON is developed under an open-source LGPL3.0 license. Anyone can use the PlatON for free. 
 
 Entrepreneurs interested in building their own blockchain derived from our PlatON Software can fork our repository and customize it for their use.
 
-6. Is PlatON designed for the creation of private or public permissioned blockchains?
+## Is PlatON designed for the creation of private or public permissioned blockchains?
 
 Currently PlatON cannot be used to create both private and public permissioned blockchains. 
 
 The PlatON Foundation will support community partners to develop enterprise version.
 
-7. Where can I download an PlatON wallet? 
+## Where can I download an PlatON wallet? 
 
  There is a graphical wallet for an basic PlatON wallet (a.k.a.“Samurai”) provided along with the PlatON Software.
 
 There are various community projects seeking to create a graphical interface for an PlatON wallet that you can refer to. However, PlatON does not endorse any of these projects, so you need to make your own evaluation of any such offering.
 
-8. What is Energon？
+## What is Energon？
 Each dapp running on PlatON needs to consume a certain amount of resources (including computing power, bandwidth, storage, data, etc.). Energon is used to pay for transaction fees that are priced based on resource usage.
 
-9. When I connect to TestNet, how do I apply for Energon to test the transfer function?
+## When I connect to TestNet, how do I apply for Energon to test the transfer function?
 
 Developers can visit the PlatON official website to apply for TestNet Energon.
 
-10. Are there transaction fees on PlatON?
+## Are there transaction fees on PlatON?
 
 Yes. In Platon, You need to pay a certain amount of Energon as miner reward for every transaction. 
 
-11. What consensus protocol does PlatON use?
+## What consensus protocol does PlatON use?
 
 PlatON's consensus as known as Giskard combined the PoS and BFT mechanisms.
 
@@ -54,15 +55,15 @@ Energon holders continue to vote through staking to maintain a small list of dyn
 
 PlatON adopts a parallel BFT consensus, that is, block production and block validation are performed in parallel, which greatly improves the rate of block production while ensuring BFT 1/3 fault tolerance.
 
-12. Will block producers be required to stake in order to be able to verify transactions and create new blocks?
+## Will block producers be required to stake in order to be able to verify transactions and create new blocks?
 
 Yes. This is the only way a platform participant can become a block producer candidate.
 
-13. Are all energon holders able to cast votes to elect block producers?
+## Are all energon holders able to cast votes to elect block producers?
 
 Yes. However,  the staking amount of a vote depends on the size of the vote pool and the total amount of Energon.
 
-14. What is the difference between smart contract on PlatON and Ethereum?
+## What is the difference between smart contract on PlatON and Ethereum?
 
 Unlike Ethereum smart contracts mainly written in solidity, Platon's smart contracts are divided into three categories.
 
@@ -72,11 +73,11 @@ Unlike Ethereum smart contracts mainly written in solidity, Platon's smart contr
 
 **Privacy-preserving Contracts** also support high-level language development and compile to executable Intermediate Language (LLVM IR). The input data to private contracts is stored locally on data nodes. The data nodes perform private computation off the chain using secure multiparty computation, and submit the computation result to the chain.
 
-15. Can my data be exchanged through Platon under the premise of ensuring privacy?
+## Can my data be exchanged through Platon under the premise of ensuring privacy?
 
 PlatON's privacy-preserving contracts can be used for secure transactions of data. Privacy-preserving contracts guarantee data privacy and the automatic delivery of data and tokens between two parties in a transaction.
 
-16. How can I join the PlatON community？
+## How can I join the PlatON community？
 
 There are numerous ways to join the PlatON Community:
 - Via email support@platon.network
