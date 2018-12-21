@@ -49,7 +49,7 @@
   - [web3.db](#web3.db)
 
 ## 概览
-> client-sdk-js是PlatON面向js开发者，提供的PlatON公链的js开发工具包
+> Javascript SDK是PlatON面向js开发者，提供的PlatON公链的js开发工具包
 
 ## 版本说明
 
