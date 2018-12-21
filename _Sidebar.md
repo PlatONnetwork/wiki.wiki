@@ -16,7 +16,7 @@
 - Verifiable Contract
 - Private Contract
 
-**Client SDK**
+**Interact with PlatON**
 - Javascript SDK
 - Java SDK
 - Python SDK
