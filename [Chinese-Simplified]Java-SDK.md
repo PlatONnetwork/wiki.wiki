@@ -66,7 +66,7 @@
         -   [web3Sha3](#web3sha3)
         
 # 概览
-> client-sdk-java是PlatON面向java开发者，提供的PlatON公链的java开发工具包
+> Java SDK是PlatON面向java开发者，提供的PlatON公链的java开发工具包
 
 # 版本说明
 
