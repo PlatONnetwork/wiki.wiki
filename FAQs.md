@@ -67,15 +67,15 @@ Yes. However,  the staking amount of a vote depends on the size of the vote pool
 
 Unlike Ethereum smart contracts mainly written in solidity, Platon's smart contracts are divided into three categories.
 
-**Basic Contracts** support high-level language development and compiles to executable Wasm. Transactions that trigger basic contracts are packaged by the consensus nodes, and the nodes in the entire network repeat the verification. The statuses of the basic contracts are saved to the public ledger.
+**Wasm Contracts** support high-level language development and compiles to executable Wasm. Transactions that trigger wasm contracts are packaged by the consensus nodes, and the nodes in the entire network repeat the verification. The statuses of the wasm contracts are saved to the public ledger.
 
-**Verifiable Contracts** are developed and published in the same way as basic contracts; they also compile to executable Wasm. The state transitions of verifiable contracts are asynchronously executed by computation nodes off the chain. After a computation is completed, the new state and the state transition proof are submitted to the chain, and the entire network of nodes can quickly verify the correctness and update the new state to the public ledger. Verifiable contracts support complex, heavy computing logic without affecting the performance of the entire chain.
+**Verifiable Contracts** are developed and published in the same way as wasm contracts; they also compile to executable Wasm. The state transitions of verifiable contracts are asynchronously executed by computation nodes off the chain. After a computation is completed, the new state and the state transition proof are submitted to the chain, and the entire network of nodes can quickly verify the correctness and update the new state to the public ledger. Verifiable contracts support complex, heavy computing logic without affecting the performance of the entire chain.
 
-**Privacy-preserving Contracts** also support high-level language development and compile to executable Intermediate Language (LLVM IR). The input data to private contracts is stored locally on data nodes. The data nodes perform private computation off the chain using secure multiparty computation, and submit the computation result to the chain.
+**Privacy Contracts** also support high-level language development and compile to executable Intermediate Language (LLVM IR). The input data to privacy contracts is stored locally on data nodes. The data nodes perform private computation off the chain using secure multiparty computation, and submit the computation result to the chain.
 
 ## Can my data be exchanged through Platon under the premise of ensuring privacy?
 
-PlatON's privacy-preserving contracts can be used for secure transactions of data. Privacy-preserving contracts guarantee data privacy and the automatic delivery of data and tokens between two parties in a transaction.
+PlatON's privacy contracts can be used for secure transactions of data. Privacy contracts guarantee data privacy and the automatic delivery of data and tokens between two parties in a transaction.
 
 ## How can I join the PlatON community？
 
