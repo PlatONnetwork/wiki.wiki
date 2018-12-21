@@ -12,7 +12,7 @@
 - Wallet[PlatON Samurai]
 
 **Development**
-- Normal Contract
+- Wasm Contract
 - Verifiable Contract
 - Private Contract
 
