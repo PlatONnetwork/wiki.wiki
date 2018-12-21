@@ -16,12 +16,12 @@
 - Verifiable Contract
 - Private Contract
 
-**JSON RPC API**
-- Javascript API
-- Python API
-- Java API
-- Andriod API
-- iOS API
+**Client SDK**
+- Javascript SDK
+- Java SDK
+- Python SDK
+- Andriod SDK
+- iOS SDK
 
 **Technologies**
 - Webassebly on PlatON
