@@ -12,16 +12,16 @@ For getting started guides, see here
 
 * [Step-by-Step Guide: Getting Started with PlatON]([English]getting-started)
 * [Step-by-Step Guide: Getting Started with PlatON Wallet]
-* [Create a Normal Contract in PlatON]
-* [Create a Private Contract in PlatON]
+* [Create a Wasm Contract in PlatON]
 * [Create a Verifiable Contract in PlatON]
+* [Create a Privacy Contract in PlatON]
 * [How to create a private PlatON network Comments Feed]([English]private-networks)
 
 ## Downloads
 PlatON Clients and Tools include:
 - [Go PlatON](https://github.com//PlatONnetwork/PlatON-Go), fully working, Golang implementation of the PlatON protocol
 - [Java PlatON](https://github.com//PlatONnetwork/PlatON-Java), Java implementation of the PlatON protocol
-- [Private Contract Compiler], the Compiler for private contract based on secure multi-party computation
+- [Wasm Contract Compiler], the Compiler for wasm contract based on secure multi-party computation
 - [llvm-jit], the wrapper around the LLVM JIT
 - [pWASM], PlatON flavored WebAssembly
 - [pWASM-compiler], the compiler for PWasm
