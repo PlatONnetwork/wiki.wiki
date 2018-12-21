@@ -9,7 +9,7 @@
 
 **User Interfaces**
 - Command line interface
-- Wallet
+- Wallet[PlatON Samurai]
 
 **Development**
 - Normal Contract
