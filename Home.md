@@ -11,10 +11,10 @@ To get the basic concepts of PlatON visit [https://www.platon.network](https://w
 For getting started guides, see here
 
 * [Step-by-Step Guide: Getting Started with PlatON]([English]getting-started)
-* [Step-by-Step Guide: Getting Started with PlatON Wallet]
+* [Step-by-Step Guide: Getting Started with PlatON Wallet]([English]Wallet(PlatON-Samurai)
 * [Create a Wasm Contract in PlatON]
 * [Create a Verifiable Contract in PlatON]
-* [Create a Privacy Contract in PlatON]
+* [Create a Privacy Contract in PlatON]([English]PlatON-Privacy-Contract-Guide)
 * [How to create a private PlatON network Comments Feed]([English]private-networks)
 
 ## Downloads
