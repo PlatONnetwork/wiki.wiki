@@ -59,7 +59,7 @@ Samurai适用于Windows/MacOS/Linux,下载请点击[这里](https://github.com/P
 
 - [如何导入/恢复一个已有的钱包](_钱包#import_wallet)
 
-- [如何发送、接收ATP](_钱包#send_recv_atp)
+- [如何发送、接收Energon](_钱包#send_recv_energon)
 
 ### 共享钱包
 
@@ -69,7 +69,7 @@ Samurai适用于Windows/MacOS/Linux,下载请点击[这里](https://github.com/P
 
 - [如何添加已创建的共享钱包](_共享钱包#how_to_add)
 
-- [如何使用共享钱包发送、接收ATP](_共享钱包#how_to_use)
+- [如何使用共享钱包发送、接收Energon](_共享钱包#how_to_use)
 
 ### 交易
 
