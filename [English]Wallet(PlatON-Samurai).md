@@ -84,7 +84,7 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 
 ### Meta-smart contracts
 
-- [What is Meta-smart contract and it’s usage_platon_meta_smart_contract#what_is_msc)
+- [What is Meta-smart contract and it’s usage](_platon_meta_smart_contract#what_is_msc)
 
 - [How to deploy a contract](_platon_meta_smart_contract#how_to_deploy)
 
