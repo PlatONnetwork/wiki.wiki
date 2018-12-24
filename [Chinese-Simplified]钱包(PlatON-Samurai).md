@@ -25,22 +25,22 @@ Samurai适用于Windows/MacOS/Linux,下载请点击[这里](https://github.com/P
 
 + **Windows安装说明：**
 ```
-下载Windows安装程序samurai-v0.3.0.exe。
+下载Windows安装程序samurai.exe。
 双击安装程序并按照说明进行操作。
 安装程序会在桌面上添加Samurai的快捷方式。
 ```
 
 + **macOS安装说明：**
 ```
-下载samurai-v0.3.0.dmg文件。
-双击该samurai-v0.3.0.dmg文件以装入磁盘映像。
+下载samurai.dmg文件。
+双击该samurai.dmg文件以装入磁盘映像。
 将samurai.app文件拖到磁盘映像中的Applications文件夹的链接中。
 ```
 
 + **Linux安装说明：**
 ```
-下载samurai-v0.3.0.tar.gz文件。
-导航到下载位置并解压缩samurai-v0.3.0.tar.gz。
+下载samurai.tar.gz文件。
+导航到下载位置并解压缩samurai.tar.gz。
 提取的文件包含可执行文件samurai。
 ```
 
