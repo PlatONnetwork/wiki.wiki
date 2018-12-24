@@ -83,21 +83,21 @@
 1. jdk1.8
 
 ### maven
-1. 仓库地址 http://sdk.juzix.net/content/groups/public/
+1. 仓库地址 http://sdk.platon.network/content/groups/public/
 2. maven方式引用
 ```
 <dependency>
     <groupId>com.platon.client</groupId>
     <artifactId>core</artifactId>
-    <version>0.2.0</version>
+    <version>x.x.x</version>
 </dependency>
 ```
 3. gradle方式引用
 ```
-compile "com.platon.client:core:0.2.0"
+compile "com.platon.client:core:x.x.x"
 ```
 ### 合约骨架生成工具
-1. 安装包下载 http://sdk.juzix.net/content/groups/public
+1. 安装包下载 https://github.com/PlatONnetwork/client-sdk-java/releases
 2. 解压后说明
 ```
 .
@@ -184,7 +184,7 @@ extern "C" {
 ```
 
 ## 合约骨架生成
-1. ABI(wasm文件)和BIN(json文件)具体生成方法请参考：合约的编写:http://192.168.18.31:8085/doc/zh/sophia/wasm_write.html
+1. Sophia智能合约的编写及其ABI(wasm文件)和BIN(json文件)生成方法请参考 [wiki](https://github.com/PlatONnetwork/wiki/wiki)
 2. 使用合约骨架生成工具
 ```
 web3j sophia generate /path/to/token.wasm /path/to/token.cpp.abi.json -o /path/to/src/main/java -p com.your.organisation.name

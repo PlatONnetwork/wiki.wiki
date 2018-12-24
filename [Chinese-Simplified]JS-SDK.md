@@ -63,7 +63,7 @@
 
 通过node.js引入：
 
-`npm install git@192.168.9.66:PlatON/client-sdk-js.git`
+`cnpm i https://github.com/PlatONnetwork/client-sdk-js`
 
 ### 初始化代码
 
@@ -75,15 +75,15 @@ if (typeof web3 !== 'undefined') {
 } else {
     web3 = new Web3(new Web3.providers.HttpProvider('http://localhost:6789'));
 }
-````
+```
 
 ### 合约
 
-合约部署和调用需要xx工具生成abi（应用程序二进制接口）和bin（WebAssembly的二进制代码），参考[生成方法]()。
+Sophia智能合约的编写及其ABI(wasm文件)和BIN(json文件)生成方法请参考 [wiki](https://github.com/PlatONnetwork/wiki/wiki)
 
 #### 合约示例
 
-[^_^]:
+```
     namespace platon {
         class ACC : public token::Token {
         public:
@@ -133,6 +133,7 @@ if (typeof web3 !== 'undefined') {
         }
     }
     //platon autogen end
+```
 
 #### 部署合约
 
