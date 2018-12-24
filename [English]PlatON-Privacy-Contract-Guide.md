@@ -1,10 +1,10 @@
 - [Privacy Contract Developer Guide](#Privacy%20Contract%20Developer%20Guide)
-    - [Privacy Contract](#Privacy Contract)
-    - [Dependent Components](#Dependent Components)
-    - [Privacy Calculation Basic Type](#Privacy Calculation Basic Type)
-    - [Privacy Calculation Object](#Privacy Calculation Object)
-    - [Privacy Calculation Function Definition](#Privacy Calculation Function Definition)
-    - [Privacy Calculation Customization Process](#Privacy Calculation Customization Process)
+    - [Privacy Contract](#Privacy%20Contract)
+    - [Dependent Components](#Dependent%20Components)
+    - [Privacy Calculation Basic Type](#Privacy%20Calculation%20Basic%20Type)
+    - [Privacy Calculation Object](#Privacy%20Calculation%20Object)
+    - [Privacy Calculation Function Definition](#Privacy%20Calculation%20Function%20Definition)
+    - [Privacy Calculation Customization Process](#Privacy%20Calculation%20Customization%20Process)
     - [Function instance](#function instance)
 
 # Privacy Contract Developer Guide
