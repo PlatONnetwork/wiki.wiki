@@ -49,38 +49,38 @@ Samurai适用于Windows/MacOS/Linux,下载请点击[这里](https://github.com/P
 
 ### 网络初始化
 
-- [怎么加入PlatON测试网络](网络初始化#join_net)
+- [怎么加入PlatON测试网络](_网络初始化#join_net)
 
-- [如何创建并加入PlatON本地私用网络](网络初始化#create_private)
+- [如何创建并加入PlatON本地私用网络](_网络初始化#create_private)
 
 ### 钱包
 
-- [如何创建一个钱包](钱包#create_wallet)
+- [如何创建一个钱包](_钱包#create_wallet)
 
-- [如何导入/恢复一个已有的钱包](钱包#import_wallet)
+- [如何导入/恢复一个已有的钱包](_钱包#import_wallet)
 
-- [如何发送、接收ATP](钱包#send_recv_atp)
+- [如何发送、接收ATP](_钱包#send_recv_atp)
 
 ### 共享钱包
 
-- [什么是共享钱包](共享钱包#what_is)
+- [什么是共享钱包](_共享钱包#what_is)
 
-- [如何创建一个共享钱包](共享钱包#how_to_create)
+- [如何创建一个共享钱包](_共享钱包#how_to_create)
 
-- [如何添加已创建的共享钱包](共享钱包#how_to_add)
+- [如何添加已创建的共享钱包](_共享钱包#how_to_add)
 
-- [如何使用共享钱包发送、接收ATP](共享钱包#how_to_use)
+- [如何使用共享钱包发送、接收ATP](_共享钱包#how_to_use)
 
 ### 交易
 
-- [如何确认交易](交易#comfire_txs)
+- [如何确认交易](_交易#comfire_txs)
 
 ### 元智能合约
 
-- [什么是元智能合约，能干什么](交易#what_is_msc)
+- [什么是元智能合约，能干什么](_交易#what_is_msc)
 
-- [如何部署一个智能合约](交易#how_to_deploy)
+- [如何部署一个智能合约](_交易#how_to_deploy)
 
-- [如何添加别人已部署的合约](交易#how_to_add)
+- [如何添加别人已部署的合约](_交易#how_to_add)
 
-- [怎样运行元智能合约](交易#how_to_run)
+- [怎样运行元智能合约](_交易#how_to_run)
