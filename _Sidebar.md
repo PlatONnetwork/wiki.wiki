@@ -14,7 +14,7 @@
 **Development**
 - Wasm Contract
 - Verifiable Contract
-- Privacy Contract
+-[Privacy Contract](https://github.com/PlatONnetwork/wiki/wiki/[English]PlatON-Privacy-Contract-Guide)
 
 **Interact with PlatON**
 - Javascript SDK

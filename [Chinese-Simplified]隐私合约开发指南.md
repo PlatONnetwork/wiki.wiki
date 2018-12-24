@@ -1,4 +1,4 @@
-- [隐私合约指南](#隐私合约指南)
+- [隐私合约开发指南](#隐私合约开发指南)
     - [隐私合约](#隐私合约)
     - [依赖组件](#依赖组件)
     - [隐私计算基础类型](#隐私计算基础类型)
@@ -13,7 +13,7 @@
 
 ## 隐私合约
 
-隐私合约是元智能合约Sophia的一种，使用C++语言进行开发，运行在PlatON公链节点的隐私合约虚机（PCVM：Private Contract VM）里。隐私合约借助安全多方计算（MPC）的能力，实现了对计算方数据的隐私保护并提供安全的多方计算的服务。
+隐私合约是元智能合约Sophia的一种(注：参见白皮书)，使用C++语言进行开发，运行在PlatON公链节点的隐私合约虚机（PCVM：Private Contract VM）里。隐私合约借助安全多方计算（MPC）的能力，实现了对计算方数据的隐私保护并提供安全的多方计算的服务。
 
 PlatON公链封装了隐私计算运算需要的基础数据类型，并提供这些数据类型的安全运算，用户可以使用这些数据类型，自由组合实现自己的隐私算法。PlatON公链设计并提供了隐私计算安全协议来传输数据和计算结果，参与方计算方在不泄露实际数据前提下，实现安全计算。
 
@@ -27,22 +27,22 @@ PlatON公链封装了隐私计算运算需要的基础数据类型，并提供�
 
 ###  Google Protobuf库
 
-编译pb文件为对应编、解码头文件和源文件， 提供pb消息打包和解包能力。
+编译pb (.proto)文件为对应编、解码头文件和源文件， 提供pb消息打包和解包能力。
 
-### clang编译器
+### Clang编译器
 
-clang编译器对c++语言编译，隐私合约使用c++编写，需要编译生成IR文件（编译中间文件）或字节码文件提供给JIT虚拟机执行。
+Clang编译器对c++语言编译，隐私合约使用c++编写，需要编译生成IR文件（编译中间文件）或字节码文件提供给JIT虚拟机执行。
 
-### plang编译器
+### Plang编译器
 
-plang是PlatON定制的编译器前端，它把隐私合约编译后输出算法IR(或字节码）、wasm智能合约、JAVA代理程序。
+Plang是PlatON定制的编译器前端，它把隐私合约编译后输出为算法IR(或字节码）、wasm智能合约、JAVA代理程序。
 
-plang编译器运行时依赖于clang，它需要与clang安装到同一个目录，一般将plang拷贝到clang所在的目录即可。
+Plang编译器运行时依赖于Clang，它需要与Clang安装到同一个目录，一般将Plang拷贝到Clang所在的目录即可。
 
 
 ##  隐私计算基础类型
 
-  隐私合约支持8位、16位、32位、64位整型以及其他任意长度的整型计算，统一使用**隐私计算**运算类型（**platon::mpc::Integer**）来表示隐私数据，借助MPC计算协议进行多方安全计算。
+  隐私合约支持8位、16位、32位、64位整型以及其他任意长度的整型计算，统一使用**隐私计算**运算类型（**emp::Integer**）来表示隐私数据，借助MPC计算协议进行多方安全计算。
    计算双方的角色要分别为Alice、Bob，支持的隐私计算的算术符包括：**+, -, *, /, |, &, ^, %，移位** 等。
 
 
@@ -51,89 +51,82 @@ plang编译器运行时依赖于clang，它需要与clang安装到同一个目�
 1. 声明32位有符号整型``隐私计算变量``
 
 ```cpp
-platon::mpc::Integer v1(123, ALICE);//声明Alice 隐私计算变量
-platon::mpc::Integer v2(456, BOB);//声明Bob 隐私计算变量
+emp::Integer v1(123, ALICE);//声明Alice 隐私计算变量
+emp::Integer v2(456, BOB);//声明Bob 隐私计算变量
 ```
 
 2.  隐私加法运算
 
 ```cpp
-platon::mpc::Integer result = v1 + v2; //进行隐私加法运算
+emp::Integer result = v1 + v2; //进行隐私加法运算
 ```
 
-3.  获取结果值
+3.  解密获取结果值
 
 ```cpp
 int plain_result = result.reveal_int();//Alice和Bob都获得计算结果579
 ```
-***注意*** : 
+***注意*** :
     1. 隐私计算运算类型变量运算要求Alice和Bob在同类型、同长度的条件下进行，否则计算报错。
     2. 隐私计算运算类型变量运算要求计算双方，一个为Alice角色，另一个为Bob角色，否则计算无法进行。
 
 
 ## 隐私计算对象
 
-当前隐私计算对象仅仅支持整型运算，即**platon::mpc::Integer**，作为隐私计算的实现对象，提供算术运算、绝对值、位运算等隐私安全计算。
+当前隐私计算对象仅仅支持整型运算，即**emp::Integer**，作为隐私计算的实现对象，提供算术运算、绝对值、位运算等隐私安全计算。
 
 ### 接口
 
 ```cpp
-
-    namespace platon
+namespace emp
+{
+    Class Integer :
+    Public Swappable<Integer>,
+    Public Comparable<Integer>
     {
-        namespace mpc
-        {
-            class Integer : 
-                public Swappable<Integer>, 
-                public Comparable<Integer>
-            {
-            
-                Integer(const int8_t& value, int party = PUBLIC);
-	        Integer(const int16_t& value, int party = PUBLIC);
+    Integer(const int8_t& value, int party = PUBLIC);
+    Integer(const int16_t& value, int party = PUBLIC);
+    Integer(const int32_t& value, int party = PUBLIC);
+    Integer(const int64_t& value, int party = PUBLIC);
 
-                Integer(const int32_t& value, int party = PUBLIC);
-		Integer(const int64_t& value, int party = PUBLIC);
+    Integer(unsigned int length, const std::string& value, int party = PUBLIC);
+    Integer(unsigned int length, const void * b);
 
-		Integer(unsigned int length, const std::string& value, int party = PUBLIC);
-		Integer(unsigned int length,  const void * b);
+    ~Integer();
 
-		~Integer();
+    //Comparable
+    Bit geq(const Integer & rhs) const;
+    Bit equal(const Integer & rhs) const;
 
-				//Comparable
-		Bit geq(const Integer & rhs) const;
-		Bit equal(const Integer & rhs) const;
+    //Swappable
+    Integer select(const Bit & sel, const Integer & rhs) const;
+    Integer operator^(const Integer& rhs) const;
 
-		//Swappable
-		Integer select(const Bit & sel, const Integer & rhs) const;
-		Integer operator^(const Integer& rhs) const;
+    Int size() const;
 
-		int size() const;
+    Integer abs() const;
+    Integer& resize(int length, bool signed_extend = true);
+    Integer modExp(Integer p, Integer q);
+    Integer leading_zeros() const;
+    Integer hamming_weight() const;
 
-		Integer abs() const;
-		Integer& resize(int length, bool signed_extend = true);
-		Integer modExp(Integer p, Integer q);
-		Integer leading_zeros() const;
-		Integer hamming_weight() const;
+    Integer operator<<(int shamt)const;
+    Integer operator>>(int shamt)const;
+    Integer operator<<(const Integer& shamt)const;
+    Integer operator>>(const Integer& shamt)const;
 
-		Integer operator<<(int shamt)const;
-		Integer operator>>(int shamt)const;
-		Integer operator<<(const Integer& shamt)const;
-		Integer operator>>(const Integer& shamt)const;
+    Integer operator+(const Integer& rhs)const;
+    Integer operator-(const Integer& rhs)const;
+    Integer operator-()const;
+    Integer operator*(const Integer& rhs)const;
+    Integer operator/(const Integer& rhs)const;
+    Integer operator%(const Integer& rhs)const;
+    Integer operator&(const Integer& rhs)const;
+    Integer operator|(const Integer& rhs)const;
 
-		Integer operator+(const Integer& rhs)const;
-		Integer operator-(const Integer& rhs)const;
-		Integer operator-()const;
-		Integer operator*(const Integer& rhs)const;
-		Integer operator/(const Integer& rhs)const;
-		Integer operator%(const Integer& rhs)const;
-		Integer operator&(const Integer& rhs)const;
-		Integer operator|(const Integer& rhs)const;
-
-		Bit& operator[](int index);
-		const Bit & operator[](int index) const;
-
-        }
-    }
+    Bit& operator[](int index);
+    Const Bit & operator[](int index) const;
+}//emp
 ```
 
 ## 隐私计算函数定义
@@ -145,7 +138,7 @@ int plain_result = result.reveal_int();//Alice和Bob都获得计算结果579
 **函数定义原型**：
 
 ```cpp
-return_type function_name(declare_type in1, declare_type in2, ...) 
+return_type function_name(declare_type in1, declare_type in2, ...)
 ```
 **含义**：
 ```
@@ -162,10 +155,10 @@ in2: Bob的输入
 2. 隐私计算函数类型编码：
 	- 返回值全部使用Google Protocol Buffer编码，包括基本类型，string，用户自定义类型
 	- 输入参数全部使用使用Google Protocol Buffer编码，，包括基本类型，string，用户自定义类型 （使用java sdk外部可直接使用基本类型，无需显示打包为proto类型）
-	
+
 -----------------
 
-## 函数实例
+## 函数说明
 下面定义一个隐私计算函数实例，并使用用户自定义类型作为参数。
 
 1. 定义用户自定类型Foo（使用Google Protobuf定义）
@@ -185,17 +178,17 @@ in2: Bob的输入
 
 	代码如下：
 ```cpp
-/** 
+/**
 * 对Alice输入的Foo对象item1，item2字段分别和Bob输入值进行绝对值运算，计算结果返回计算后的Foo对象
 */
 Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
 {
     Foo foo = in1;
-    platon::mpc::Integer item1(in1.item1(), ALICE);//Alice输入item1
-    platon::mpc::Integer item2(in1.item2(), ALICE);//Alice输入item2
-    platon::mpc::Integer v2(in2, BOB);//Bob输入
-    platon::mpc::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
-    platon::mpc::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
+    emp::Integer item1(in1.item1(), ALICE);//Alice输入item1
+    emp::Integer item2(in1.item2(), ALICE);//Alice输入item2
+    emp::Integer v2(in2, BOB);//Bob输入
+    emp::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
+    emp::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
     foo.set_item1(ret1.reveal_int());//更新item1
     foo.set_item2(ret2.reveal_int());//更新item2
     foo.set_info(extra);
@@ -204,12 +197,12 @@ Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
 }
 ```
 
-3. 调用隐私运算实例
+3. 调用隐私运算说明
 例如，Alice和Bob分别输入：{1000, 100}， 900进行foo_abs 隐私计算
 
 Alice调用隐私运算代码如下：
 ```cpp
- /** 
+ /**
  外部构建Alice对象
  alice.set_item1(1000);
  alice.set_item2(100);
@@ -225,7 +218,7 @@ Bob调用隐私运算如下：
 //Alice输入参数对本地Bob无意义
 Foo alice;
 int in2 = 900;//外部构建Bob输入
-Foo result = foo_abs(alice, in2, "abs");//参数1的值只有Bob知道，参数1对于Bob无意义，依赖隐私计算对端的Alice， 
+Foo result = foo_abs(alice, in2, "abs");//参数2的值只有Bob知道，参数1对于Bob无意义，依赖隐私计算对端的Alice，
 ```
 可以发现Alice和Bob调用同样的代码：``Foo result = foo_abs(alice, in2)``， 仅仅输入不一样，并且都只使用自己的输入参与两方计算，另外一个无关输入可以任意（这里默认为0）。
 
@@ -235,7 +228,8 @@ Foo result = foo_abs(alice, in2, "abs");//参数1的值只有Bob知道，参数1
 编写一个带自定义输入的隐私合约实例，并详细介绍隐私算法的编写、编译，隐私计算数据接入程序、隐私合约的发布、隐私计算的任务发起以及查询计算结果等。
 
 ### 隐私算法编写
-隐私算法定义包含两部分：输入类型定义和算法实现。输入类型使用内置类型和自定义类型（均为GoogleProtobuf编码）；算法实现：自己定义实现的隐私计算函数，使用隐私计算对象作为MPC计算承载体。
+
+隐私算法定义包含两部分：输入类型定义和算法实现。输入类型使用内置类型和自定义类型（均为Google Protobuf编码）；算法实现：自己定义实现的隐私计算函数，使用隐私计算对象作为MPC计算承载体。
 
 - **protobuf定义**：
 
@@ -265,17 +259,17 @@ message Foo {
     #include "msg.pb.h"
     #include "platon_integer.h"
 
-    /** 
+    /**
     * 对Alice输入的Foo对象item1，item2字段分别和Bob输入值进行绝对值运算，计算结果返回计算后的Foo对象
     */
     Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
     {
         Foo foo = in1;
-        platon::mpc::Integer item1(in1.item1(), ALICE);//Alice输入item1
-        platon::mpc::Integer item2(in1.item2(), ALICE);//Alice输入item2
-        platon::mpc::Integer v2(in2, BOB);//Bob输入
-        platon::mpc::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
-        platon::mpc::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
+        emp::Integer item1(in1.item1(), ALICE);//Alice输入item1
+        emp::Integer item2(in1.item2(), ALICE);//Alice输入item2
+        emp::Integer v2(in2, BOB);//Bob输入
+        emp::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
+        emp::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
         foo.set_item1(ret1.reveal_int());//更新item1
         foo.set_item2(ret2.reveal_int());//更新item2
         foo.set_infO(extra);
@@ -288,7 +282,7 @@ message Foo {
 
 - **编译**
 
-使用plang编译foo_sample.cpp。
+使用Plang编译foo_sample.cpp。
 
 配置命令参数文件：
 ```bash
@@ -298,7 +292,7 @@ config.json配置为：
      "parties":["0x60ceca9c1290ee56b98d4e160ef0453f7c40d219", "0x3771c08952f96e70af27324de11bb380ec388ec3"],
      "method-price":{"foo_abs":200},
      "profit-rules":{"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219":1, "0x3771c08952f96e70af27324de11bb380ec388ec3":2},
-     "urls":{"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219":"DirectNodeServer:default -h 10.10.8.155 -p 10001", 
+     "urls":{"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219":"DirectNodeServer:default -h 10.10.8.155 -p 10001",
              "0x3771c08952f96e70af27324de11bb380ec388ec3":"DirectNodeServer:default -h 10.10.8.155 -p 10002"}
 }
 ```
@@ -306,7 +300,7 @@ config.json配置为：
 命令：
 
 ```bash
-plang foo.proto foo_sample.cpp -config config.json
+Plang foo.proto foo_sample.cpp -config config.json
 ```
 输出：
 ```
@@ -315,20 +309,30 @@ plang foo.proto foo_sample.cpp -config config.json
 JAVA数据接入代理代码： 隐私计算_foo_sample.java (位于code/java目录)
 protobuf输出文件: msg.pb.h, msg.pb.cc
 ```
-**plang**使用可以参考``plang编译器使用说明``。
+**[Plang]**使用可以参考[Plang编译器使用手册]。
 
 ### 范例1： 百万富翁问题
+百万富翁问题[Yao's Millionaires' Problem]是姚期智于1982年提出的一个经典案例，即两位百万富翁期望不泄露自己财产隐私的条件下，知道对方是否比自己更有钱。使用基于[Platon]的隐私合约可以很容易解决百万富翁问题。如下：
 
 ```cpp
 #include "platon_integer.h"
-/** 
+/**
 * 对Alice输入的32位整型，Bob输入32位整型，Alice减去BOB
 */
 int Millionaire(int32_t in1, int32_t in2, const std::string& category)
 {
-    platon::mpc::Integer item1(in1, ALICE);//Alice输入item1
-    platon::mpc::Integer item2(in2, BOB);//Bob输入item2
-    platon::mpc::Integer ret = (item1 - item2);//compare
+    emp::Integer item1(in1, ALICE);//Alice输入item1
+    emp::Integer item2(in2, BOB);//Bob输入item2
+    emp::Integer ret = (item1 - item2);//compare
     return ret.reveal_int() > 0 ? 1 : 0;//get the result
 }
 ```
+###  更多范例
+更多范例及细节可以参考[privacy contract sdk](#https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6SDK%E6%8C%87%E5%8D%97)
+
+[Google Protobuf]:https://developers.google.com/protocol-buffers/
+[PlatON]:https://github.com/PlatONnetwork/wiki/wiki
+[Plang]:https://github.com/PlatONnetwork/private-contract-compiler/
+[百万富翁问题]:https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_Problem[web3j]:https://docs.web3j.io/
+[Plang编译器使用手册]:https://github.com/PlatONnetwork/wiki/plang-user-manual/
+[privacy contract sdk]:https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6SDK%E6%8C%87%E5%8D%97
