@@ -35,22 +35,22 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 
 + **Instruction for installation on Windows：**
 ```
-1.Download Windows installer samurai-v0.3.0.exe.
+1.Download Windows installer samurai.exe.
 2.Dual-click the installer and follow the Installation wizard.
 3.Shortcut of Samurai is created on the desktop by Samurai installer automatically.
 ```
 
 + ** Instruction for installation on Windows:**
 ```
-1.Download samurai-v0.3.0.dmg.
-2.Dual-click samurai-v0.3.0.dmg to mount it to the disk image.
+1.Download samurai.dmg.
+2.Dual-click samurai.dmg to mount it to the disk image.
 3.Drag samurai.app file to the ‘Applications’ folder of disk image.
 ```
 
 + **Instruction for installation on Linux：**
 ```
-1.Download samurai-v0.3.0.tar.gz.
-2.Unzip samurai-v0.3.0.tar.gz 
+1.Download samurai.tar.gz.
+2.Unzip samurai.tar.gz 
 3.Extract the folder which contains executable ‘samurai’ file.
 ```
 
