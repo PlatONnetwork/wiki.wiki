@@ -5,7 +5,7 @@
     - [Privacy Calculation Object](#Privacy%20Calculation%20Object)
     - [Privacy Calculation Function Definition](#Privacy%20Calculation%20Function%20Definition)
     - [Privacy Calculation Customization Process](#Privacy%20Calculation%20Customization%20Process)
-    - [Function instance](#function instance)
+    - [Function instance](#function%20instance)
 
 # Privacy Contract Developer Guide
 
