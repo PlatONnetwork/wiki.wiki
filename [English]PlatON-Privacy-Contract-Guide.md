@@ -1,4 +1,4 @@
-- [Privacy Contract Developer Guide](#Privacy Contract Developer Guide)
+- [Privacy Contract Developer Guide](#Privacy%20Contract%20Developer%20Guide)
     - [Privacy Contract](#Privacy Contract)
     - [Dependent Components](#Dependent Components)
     - [Privacy Calculation Basic Type](#Privacy Calculation Basic Type)
