@@ -59,35 +59,35 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 
 ### Network
 
-- [How to join in PlatON TestNet](./_palton-samurai-EN/_init_network#join_net)
+- [How to join in PlatON TestNet](_init_network#join_net)
 
-- [How to create and join in PlatON Private-net](./_palton-samurai-EN/_init_network#create_private)
+- [How to create and join in PlatON Private-net](_init_network#create_private)
 
 ### Wallet
 
-- [How to create a wallet](./_palton-samurai-EN/_platon_general_wallet#create_wallet)
+- [How to create a wallet](_platon_general_wallet#create_wallet)
 
-- [How to import & restore a wallet](./_palton-samurai-EN/_platon_general_wallet#import_wallet)
-- [How to send and receive funds](./_palton-samurai-EN/_platon_general_wallet#send_recv_atp)
+- [How to import & restore a wallet](_platon_general_wallet#import_wallet)
+- [How to send and receive funds](_platon_general_wallet#send_recv_atp)
 
 ### Shared Wallet
 
-- [What is shared wallet](./_palton-samurai-EN/_platon_shared_wallet#what_is)
-- [How to create a shared wallet](./_palton-samurai-EN/_platon_shared_wallet#how_to_create)
+- [What is shared wallet](_platon_shared_wallet#what_is)
+- [How to create a shared wallet](_platon_shared_wallet#how_to_create)
 
-- [How to add a shared wallet that has been created](./_palton-samurai-EN/_platon_shared_wallet#how_to_add)
-- [How to send and receive funds with shared wallet](./_palton-samurai-EN/_platon_shared_wallet#how_to_use)
+- [How to add a shared wallet that has been created](_platon_shared_wallet#how_to_add)
+- [How to send and receive funds with shared wallet](_platon_shared_wallet#how_to_use)
 
 ### Transaction
 
-- [How to confirm a transaction](./_palton-samurai-EN/_platon_transaction#comfire_txs)
+- [How to confirm a transaction](_platon_transaction#comfire_txs)
 
 ### Meta-smart contracts
 
-- [What is Meta-smart contract and it’s usage](./_palton-samurai-EN/_platon_meta_smart_contract#what_is_msc)
+- [What is Meta-smart contract and it’s usage_platon_meta_smart_contract#what_is_msc)
 
-- [How to deploy a contract](./_palton-samurai-EN/_platon_meta_smart_contract#how_to_deploy)
+- [How to deploy a contract](_platon_meta_smart_contract#how_to_deploy)
 
-- [How to add a contract that has been created ](./_palton-samurai-EN/_platon_meta_smart_contract#how_to_add)
+- [How to add a contract that has been created ](_platon_meta_smart_contract#how_to_add)
 
-- [How to execute a contract ](./_palton-samurai-EN/_platon_meta_smart_contract#how_to_run)
+- [How to execute a contract ](_platon_meta_smart_contract#how_to_run)
