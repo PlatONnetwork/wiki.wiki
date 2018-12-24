@@ -345,54 +345,54 @@ digest:
 
 1. maven工程，在pom.xml中加入`mpc-data-sdk`。
 ```xml
-    <dependency>
-        <groupId>net.platon.mpc</groupId>
-        <artifactId>mpc-data-sdk</artifactId>
-        <version>1.0-SNAPSHOT</version>
-    </dependency>
+<dependency>
+	<groupId>net.platon.mpc</groupId>
+	<artifactId>mpc-data-sdk</artifactId>
+	<version>1.0-SNAPSHOT</version>
+</dependency>
 ```
 
 2. 编写代码。将第2步生成的供数据提供方使用的java代码放入工程，并实现inputImpl方法(在[MPCYaoMillionairesProblem.java](#)中)。`不要修改包名！！！`。
 ```java
 
-    /**
-     * YaoMillionairesProblem(int,int)
-     */
-    final class MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_01 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            int ret_value = 0;
-            // TODO: assemble data
+/**
+ * YaoMillionairesProblem(int,int)
+ */
+final class MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_01 {
+    public byte[] inputImpl(final InputRequestPara para) {
+        int ret_value = 0;
+        // TODO: assemble data
 
-            ret_value = 1000000; // Alice 1 million
-            
-            return Data.Int32(ret_value);
-        }
+        ret_value = 1000000; // Alice 1 million
+		
+        return Data.Int32(ret_value);
     }
+}
 
-    /**
-     * YaoMillionairesProblem(int,int)
-     */
-    final class MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_02 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_02 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            int ret_value = 0;
-            // TODO: assemble data
+/**
+ * YaoMillionairesProblem(int,int)
+ */
+final class MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_02 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_02 {
+    public byte[] inputImpl(final InputRequestPara para) {
+        int ret_value = 0;
+        // TODO: assemble data
 
-            ret_value = 2000000; // Bob 2 million
+        ret_value = 2000000; // Bob 2 million
 
-            return Data.Int32(ret_value);
-        }
+        return Data.Int32(ret_value);
     }
+}
 ```
 
-Alice方只需要实现`	MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01`中的方法即可。
+Alice方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01`中的方法即可。
 Bob方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_02`中的方法即可。
 
 ```bash
 关于类名的说明，对于 `MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01` ：
     MPCYaoMillionairesProblem        MPC+文件名。
-    YaoMillionairesProblem                方法名。
-    int_int                                               两个输入参数的类型。
-    01                                                      输入角色。
+    YaoMillionairesProblem           方法名。
+    int_int                          两个输入参数的类型。
+    01                               输入角色。
 这里只是文件名与方法名恰好一样并且都还不短，所以不要纠结类名重复或太长。
 ```
 
@@ -464,11 +464,11 @@ $ java -jar mpc-data-sdk-client2/target/mpc-data-sdk-client2-1.0-SNAPSHOT.jar --
 
 1. maven工程，在pom.xml中加入`mpc-proxy-sdk`。
 ```xml
-    <dependency>
-        <groupId>net.platon.mpc</groupId>
-        <artifactId>mpc-proxy-sdk</artifactId>
-        <version>1.0-SNAPSHOT</version>
-    </dependency>
+<dependency>
+    <groupId>net.platon.mpc</groupId>
+    <artifactId>mpc-proxy-sdk</artifactId>
+    <version>1.0-SNAPSHOT</version>
+</dependency>
 ```
 
 2. 编写代码。将第2步生成的计算发起方使用的java代码放入工程。
@@ -762,64 +762,62 @@ Bob方得到计算结果的明文后，会回调`result`方法。
 
 #### 示例1
 ```java
-    /**
-     * YaoMillionairesProblem(int,int)
-     */
-    final class MPCSamples_YaoMillionairesProblem_int_int_01 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_01 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            int ret_value = 0;
-            // TODO: assemble data
+/**
+ * YaoMillionairesProblem(int,int)
+ */
+final class MPCSamples_YaoMillionairesProblem_int_int_01 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_01 {
+    public byte[] inputImpl(final InputRequestPara para) {
+        int ret_value = 0;
+        // TODO: assemble data
 
-            ret_value = 1000000; // Alice has 1 million
+        ret_value = 1000000; // Alice has 1 million
 
-            return Data.Int32(ret_value);
-        }
+        return Data.Int32(ret_value);
     }
+}
 
-    /**
-     * YaoMillionairesProblem(int,int)
-     */
-    final class MPCSamples_YaoMillionairesProblem_int_int_02 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_02 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            int ret_value = 0;
-            // TODO: assemble data
+/**
+ * YaoMillionairesProblem(int,int)
+ */
+final class MPCSamples_YaoMillionairesProblem_int_int_02 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_02 {
+    public byte[] inputImpl(final InputRequestPara para) {
+        int ret_value = 0;
+        // TODO: assemble data
+        ret_value = 2000000; // Bob has 2 million
 
-            ret_value = 2000000; // Bob has 2 million
-
-            return Data.Int32(ret_value);
-        }
+        return Data.Int32(ret_value);
     }
+}
 ```
 
 #### 示例2
 ```java
-    /**
-     * EuclideanDistance(Point,Point)
-     */
-    final class MPCSamples_EuclideanDistance_Point_Point_01 extends mpc_f_5ab2b5492eebb9fffe14c94278372bff_01 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            com.abc.sample.Samples.Point.Builder builder = com.abc.sample.Samples.Point.newBuilder();
-            // TODO: assemble data
+/**
+ * EuclideanDistance(Point,Point)
+ */
+final class MPCSamples_EuclideanDistance_Point_Point_01 extends mpc_f_5ab2b5492eebb9fffe14c94278372bff_01 {
+    public byte[] inputImpl(final InputRequestPara para) {
+        com.abc.sample.Samples.Point.Builder builder = com.abc.sample.Samples.Point.newBuilder();
+        // TODO: assemble data
 
-            builder.setX(10).setY(20); // Alice's position is (10,20)
+        builder.setX(10).setY(20); // Alice's position is (10,20)
 
-            return builder.build().toByteArray();
-        }
+        return builder.build().toByteArray();
     }
+}
 
-    /**
-     * EuclideanDistance(Point,Point)
-     */
-    final class MPCSamples_EuclideanDistance_Point_Point_02 extends mpc_f_5ab2b5492eebb9fffe14c94278372bff_02 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            com.abc.sample.Samples.Point.Builder builder = com.abc.sample.Samples.Point.newBuilder();
-            // TODO: assemble data
+/**
+ * EuclideanDistance(Point,Point)
+ */
+final class MPCSamples_EuclideanDistance_Point_Point_02 extends mpc_f_5ab2b5492eebb9fffe14c94278372bff_02 {
+    public byte[] inputImpl(final InputRequestPara para) {
+        com.abc.sample.Samples.Point.Builder builder = com.abc.sample.Samples.Point.newBuilder();
+        // TODO: assemble data
 
-            builder.setX(5).setY(15); // Bob's position is (5,15)
-
-            return builder.build().toByteArray();
-        }
+        builder.setX(5).setY(15); // Bob's position is (5,15)
+        return builder.build().toByteArray();
     }
+}
 ```
 更多示例，参考[MPCSamples.java](../../samples/mpc-data-sdk-client/src/main/java/net/platon/vm/mpc/MPCSamples.java)。
 
