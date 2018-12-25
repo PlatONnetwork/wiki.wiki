@@ -2,7 +2,7 @@
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Contents**
+**内容列表**
 
 - [Wasm合约概述](#%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E6%A6%82%E8%BF%B0)
     - [Wasm合约简述](#sophia-%E7%AE%80%E8%BF%B0)
