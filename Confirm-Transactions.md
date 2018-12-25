@@ -1,4 +1,3 @@
-﻿# Transactions
 
 ## <a name="comfire_txs"></a>How to confirm a transaction
 
