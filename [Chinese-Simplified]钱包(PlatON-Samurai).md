@@ -1,5 +1,4 @@
-# Welcome to the Samurai Wiki
-
+> PlatON开源的桌面版钱包客户端
 
 ## 什么是PlatON Samurai
 
