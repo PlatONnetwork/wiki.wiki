@@ -373,4 +373,4 @@ $ ./ctool.exe -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --f
 
 #### 更多问题
 
-如果你有其他问题，或者你的问题在这里找不到答案，请在此联系我们 [gitter](#) 或者提交一个 [issue](#) 。
+如果你有其他问题，或者你的问题在这里找不到答案，请在此联系我们 [gitter](#) 或者提交一个 [issue](https://github.com/PlatONnetwork/PlatON-Go/issues/new) 。
