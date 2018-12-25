@@ -2,7 +2,7 @@
 
 ## What is Samurai
 
-Samurai is Platon's open-source graphical desktop wallet client, which supports basic common wallet management, shared wallet management based on Multi-signature technology. and also provides developers with deployment and operation of meta-smart contracts, visualized building of Platon's private chain, candidate campaign application and voting under the PlatON economic model, participation in PlatON ecological governance etc.
+Samurai is Platon's open-source graphical desktop wallet client, which supports basic common wallet management, shared wallet management based on Multi-signature technology. and also provides developers with deployment and operation of wasm contracts, visualized building of Platon's private chain, candidate campaign application and voting under the PlatON economic model, participation in PlatON ecological governance etc.
 
 In the future, Samurai will continue to provide more basic and richer application functions for different users, and we are dedicated for you to understand and use the PlatON ecosystem better and better. 
 
@@ -81,12 +81,12 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 
 - [How to confirm a transaction](_platon_transaction#comfire_txs)
 
-### Meta-smart contracts
+### Wasm contracts
 
-- [What is Meta-smart contract and it’s usage](_platon_meta_smart_contract#what_is_msc)
+- [What is wasm contract and it’s usage](wasm-contract#what_is_msc)
 
-- [How to deploy a contract](_platon_meta_smart_contract#how_to_deploy)
+- [How to deploy a contract](wasm-contract#how_to_deploy)
 
-- [How to add a contract that has been created ](_platon_meta_smart_contract#how_to_add)
+- [How to add a contract that has been created ](wasm-contract#how_to_add)
 
-- [How to execute a contract ](_platon_meta_smart_contract#how_to_run)
+- [How to execute a contract ](wasm-contract#how_to_run)
