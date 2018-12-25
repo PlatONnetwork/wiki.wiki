@@ -1,7 +1,7 @@
-﻿# 元智能合约
+> Applications with native performance built with WebAssembly.
 
-## <a name="what_is_msc"></a>What is Meta-smart contract and it’s usage
-Meta-smart contracts are applications deployed on PlatON, With whose code being submitted to PlatON Samurai, the user can publish services directly.
+## <a name="what_is_msc"></a>What is wasm contract and it’s usage
+Wasm contracts are applications built with WebAssembly and deployed on PlatON, With whose code being submitted to PlatON through Samurai, the user can publish services directly.
 
 
 ## <a name="how_to_deploy"></a>How to deploy a contract
@@ -17,7 +17,7 @@ Meta-smart contracts are applications deployed on PlatON, With whose code being 
 
 **Note : Contract Bytecode**
 
-*Meta-smart contract can be written with the contract development framework (reference [link to be confirmed]). After compiling, you can get a binary code file suffixed with .wasm, which is an executable instruction of the virtual machine, and the execution of the contract logic is completed by instruction sets on the virtual machine.*
+*Wasm contract can be written with the contract development framework (reference [link to be confirmed]). After compiling, you can get a binary code file suffixed with .wasm, which is an executable instruction of the virtual machine, and the execution of the contract logic is completed by instruction sets on the virtual machine.*
 
 **Note: Contract ABI (Interface)**
 
