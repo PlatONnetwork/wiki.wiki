@@ -1,4 +1,3 @@
-#  Network
 
 ## <a name="join_net"></a>How to join in PlatON TestNet
 
