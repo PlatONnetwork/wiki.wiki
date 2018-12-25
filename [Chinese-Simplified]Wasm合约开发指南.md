@@ -4,14 +4,14 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **内容列表**
 
-- [Wasm合约概述](#%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E6%A6%82%E8%BF%B0)
-    - [Wasm合约简述](#sophia-%E7%AE%80%E8%BF%B0)
-    - [pWASM虚拟机](#platon-%E8%99%9A%E6%8B%9F%E6%9C%BA)
-- [安装Wasm合约编译器](#%E5%AE%89%E8%A3%85%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E7%BC%96%E8%AF%91%E5%99%A8)
-    - [安装环境要求](#%E5%AE%89%E8%A3%85%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82)
-    - [配置合约编写环境](#%E9%85%8D%E7%BD%AE%E5%90%88%E7%BA%A6%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83)
-    - [合约发布及测试](#%E5%90%88%E7%BA%A6%E5%8F%91%E5%B8%83%E5%8F%8A%E6%B5%8B%E8%AF%95)
-    - [常见问题](#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+- [Wasm合约概述](#Wasm%e5%90%88%e7%ba%a6%e6%a6%82%e8%bf%b0)
+    - [Wasm合约简述](#Wasm%e5%90%88%e7%ba%a6%e7%ae%80%e8%bf%b0)
+    - [pWASM虚拟机](#pWASM%e8%99%9a%e6%8b%9f%e6%9c%ba)
+- [安装Wasm合约编译器](#%e5%ae%89%e8%a3%85Wasm%e5%90%88%e7%ba%a6%e7%bc%96%e8%af%91%e5%99%a8)
+    - [安装环境要求](#%e5%ae%89%e8%a3%85%e7%8e%af%e5%a2%83%e8%a6%81%e6%b1%82)
+    - [配置合约编写环境](#%e9%85%8d%e7%bd%ae%e5%90%88%e7%ba%a6%e7%bc%96%e5%86%99%e7%8e%af%e5%a2%83)
+    - [合约发布及测试](#%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95)
+    - [常见问题](#%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
