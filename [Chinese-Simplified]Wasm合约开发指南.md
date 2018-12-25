@@ -79,7 +79,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 * `external` 用于存放编译过程中需要的二进制包，主要包含`abi`与`bin`文件的生成工具链
 * `hello` 存放了入门示例合约
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
-* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[PlatON合约内置库](#)
+* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[PlatON合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/index.html)
 
 
 #### 编译及构建
