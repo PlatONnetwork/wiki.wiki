@@ -1,6 +1,6 @@
 > A open-source graphical desktop wallet client
 
-## What is PlatON Samurai
+## What is Samurai
 
 Samurai is Platon's open-source graphical desktop wallet client, which supports basic common wallet management, shared wallet management based on Multi-signature technology. and also provides developers with deployment and operation of meta-smart contracts, visualized building of Platon's private chain, candidate campaign application and voting under the PlatON economic model, participation in PlatON ecological governance etc.
 
@@ -28,7 +28,7 @@ In the future, Samurai will continue to provide more basic and richer applicatio
 Attention please, Samurai is still in the beta and there may be some issues. This manual will help you solve some common problems, please feel free to submit the relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues), and welcome to join our technical community!
 
 
-## How to download and install PlatON Samurai client
+## How to download and install Samurai
 
 Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/PlatONnetwork/Samurai/releases) to download. 
 
