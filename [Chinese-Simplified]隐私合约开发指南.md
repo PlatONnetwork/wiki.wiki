@@ -77,7 +77,7 @@
 
 SDK，包括两部分，[数据提供方](#%E6%95%B0%E6%8D%AE%E6%8F%90%E4%BE%9B%E6%96%B9)和[计算发起方](#%E8%AE%A1%E7%AE%97%E5%8F%91%E8%B5%B7%E6%96%B9)。
 
-​[这里](../../README.md)是整个工程的说明。
+[这里](privacy-contract/_README.md)是整个工程的说明。
 
 ***请自行安装或配置相关环境。***
 
@@ -88,7 +88,7 @@ SDK，包括两部分，[数据提供方](#%E6%95%B0%E6%8D%AE%E6%8F%90%E4%BE%9B%
 
 ## 基本流程
 
-如果你无法看到图表，[点这里](images/platon-vm-structure.png)
+如果你无法看到图表，[点这里](privacy-contract/images/platon-vm-structure.png)
 
 ```dot
 digraph a{
@@ -119,7 +119,7 @@ digraph a{
 }
 ```
 
-如果你无法看到图表，[点这里](images/mpc-vm-node-structure.png).
+如果你无法看到图表，[点这里](privacy-contract/images/mpc-vm-node-structure.png).
 ```dot
 digraph a{
     label="mpc vm node structure"
@@ -214,7 +214,7 @@ bool YaoMillionairesProblem(int money1, int money2);
 int YaoMillionairesProblem(int money1, int money2);
 ```
 
-在实现函数之前，需要先了解一下内部使用的[Integer](include/platon_integer.h)对象，它提供基本的算术运算、绝对值、位运算等MPC安全计算。其实，就是一个C++类，重载了基本运算符。在进行计算之前，先构造一个Integer对象，然后再参考运算。
+在实现函数之前，需要先了解一下内部使用的[Integer](privacy-contract/include/platon_integer.h)对象，它提供基本的算术运算、绝对值、位运算等MPC安全计算。其实，就是一个C++类，重载了基本运算符。在进行计算之前，先构造一个Integer对象，然后再参考运算。
 
 就例子而言，比较两个富翁金额的大小，可以这么写：
 ```cpp
@@ -238,7 +238,7 @@ return ret; // Return ret, Alice - Bob
 return ret >=0; // Return true, if Alice >= Bob
 ```
 
-完整[函数实现](quickstart/YaoMillionairesProblem.cpp)如下：
+完整[函数实现](privacy-contract/quickstart/YaoMillionairesProblem.cpp)如下：
 ```cpp
 #include <iostream>
 
@@ -264,7 +264,7 @@ bool YaoMillionairesProblem(int money1, int money2) {
 
 ### 步骤2 编译算法
 
-在编译之前，准备所需要的头文件在`include/`，配置文件、源码文件在`quickstart/`，其中[YaoMillionairesProblem.cpp](quickstart/YaoMillionairesProblem.cpp)是我们编写的MPC算法；[config.json](quickstart/config.json)是配置文件，里面提供了两个参与方的基本信息，包括钱包地址，通信URL，调用费用，分润规则等。
+在编译之前，准备所需要的头文件在`include/`，配置文件、源码文件在`quickstart/`，其中[YaoMillionairesProblem.cpp](privacy-contract/quickstart/YaoMillionairesProblem.cpp)是我们编写的MPC算法；[config.json](privacy-contract/quickstart/config.json)是配置文件，里面提供了两个参与方的基本信息，包括钱包地址，通信URL，调用费用，分润规则等。
 
 config.json样例如下，请根据具体情况修改：
 ```json
@@ -352,7 +352,7 @@ digest:
 </dependency>
 ```
 
-2. 编写代码。将第2步生成的供数据提供方使用的java代码放入工程，并实现inputImpl方法(在[MPCYaoMillionairesProblem.java](#)中)。`不要修改包名！！！`。
+2. 编写代码。将第2步生成的供数据提供方使用的java代码放入工程，并实现inputImpl方法(在[MPCYaoMillionairesProblem.java](privacy-contract/samples/MPCYaoMillionairesProblem.java)中)。`不要修改包名！！！`。
 ```java
 
 /**
@@ -404,7 +404,7 @@ Bob方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_0
 这里使用MD5是为了以后使用函数重载考虑的。
 ```
 
-完整项目，Alice方参考[samples/mpc-data-sdk-client1](../../samples/mpc-data-sdk-client1/src/main/java/net/platon/vm/mpc/MPCYaoMillionairesProblem.java)，Bob方参考
+完整项目，Alice方参考[MPCYaoMillionairesProblem.java](privacy-contract/samples/MPCYaoMillionairesProblem.java)，Bob方参考
 
 
 ### 步骤5 启动服务
@@ -509,7 +509,7 @@ public static void main(String[] args) {
 }
 ```
 
-更多细节与描述参考完整工程[mpc-proxy-sdk-quickstart](../../samples/mpc-proxy-sdk-quickstart/src/main/java/client/Client.java)。
+更多细节与描述参考完整工程[Client.java](privacy-contract/samples/Client.java)。
 
 ***说明：多个ProxyXXXXX.java是可以在同一个工程下一起进行编程的，文件名及类名冲突请自行解决。***
 
@@ -563,10 +563,10 @@ option java_package = "your.organization.groupid";
 
 一些样例如下([编译参考这里](#%E6%A0%B7%E4%BE%8B))：
 
-- 一个简单样例。[Simple.cpp](samples/Simple.cpp)。
-- 两个带有proto的简单样例。[SimpleProto1.cpp](samples/SimpleProto1.cpp),[SimpleProto1.proto](samples/SimpleProto1.proto);[SimpleProto2.cpp](samples/SimpleProto2.cpp),[SimpleProto2.proto](samples/SimpleProto2.proto)。
-- 一个带有多个proto多个算法的样例。[Foo.cpp](samples/Foo.cpp),[Bar.cpp](samples/Bar.cpp),[Foo.proto](samples/Foo.proto),[Bar.proto](samples/Bar.proto)。
-- 一个综合样例。[Samples.cpp](samples/Samples.cpp),[Samples.proto](samples/Samples.proto)。***注意：以下所有关于`数据提供方`与`计算发起方`的说明，都是基于这两个样例，阅读那两部分之前请首先大致浏览一下。***
+- 一个简单样例。[Simple.cpp](privacy-contract/samples/Simple.cpp)。
+- 两个带有proto的简单样例。[SimpleProto1.cpp](privacy-contract/samples/SimpleProto1.cpp),[SimpleProto1.proto](privacy-contract/samples/SimpleProto1.proto);[SimpleProto2.cpp](privacy-contract/samples/SimpleProto2.cpp),[SimpleProto2.proto](privacy-contract/samples/SimpleProto2.proto)。
+- 一个带有多个proto多个算法的样例。[Foo.cpp](privacy-contract/samples/Foo.cpp),[Bar.cpp](privacy-contract/samples/Bar.cpp),[Foo.proto](privacy-contract/samples/Foo.proto),[Bar.proto](privacy-contract/samples/Bar.proto)。
+- 一个综合样例。[Samples.cpp](privacy-contract/samples/Samples.cpp),[Samples.proto](privacy-contract/samples/Samples.proto)。***注意：以下所有关于`数据提供方`与`计算发起方`的说明，都是基于这两个样例，阅读那两部分之前请首先大致浏览一下。***
 
 
 ### 编译
@@ -688,9 +688,9 @@ OPTIONS:
 
 下面是一些测试用例。
 
-- 基本类型。[TestBasicType.cpp](test/TestBasicType.cpp)
-- 结构类型。[TestProto.cpp](test/TestProto.cpp), [TestProto.proto](test/TestProto.proto)
-- 性能测试。[TestPerf.cpp](test/TestPerf.cpp)
+- 基本类型。[TestBasicType.cpp](privacy-contract/test/TestBasicType.cpp)
+- 结构类型。[TestProto.cpp](privacy-contract/test/TestProto.cpp), [TestProto.proto](privacy-contract/test/TestProto.proto)
+- 性能测试。[TestPerf.cpp](privacy-contract/test/TestPerf.cpp)
 
 
 ## 数据提供方
@@ -819,7 +819,7 @@ final class MPCSamples_EuclideanDistance_Point_Point_02 extends mpc_f_5ab2b5492e
     }
 }
 ```
-更多示例，参考[MPCSamples.java](../../samples/mpc-data-sdk-client/src/main/java/net/platon/vm/mpc/MPCSamples.java)。
+更多示例，参考[MPCSamples.java](privacy-contract/samples/MPCSamples.java)。
 
 
 ## 计算发起方
@@ -829,7 +829,7 @@ final class MPCSamples_EuclideanDistance_Point_Point_02 extends mpc_f_5ab2b5492e
 ### 编程指南
 
 
-有一些编程示例，源码文件中有详细的注释，请参考[Client1.java](../../samples/mpc-proxy-sdk-client/src/main/java/client/Client1.java),[Client2.java](../../samples/mpc-proxy-sdk-client/src/main/java/client/Client2.java),[Client3.java](../../samples/mpc-proxy-sdk-client/src/main/java/client/Client3.java)。
+有一些编程示例，源码文件中有详细的注释，请参考[Client1.java](privacy-contract/java/Client1.java),[Client2.java](privacy-contract/java/Client2.java),[Client3.java](privacy-contract/java/Client3.java)。
 
 还有一个样例的命令行工具，参考下面章节。
 
@@ -912,7 +912,7 @@ public String getPlainText(String cipher)
 
 ***再次说明，这个工具是基于samples/Samples的。供开发测试人员使用。如果你的MPC算法不是Samples，请参考[编程指南](#%E7%BC%96%E7%A8%8B%E6%8C%87%E5%8D%97-1)自行编写相关代码。***
 
-[源码在这里](../../samples/mpc-proxy-sdk-tool/src/main/java/client/Client.java)。
+[源码在这里](privacy-contract/java/Client.java)。
 
 执行`java -jar xxxxxx-tool.jar --help`会显示帮助信息，使用时参考之即可。文档可能未及时更新，请以程序的输出为准，示例如下：
 ```
@@ -1074,6 +1074,5 @@ $ java -jar tool.jar --walletPath=/path/to/wallet --walletPass=11111111 --url=ht
 | PROCESS_SIGN_TRANSACTION | 数据方(Bob)签名       | Bob       |
 | PROCESS_SEND_TRANSACTION | 发送签名交易          | Bob       |
 | PROCESS_OK               | 成功                  | ALL       |
-
 
 ``只有Alice方和Bob方的status都是PROCESS_OK才是成功的。``
