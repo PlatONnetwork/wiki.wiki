@@ -2,7 +2,7 @@
 
 ## 什么是Samurai
 
-Samurai是PlatON开源的图形化桌面版钱包客户端，支持基础的普通钱包管理，基于多重签名技术的共享钱包管理，同时为开发者提供元智能合约的部署与运行，PlatON私用链的可视化搭建，以及基于PlatON经济模型下的候选节点竞选申请与投票，参与PlatON生态治理等功能。未来，Samurai将持续为不同用户提供更加基础、更加丰富的应用功能，让大家更好的了解和使用PlatON生态服务。
+Samurai是PlatON开源的图形化桌面版钱包客户端，支持基础的普通钱包管理，基于多重签名技术的共享钱包管理，同时为开发者提供Wasm合约的部署与运行，PlatON私用链的可视化搭建，以及基于PlatON经济模型下的候选节点竞选申请与投票，参与PlatON生态治理等功能。未来，Samurai将持续为不同用户提供更加基础、更加丰富的应用功能，让大家更好的了解和使用PlatON生态服务。
 
 Samurai核心功能如下：
 
@@ -74,12 +74,13 @@ Samurai适用于Windows/MacOS/Linux,下载请点击[这里](https://github.com/P
 
 - [如何确认交易](_交易#comfire_txs)
 
-### 元智能合约
+### Wasm合约
 
-- [什么是元智能合约，能干什么](_元智能合约#what_is_msc)
+- [什么是Wasm合约，能干什么](_Wasm合约#what_is_msc)
 
-- [如何部署一个智能合约](_元智能合约#how_to_deploy)
+- [如何部署一个Wasm合约](_Wasm合约#how_to_deploy)
 
-- [如何添加别人已部署的合约](_元智能合约#how_to_add)
+- [如何添加别人已部署的Wasm合约](_wasm合约#how_to_add)
 
-- [怎样运行元智能合约](_元智能合约#how_to_run)
+- [怎样运行wasm合约](_Wasm合约#how_to_run)
+
