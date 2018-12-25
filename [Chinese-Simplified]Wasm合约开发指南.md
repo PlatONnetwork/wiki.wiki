@@ -1,12 +1,12 @@
-> 编写wasm合约的教程
+> 编写wasm合约的快速教程
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Contents**
 
 - [Wasm合约概述](#%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E6%A6%82%E8%BF%B0)
-    - [Sophia 简述](#sophia-%E7%AE%80%E8%BF%B0)
-    - [PlatON 虚拟机](#platon-%E8%99%9A%E6%8B%9F%E6%9C%BA)
+    - [Wasm合约简述](#sophia-%E7%AE%80%E8%BF%B0)
+    - [pWASM虚拟机](#platon-%E8%99%9A%E6%8B%9F%E6%9C%BA)
 - [安装Wasm合约编译器](#%E5%AE%89%E8%A3%85%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E7%BC%96%E8%AF%91%E5%99%A8)
     - [安装环境要求](#%E5%AE%89%E8%A3%85%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82)
     - [配置合约编写环境](#%E9%85%8D%E7%BD%AE%E5%90%88%E7%BA%A6%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83)
