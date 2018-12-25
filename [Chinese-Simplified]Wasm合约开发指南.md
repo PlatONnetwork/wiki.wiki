@@ -23,7 +23,7 @@
 wasm合约是部署于PlatON上的应用，编译成Webassembly字节码运行。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务，且只需要为执行代码过程中消耗的资源付费。
 
 Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
-的丰富类库 - [Wasm合约内置库](#)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
+的丰富类库 - [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/index.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
 
 ### pWASM虚拟机
 
