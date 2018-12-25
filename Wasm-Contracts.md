@@ -1,5 +1,3 @@
-> Applications with native performance built with WebAssembly.
-
 ## <a name="what_is_msc"></a>What is wasm contract and it’s usage
 Wasm contracts are applications built with WebAssembly and deployed on PlatON, With whose code being submitted to PlatON through Samurai, the user can publish services directly.
 
