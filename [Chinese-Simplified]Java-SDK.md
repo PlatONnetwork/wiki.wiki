@@ -102,12 +102,13 @@ compile "com.platon.client:core:x.x.x"
 ```
 .
 +-- _bin
-|   +-- web3j.bat                 //windows执行程序
-|   +-- web3j                     //linux执行程序
+|   +-- client-sdk.bat                 //windows执行程序
+|   +-- client-sdk                     //linux执行程序
 +-- _lib
-|   +-- console-x.x.x-all.jar     //类库
+|   +-- xxx.jar                        //类库
+|   +-- ...
 ```
-3. 到bin目录执行 ./webj
+3. 到bin目录执行 ./client-sdk
 
 ```
               _      _____ _     _
@@ -119,7 +120,7 @@ __      _____| |__      / /_     _   ___
                          _/ |
                         |__/
 
-Usage: web3j version|wallet|solidity|truffle|sophia ...
+Usage: client-sdk version|wallet|solidity|truffle|wasm ...
 ```
 
 ## 初始化代码
@@ -184,10 +185,10 @@ extern "C" {
 ```
 
 ## 合约骨架生成
-1. Sophia智能合约的编写及其ABI(wasm文件)和BIN(json文件)生成方法请参考 [wiki](https://github.com/PlatONnetwork/wiki/wiki)
+1. wasm智能合约的编写及其ABI(wasm文件)和BIN(json文件)生成方法请参考 [wiki](https://github.com/PlatONnetwork/wiki/wiki)
 2. 使用合约骨架生成工具
 ```
-web3j sophia generate /path/to/token.wasm /path/to/token.cpp.abi.json -o /path/to/src/main/java -p com.your.organisation.name
+client-sdk wasm generate /path/to/token.wasm /path/to/token.cpp.abi.json -o /path/to/src/main/java -p com.your.organisation.name
 ```
 
 ## 加载合约
