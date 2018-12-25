@@ -58,28 +58,28 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 
 ### Network
 
-- [How to join in PlatON TestNet](_init_network#join_net)
+- [How to join in PlatON TestNet](join-in-a-network#join_net)
 
-- [How to create and join in PlatON Private-net](_init_network#create_private)
+- [How to create and join in PlatON Private-net](join-in-a-network#create_private)
 
 ### Wallet
 
-- [How to create a wallet](_platon_general_wallet#create_wallet)
+- [How to create a wallet](general-wallet#create_wallet)
 
-- [How to import & restore a wallet](_platon_general_wallet#import_wallet)
-- [How to send and receive funds](_platon_general_wallet#send_recv_atp)
+- [How to import & restore a wallet](general-wallet#import_wallet)
+- [How to send and receive funds](general-wallet#send_recv_atp)
 
 ### Shared Wallet
 
-- [What is shared wallet](_platon_shared_wallet#what_is)
-- [How to create a shared wallet](_platon_shared_wallet#how_to_create)
+- [What is shared wallet](shared-wallet#what_is)
+- [How to create a shared wallet](shared-wallet#how_to_create)
 
-- [How to add a shared wallet that has been created](_platon_shared_wallet#how_to_add)
-- [How to send and receive funds with shared wallet](_platon_shared_wallet#how_to_use)
+- [How to add a shared wallet that has been created](shared-wallet#how_to_add)
+- [How to send and receive funds with shared wallet](shared-wallet#how_to_use)
 
 ### Transaction
 
-- [How to confirm a transaction](_platon_transaction#comfire_txs)
+- [How to confirm a transaction](confirm-transactions#comfire_txs)
 
 ### Wasm contracts
 
