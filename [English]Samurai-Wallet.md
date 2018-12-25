@@ -83,10 +83,10 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 
 ### Wasm contracts
 
-- [What is wasm contract and it’s usage](wasm-contract#what_is_msc)
+- [What is wasm contract and it’s usage](wasm-contracts#what_is_msc)
 
-- [How to deploy a contract](wasm-contract#how_to_deploy)
+- [How to deploy a contract](wasm-contracts#how_to_deploy)
 
-- [How to add a contract that has been created ](wasm-contract#how_to_add)
+- [How to add a contract that has been created ](wasm-contracts#how_to_add)
 
-- [How to execute a contract ](wasm-contract#how_to_run)
+- [How to execute a contract ](wasm-contracts#how_to_run)
