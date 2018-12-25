@@ -123,7 +123,7 @@ $ cd {PlatON-Contract}/build
 $ mingw32-make.exe
 ```
 
-编译完成后，目录 `hello` `user` 会生成编译后的文件，主要有：\
+编译完成后，目录 `hello` 和 `user` 下会生成编译后的文件，主要有：
 ```text
 build/
   ├─hello/
