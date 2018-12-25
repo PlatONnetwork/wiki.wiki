@@ -1,5 +1,4 @@
-# Welcome to the Samurai Wiki
-
+> A open-source graphical desktop wallet client
 
 ## What is PlatON Samurai
 
