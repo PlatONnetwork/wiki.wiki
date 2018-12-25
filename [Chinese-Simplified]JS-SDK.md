@@ -55,7 +55,7 @@
 
 ### v0.2.0 更新说明
 
-1. 支持PlatON的智能合约
+1. 支持PlatON的wasm智能合约
 
 ### 快速入门
 
@@ -79,7 +79,7 @@ if (typeof web3 !== 'undefined') {
 
 ### 合约
 
-Sophia智能合约的编写及其ABI(wasm文件)和BIN(json文件)生成方法请参考 [wiki](https://github.com/PlatONnetwork/wiki/wiki)
+wasm智能合约的编写及其ABI(wasm文件)和BIN(json文件)生成方法请参考 [wiki](https://github.com/PlatONnetwork/wiki/wiki)
 
 #### 合约示例
 
