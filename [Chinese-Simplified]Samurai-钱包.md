@@ -76,11 +76,11 @@ Samurai适用于Windows/MacOS/Linux,下载请点击[这里](https://github.com/P
 
 ### Wasm合约
 
-- [什么是Wasm合约，能干什么](_元智能合约#what_is_msc)
+- [什么是Wasm合约，能干什么](Wasm合约#what_is_msc)
 
-- [如何部署一个Wasm合约](_Wasm合约#how_to_deploy)
+- [如何部署一个Wasm合约](Wasm合约#how_to_deploy)
 
-- [如何添加别人已部署的Wasm合约](_wasm合约#how_to_add)
+- [如何添加别人已部署的Wasm合约](Wasm合约#how_to_add)
 
-- [怎样运行wasm合约](_Wasm合约#how_to_run)
+- [怎样运行wasm合约](Wasm合约#how_to_run)
 
