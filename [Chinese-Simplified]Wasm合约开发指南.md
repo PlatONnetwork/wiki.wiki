@@ -53,8 +53,8 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 
 #### 下载官方合约开发工具包
 
-`window` 版本：[点击下载](#)
-`linux`&nbsp;&nbsp;&nbsp;版本：点击下载
+- `window` 版本：[点击下载](#)
+- `linux`&nbsp;&nbsp;&nbsp;版本：点击下载
 
 从上述地址下载后会得到一个压缩包，解压到工作目录 `D:\` 。以下关于合约环境搭建的操作均在该目录下完成。
 另外假定获取包名为：`PlatON-Contract.tar.gz` 。解压完成后得到Wasm源码包：`PlatON-Contract` ，该目录文件结构如下：
