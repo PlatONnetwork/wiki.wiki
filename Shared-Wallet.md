@@ -1,5 +1,3 @@
-﻿# Shared Wallet
-
 ## <a name="what_is"></a>What is shared wallet
 A shared wallet is a digital wallet controlled and managed by multiple users. Transaction of The shared wallet needs to gain a preset number of signatures before it can be executed.
 
