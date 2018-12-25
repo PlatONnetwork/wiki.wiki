@@ -1,16 +1,13 @@
-# PlatON Sophia
-
-[![Documentation chat](https://img.shields.io/badge/gitter-Docs%20chat-4AB495.svg)](#)
-
+> 编写wasm合约的教程
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Contents**
 
-- [元智能合约概述](#%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E6%A6%82%E8%BF%B0)
+- [Wasm合约概述](#%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E6%A6%82%E8%BF%B0)
     - [Sophia 简述](#sophia-%E7%AE%80%E8%BF%B0)
     - [PlatON 虚拟机](#platon-%E8%99%9A%E6%8B%9F%E6%9C%BA)
-- [安装元智能合约编译器](#%E5%AE%89%E8%A3%85%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E7%BC%96%E8%AF%91%E5%99%A8)
+- [安装Wasm合约编译器](#%E5%AE%89%E8%A3%85%E5%85%83%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E7%BC%96%E8%AF%91%E5%99%A8)
     - [安装环境要求](#%E5%AE%89%E8%A3%85%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82)
     - [配置合约编写环境](#%E9%85%8D%E7%BD%AE%E5%90%88%E7%BA%A6%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83)
     - [合约发布及测试](#%E5%90%88%E7%BA%A6%E5%8F%91%E5%B8%83%E5%8F%8A%E6%B5%8B%E8%AF%95)
@@ -19,25 +16,21 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 
-## 元智能合约概述
+## Wasm合约概述
 
-### Sophia 简述
+### Wasm合约简述
 
-`PlatON` 所采用的智能合约体系完全不同于传统智能合约。其致力于服务计算世界，
-是面向计算的《元智能合约》。本质上是一个去中心化拓扑结构下的 `Serverless` 架构的分布式服务平台。
-元智能合约就是部署于其上的`FaaS11（Functions as a Service）`应用。 
-用户只需要提交元智能合约代码到 `PlatON` 平台，就可以对外发布服务，
-且只需要为执行代码过程中消耗的资源付费。
+wasm合约是部署于PlatON上的应用，编译成Webassembly字节码运行。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务，且只需要为执行代码过程中消耗的资源付费。
 
-Sophia 合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
-的丰富类库 - [PlatON合约内置库](#)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
+Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
+的丰富类库 - [Wasm合约内置库](#)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
 
-### PlatON 虚拟机
+### pWASM虚拟机
 
-PlatON 虚拟机 `pWASM` 是元智能合约的运行环境。沙盒化运行，完全隔离，合约逻辑中无法访问网络、文件系统和其他外部的资源。
-甚至元智能合约之间的访问也是受限的。
+`pWASM`虚拟机 是Wasm合约的运行环境。沙盒化运行，完全隔离，合约逻辑中无法访问网络、文件系统和其他外部的资源。
+甚至Wasm合约之间的访问也是受限的。
 
-## 安装元智能合约编译器
+## 安装Wasm合约编译器
 
 ### 安装环境要求
 
@@ -374,14 +367,9 @@ $ cli -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --func 'get
 
 ### 常见问题
 
-#### 基础问题
-
 ##### 合约无法发布问题？
 
 **A**: 请确保配置文件中的能量设置合理，使用的账户已在节点侧解锁。
-
-#### 高级问题
-
 
 #### 更多问题
 
