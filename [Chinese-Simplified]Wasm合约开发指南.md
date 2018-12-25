@@ -1,4 +1,4 @@
-> 编写wasm合约的快速教程
+> 编写Wasm合约的快速教程
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -20,14 +20,14 @@
 
 ### Wasm合约简述
 
-wasm合约是部署于PlatON上的应用，编译成Webassembly字节码运行。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务，且只需要为执行代码过程中消耗的资源付费。
+Wasm合约是编译成Webassembly字节码，并部署和运行在PlatON上。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务，且只需要为执行代码过程中消耗的资源支付能量。
 
 Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
 的丰富类库 - [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/index.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
 
 ### pWASM虚拟机
 
-`pWASM`虚拟机 是Wasm合约的运行环境。沙盒化运行，完全隔离，合约逻辑中无法访问网络、文件系统和其他外部的资源。
+`pWASM`虚拟机 是Wasm合约的运行环境。通过沙盒化运行，进行完全隔离来保障合约运行环境的安全性。合约的逻辑无法访问网络、文件系统和其他外部的资源。
 甚至Wasm合约之间的访问也是受限的。
 
 ## 安装Wasm合约编译器
