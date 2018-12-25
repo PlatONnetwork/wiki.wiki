@@ -9,7 +9,7 @@
 
 **User Interfaces**
 - Command line interface
-- [Samurai Wallet]](https://github.com/PlatONnetwork/wiki/wiki/[English]Samurai-Wallet)
+- [Samurai Wallet](https://github.com/PlatONnetwork/wiki/wiki/[English]Samurai-Wallet)
 
 **Development**
 - Wasm Contract
