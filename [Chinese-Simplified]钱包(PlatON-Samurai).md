@@ -77,10 +77,10 @@ Samurai适用于Windows/MacOS/Linux,下载请点击[这里](https://github.com/P
 
 ### 元智能合约
 
-- [什么是元智能合约，能干什么](_交易#what_is_msc)
+- [什么是元智能合约，能干什么](_元智能合约#what_is_msc)
 
-- [如何部署一个智能合约](_交易#how_to_deploy)
+- [如何部署一个智能合约](_元智能合约#how_to_deploy)
 
-- [如何添加别人已部署的合约](_交易#how_to_add)
+- [如何添加别人已部署的合约](_元智能合约#how_to_add)
 
-- [怎样运行元智能合约](_交易#how_to_run)
+- [怎样运行元智能合约](_元智能合约#how_to_run)
