@@ -1,10 +1,10 @@
-# 元智能合约
+> 使用webassebly构建的智能合约
 
-## <a name="what_is_msc"></a>什么是元智能合约，能干什么
-元智能合约就是部署于PlatON上的应用。用户只需要提交元智能合约代码到 PlatON Samurai客户端，就可以对外发布服务。
+## <a name="what_is_msc"></a>什么是wasm合约，能干什么
+wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务。
 
 
-## <a name="how_to_deploy"></a>如何部署一个智能合约
+## <a name="how_to_deploy"></a>如何部署一个Wasm合约
 
 1.客户端【合约】页面，点击【部署可约】，如下图所示：
 ![Image text](./_platon-samurai/image/Contract_deploy-cn.png)
@@ -35,7 +35,7 @@
 3.合约添加完成，在合约页面即可查看该合约。
 
 
-## <a name="how_to_run"></a>怎样运行元智能合约
+## <a name="how_to_run"></a>怎样运行Wasm合约
 
 1.【合约】页面，点击任意一个创建好的合约，进入该合约详情页面，如下图所示：
 ![Image text](./_platon-samurai/image/Select_contract-cn.png)
