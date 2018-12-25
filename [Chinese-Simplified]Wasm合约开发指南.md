@@ -53,7 +53,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 
 #### 下载官方合约开发工具包
 
-- `window` 版本：[点击下载](#)
+- `window` 版本：[点击下载](https://download.platon.network/pWASM.zip)
 - `linux`&nbsp;&nbsp;&nbsp;版本：点击下载
 
 从上述地址下载后会得到一个压缩包，解压到工作目录 `D:\` 。以下关于合约环境搭建的操作均在该目录下完成。
@@ -102,15 +102,15 @@ D:\PlatON-Contract> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND"
 编译完成后，会在 `build` 目录生成对应的 `CMake` 文件，可用于进行下一步构建：
 ```text
 ├──build
-	├── CMakeCache.txt
-	├── CMakeFiles
-	├── cmake_install.cmake
-	├── hello
-	├── libc
-	├── libc++
-	├── Makefile
-	├── platonlib
-	└── user
+  ├── CMakeCache.txt
+  ├── CMakeFiles
+  ├── cmake_install.cmake
+  ├── hello
+  ├── libc
+  ├── libc++
+  ├── Makefile
+  ├── platonlib
+  └── user
 ...
 ```
 
@@ -126,30 +126,30 @@ $ mingw32-make.exe
 编译完成后，目录 `hello` `user` 会生成编译后的文件，主要有：\
 ```text
 build/
-	├─hello/
-		├── CMakeFiles
-		├── cmake_install.cmake
-		├── hello.bc
-		├── hello.cpp.abi.json
-		├── hello.cpp.bc
-		├── hello.s
-		├── hello.wasm
-		├── hello.wast
-		└── Makefile
+  ├─hello/
+    ├── CMakeFiles
+    ├── cmake_install.cmake
+    ├── hello.bc
+    ├── hello.cpp.abi.json
+    ├── hello.cpp.bc
+    ├── hello.s
+    ├── hello.wasm
+    ├── hello.wast
+    └── Makefile
 ```
 
 ```text
 build/
-	├─user/energon/
-		├── CMakeFiles
-		├── cmake_install.cmake
-		├── Makefile
-		├── energon.bc
-		├── energon.cpp.abi.json
-		├── energon.cpp.bc
-		├── energon.s
-		├── energon.wasm
-		└── energon.wast 
+  ├─user/energon/
+    ├── CMakeFiles
+    ├── cmake_install.cmake
+    ├── Makefile
+    ├── energon.bc
+    ├── energon.cpp.abi.json
+    ├── energon.cpp.bc
+    ├── energon.s
+    ├── energon.wasm
+    └── energon.wast 
 ```
 
 **主要文件简介：**
@@ -189,9 +189,9 @@ $ ./script/autoproject.sh ./ firstdemo
 ```text
 ├──build/ 
 ├──user/
-	├──firstdemo/
-		├── firstdemo.cpp
-		└── CMakeLists.txt 
+  ├──firstdemo/
+  ├── firstdemo.cpp
+  └── CMakeLists.txt 
 ```
 
 目录文件简述：
