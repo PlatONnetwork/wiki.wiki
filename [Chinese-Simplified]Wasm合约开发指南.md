@@ -37,8 +37,8 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 > 本指南涉及Wasm合约开发环境为 `Windows` 系统，更多环境敬请期待。
 
 * cmake 用于生成构建文件 [CMake下载](https://cmake.org/download/)
-* mingw 用于执行构建文件 [Mingw64下载](./pkg/mingw64.7z)
-* git-bash `window`环境下强烈建议安装 `gitbash`，很多执行脚本需要借助此工具完成[安装包下载](./pkg/Git-2.9.3-64-bit.exe)
+* mingw 用于执行构建文件 [Mingw64下载](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z/download)
+* git-bash `window`环境下强烈建议安装 `gitbash`，很多执行脚本需要借助此工具完成[安装包下载](https://git-scm.com/downloads)
 
 **CMake安装**
 
