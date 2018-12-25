@@ -266,15 +266,15 @@ $ mingw32-make.exe
 
 ```text
 ├──build/ 
-	├──user/
-		├──firstdemo/
-			├── firstdemo.s
-			├── firstdemo.bc 
-			├── firstdemo.wast 
-			├── firstdemo.wasm 
-			├── firstdemo.cpp.abi.json
-			├── firstdemo.cpp.bc 
-			└── cmake_install.cmake 
+  ├──user/
+    ├──firstdemo/
+      ├── firstdemo.s
+      ├── firstdemo.bc 
+      ├── firstdemo.wast 
+      ├── firstdemo.wasm 
+      ├── firstdemo.cpp.abi.json
+      ├── firstdemo.cpp.bc 
+      └── cmake_install.cmake 
 ```
 
 **注意：**
@@ -286,7 +286,7 @@ $ mingw32-make.exe
 
 PlatON 平台提供了合约测试工具`ctool` ：
 
-- Windows版本 [点击下载](./pkg/ctool.exe)
+- Windows版本 [点击下载](https://download.platon.network/ctool.exe)
 - Linux  点击下载
 
 **ctool工具用法**
