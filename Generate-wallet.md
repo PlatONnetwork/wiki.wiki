@@ -1,4 +1,3 @@
-﻿# Wallet
 
 ## <a name="create_wallet"></a>How to create a wallet
 
