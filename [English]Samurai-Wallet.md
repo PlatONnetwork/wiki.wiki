@@ -30,19 +30,19 @@ Attention please, Samurai is still in the beta and there may be some issues. Thi
 
 ## How to download and install Samurai
 
-Samurai is Compatible with Windows/MacOS/Linux. You can find the installation instructions for your platform as below.
+Samurai is compatible with Windows/MacOS/Linux. You can find the installation instructions for your platform as below.
 
 ### **Instruction for installation on Windows**
 
 The Windows installer can be downloaded from [here](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe). Double-click the installer and follow the installation wizard. Shortcut of Samurai is created on the desktop by Samurai installer automatically.
 
-### **Instruction for installation on macOS**
+### **Instruction for installation on MacOS**
 
-The macOS installer will be available soon, so stay tuned.
+The MacOS installer will be available soon, so stay tuned.
 
 ### **Instruction for installation on Linux**
 
-The linux installer will be available soon, so stay tuned.
+The Linux installer will be available soon, so stay tuned.
 
 ## Common problems
 
