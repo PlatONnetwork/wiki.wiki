@@ -10,6 +10,7 @@
 - [安装Wasm合约编译器](#%e5%ae%89%e8%a3%85Wasm%e5%90%88%e7%ba%a6%e7%bc%96%e8%af%91%e5%99%a8)
     - [安装环境要求](#%e5%ae%89%e8%a3%85%e7%8e%af%e5%a2%83%e8%a6%81%e6%b1%82)
     - [配置合约开发环境](#%e9%85%8d%e7%bd%ae%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e7%8e%af%e5%a2%83)
+    - [Hello World 示例](#hello-world-%E7%A4%BA%E4%BE%8B)
     - [合约发布及测试](#%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95)
     - [常见问题](#%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98)
 
@@ -27,7 +28,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 
 ### pWASM虚拟机
 
-`pWASM`虚拟机 是Wasm合约的运行环境。通过沙盒化运行，进行完全隔离来保障合约运行环境的安全性。合约的逻辑无法访问网络、文件系统和其他外部的资源。
+`pWASM`虚拟机是Wasm合约的运行环境。通过沙盒化运行，进行完全隔离来保障合约运行环境的安全性。合约的逻辑无法访问网络、文件系统和其他外部的资源。
 甚至Wasm合约之间的访问也是受限的。
 
 ## 安装Wasm合约编译器
@@ -57,7 +58,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 - `linux`&nbsp;&nbsp;&nbsp;版本：点击下载
 
 从上述地址下载后会得到一个压缩包，解压到工作目录 `D:\` 。以下关于合约环境搭建的操作均在该目录下完成。
-另外假定获取包名为：`PlatON-Contract.tar.gz` 。解压完成后得到Wasm源码包：`PlatON-Contract` ，该目录文件结构如下：
+另外假定获取包名为：`pWASM.tar.gz` 。解压完成后得到Wasm源码包：`pWASM` ，该目录文件结构如下：
 
 ```txt
 ├── CMakeLists.txt
@@ -66,7 +67,6 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 ├── rapidjson
 ├── docs
 ├── external
-├── hello
 ├── libc
 ├── libc++
 ├── platonlib
@@ -77,7 +77,6 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 
 部分文件夹功能概述：
 * `external` 用于存放编译过程中需要的二进制包，主要包含`abi`与`bin`文件的生成工具链
-* `hello` 存放了入门示例合约
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
 * `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[PlatON合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/index.html)
 
@@ -89,10 +88,10 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 **Windows 命令行**
 
 ```shell
-D:\> cd PlatON-Contract
-D:\PlatON-Contract> mkdir build
-D:\PlatON-Contract> cd build 
-D:\PlatON-Contract> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_ROOT=..\external -DCLANG_ROOT=..\external -DPLATON_TOOL_ROOT=..\external
+D:\> cd pWASM
+D:\pWASM> mkdir build
+D:\pWASM> cd build 
+D:\pWASM> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_ROOT=..\external -DCLANG_ROOT=..\external -DPLATON_TOOL_ROOT=..\external
 ```
 
 ```
@@ -105,7 +104,6 @@ D:\PlatON-Contract> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND"
   ├── CMakeCache.txt
   ├── CMakeFiles
   ├── cmake_install.cmake
-  ├── hello
   ├── libc
   ├── libc++
   ├── Makefile
@@ -114,72 +112,19 @@ D:\PlatON-Contract> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND"
 ...
 ```
 
-##### 编译Wasm开发环境
-
-Windows 下执行 `git-bash.exe` 文件以打开 `git-bash` 窗口。假设工具包根目录 {PlatON-Contract} 为 `D:\PlatON-Contract`。进入 `build` 目录下执行:
-
-```shell
-$ cd {PlatON-Contract}/build
-$ mingw32-make.exe
-```
-
-编译完成后，目录 `hello` 和 `user` 下会生成编译后的文件，主要有：
-```text
-build/
-  ├─hello/
-    ├── CMakeFiles
-    ├── cmake_install.cmake
-    ├── hello.bc
-    ├── hello.cpp.abi.json
-    ├── hello.cpp.bc
-    ├── hello.s
-    ├── hello.wasm
-    ├── hello.wast
-    └── Makefile
-```
-
-```text
-build/
-  ├─user/energon/
-    ├── CMakeFiles
-    ├── cmake_install.cmake
-    ├── Makefile
-    ├── energon.bc
-    ├── energon.cpp.abi.json
-    ├── energon.cpp.bc
-    ├── energon.s
-    ├── energon.wasm
-    └── energon.wast 
-```
-
-**主要文件简介：**
-
-* `.bc` 连接标准库后的LLVM字节码文件，含所有依赖库；
-* `.json` 合约对应的接口描述文件；
-* `.s` 汇编文件；
-* `.wasm` 合约编译后的二进制文件，字节码指令集； 
-* `.wast` 合约编译后的可被认为读懂的指令文件；
-* `.cpp.bc` ；LLVM 字节码文件，仅包含合约代码本身的；
-
-**提示：**
-如果在编译中出现如下错误信息，请不要惊慌，正常输出。
-
-```code
-Could not auto-detect compilation database for file "/workspace/Platon-contract/hello/hello.cpp"
-No compilation database found in /workspace/Platon-contract/hello or any parent directory
-json-compilation-database: Error while opening JSON database: No such file or directory 
-```
 
 #### 编写第一个Wasm合约
 
-下面我们演示如何创建一个自己的`hello world` 合约，主要的功能是完成智能合约的数据上链存储与查询功能，并通过事件把结果返回给调用者。
+下面我们演示如何创建一个自己的 "hello world" 合约，主要的功能是完成智能合约的数据上链存储与查询功能，并通过事件把结果返回给调用者。
 
 ##### 初始化合约开发模板文件
 
-使用脚本 `{PlatON-Contract}/script/autoproject.sh` 可以快速构建工程目录。命令如下：
+Windows下执行 `git-bash.exe` 文件以打开 `git-bash` 窗口。假设工程根目录 {pWASM} 为 `D:\pWASM`。
+
+使用脚本 `{pWASM}/script/autoproject.sh` 可以快速构建工程目录。命令如下：
 
 ```shell
-$ cd {PlatON-Contract}
+$ cd {pWASM}
 $ ./script/autoproject.sh ./ firstdemo 
 ```
 
@@ -199,8 +144,7 @@ $ ./script/autoproject.sh ./ firstdemo
 
 默认生成的文件内容为空，后续的合约内容需要自行编写。
 
-
-##### 一个简单合约示例
+**合约代码示例**
 
 ```c++
 #include <stdlib.h>
@@ -257,7 +201,7 @@ PLATON_ABI(demo::FirstDemo, getName)
 3. 打开 `git-bash` 命令窗口，执行编译命令：
 
 ```shell
-$ cd {PlatON-Contract}/build/
+$ cd {pWASM}/build/
 $ mingw32-make.exe 
 ```
 
@@ -276,9 +220,29 @@ $ mingw32-make.exe
       └── cmake_install.cmake 
 ```
 
+
+**主要文件简介：**
+
+* `.bc` 连接标准库后的LLVM字节码文件，含所有依赖库；
+* `.json` 合约对应的接口描述文件；
+* `.s` 汇编文件；
+* `.wasm` 合约编译后的二进制文件，字节码指令集； 
+* `.wast` 合约编译后的可被认为读懂的指令文件；
+* `.cpp.bc` ；LLVM 字节码文件，仅包含合约代码本身的；
+
+
 **注意：**
 上述目录中，在进行合约发布需要用到的是 `firstdemo.wast` 和 `firstdemo.cpp.abi.json`。
 
+
+**提示：**
+如果在编译中出现如下错误信息，请不要惊慌，正常输出。
+
+```code
+Could not auto-detect compilation database for file "/workspace/pWASM/hello/hello.cpp"
+No compilation database found in /workspace/pWASM/hello or any parent directory
+json-compilation-database: Error while opening JSON database: No such file or directory 
+```
 ### 合约发布及测试
 
 #### 测试工具介绍
@@ -325,10 +289,10 @@ $ ./ctool.exe -cmd <command> [-addr contractAddress] [--func funcInfo] -abi <abi
 
 ##### 发布合约
 
-在编译目录`{PlatON-Contract}/build/user/firstdemo` 中创建 `config.json` 配置文件后进行下列操作。
+在编译目录`{pWASM}/build/user/firstdemo` 中创建 `config.json` 配置文件后进行下列操作。
 
 ```shell
-$ cd {PlatON-Contract}/build/user/firstdemo 
+$ cd {pWASM}/build/user/firstdemo 
 $ ./ctool.exe -cmd deploy -abi ./firstdemo.cpp.abi.json -code ./firstdemo.wasm --config ./config.json 
 ```
 
@@ -346,14 +310,14 @@ contract address: 0x43355c787c50b647c425f594b441d4bd751951c1
 **发送交易**
 
 ```shell 
-$ cd {PlatON-Contract}/build/user/firstdemo
+$ cd {pWASM}/build/user/firstdemo
 $ ./ctool.exe -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --func 'invokeNotify("HelloWorld")' --abi ./firstdemo.cpp.abi.json --config ./config.json
 ```
 
 **交易查询**
 
 ```shell 
-$ cd {PlatON-Contract}/build/user/firstdemo
+$ cd {pWASM}/build/user/firstdemo
 $ ./ctool.exe -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --func 'getName()' --abi ./firstdemo.cpp.abi.json --config ./config.json
 ```
 
