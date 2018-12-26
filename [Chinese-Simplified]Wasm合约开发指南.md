@@ -92,7 +92,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 D:\> cd PlatON-Contract
 D:\PlatON-Contract> mkdir build
 D:\PlatON-Contract> cd build 
-D:\PlatON-Contract> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_ROOT=..\external-DCLANG_ROOT=..\external -DPLATON_TOOL_ROOT=..\external
+D:\PlatON-Contract> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_ROOT=..\external -DCLANG_ROOT=..\external -DPLATON_TOOL_ROOT=..\external
 ```
 
 ```
