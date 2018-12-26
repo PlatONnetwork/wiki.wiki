@@ -44,7 +44,7 @@ The MacOS installer will be available soon, so stay tuned.
 
 The Linux installer will be available soon, so stay tuned.
 
-## Common problems
+## How to use Samurai
 
 ### Network
 
