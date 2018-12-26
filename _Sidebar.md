@@ -20,7 +20,7 @@
 - Javascript SDK
 - Java SDK
 - Python SDK
-- Andriod SDK
+- Android SDK
 - iOS SDK
 
 **Technologies**
