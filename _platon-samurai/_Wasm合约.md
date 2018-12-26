@@ -5,12 +5,15 @@ wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要
 ## <a name="how_to_deploy"></a>如何部署一个Wasm合约
 
 1.客户端【合约】页面，点击【部署可约】，如下图所示：
+
 ![Image text](./_platon-samurai/image/Contract_deploy-cn.png)
 
 2.页面切换进入【部署合约】页面，选择【发送方】、资产【发送数量】（非必填项）,导入【合约字节码】、【合约ABI（接口）】，设定手续费，点击【部署】，如下图所示：
+
 ![Image text](./_platon-samurai/image/Contract_info_input-cn.png)
 
 3.在弹出的确认对话框中，输入发送方【钱包密码】，点击【提交】，则该合约开始上链。
+
 ![Image text](./_platon-samurai/image/Contract_creation_confirm-cn.png)
 
 **注：合约字节码**
@@ -25,9 +28,11 @@ wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要
 一个合约创建完成之后，其他用户可以将该合约添加到客户端进行观察及运行，添加步骤如下：
 
 1.客户端【合约】页面，点击【观察合约】，如下图所示：
+
 ![Image text](./_platon-samurai/image/Add_contract-cn.png)
 
 2.进入添加【观察合约】页面，输入【合约名称】、【合约地址】、【合约接口】，点击【添加】，如下图所示：
+
 ![Image text](./_platon-samurai/image/Add_contract_info-cn.png)
 
 3.合约添加完成，在合约页面即可查看该合约。
@@ -36,12 +41,15 @@ wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要
 ## <a name="how_to_run"></a>怎样运行Wasm合约
 
 1.【合约】页面，点击任意一个创建好的合约，进入该合约详情页面，如下图所示：
+
 ![Image text](./_platon-samurai/image/Select_contract-cn.png)
 
 2.选择要执行的合约功能函数，输入相关参数，选择【执行钱包】，点击【执行】，如下图所示：
+
 ![Image text](./_platon-samurai/image/Execution_set-cn.png)
 
 3.弹出确认对话框，输入执行钱包密码，点击【提交】，则该合约交易及发送成功。
+
 ![Image text](./_platon-samurai/image/Execute_Contract-cn.png)
 
 
