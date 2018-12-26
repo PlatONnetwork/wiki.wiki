@@ -279,7 +279,7 @@ $ mingw32-make.exe
 **注意：**
 上述目录中，在进行合约发布需要用到的是 `firstdemo.wast` 和 `firstdemo.cpp.abi.json`。
 
-### 合约发布及测试
+### <a name="%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95"></a>合约发布及测试
 
 #### 测试工具介绍
 
