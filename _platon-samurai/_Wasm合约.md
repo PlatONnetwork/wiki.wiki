@@ -37,12 +37,9 @@ wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要
 
 1.【合约】页面，点击任意一个创建好的合约，进入该合约详情页面，如下图所示：
 ![Image text](./_platon-samurai/image/Select_contract-cn.png)
-![Image text](./_platon-samurai/image/Contract_detail-cn.png)
-
 
 2.选择要执行的合约功能函数，输入相关参数，选择【执行钱包】，点击【执行】，如下图所示：
 ![Image text](./_platon-samurai/image/Execution_set-cn.png)
-
 
 3.弹出确认对话框，输入执行钱包密码，点击【提交】，则该合约交易及发送成功。
 ![Image text](./_platon-samurai/image/Execute_Contract-cn.png)
