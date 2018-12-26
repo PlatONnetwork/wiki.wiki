@@ -25,37 +25,24 @@ In the future, Samurai will continue to provide more basic and richer applicatio
 - Participating in the voting of candidates (Unavailable)
 
 
-Attention please, Samurai is still in the beta and there may be some issues. This manual will help you solve some common problems, please feel free to submit the relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues), and welcome to join our technical community!
+Attention please, Samurai is still in the beta and there may be some issues. This manual will help you solve some common problems, please feel free to submit the relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues)!
 
 
 ## How to download and install Samurai
 
-Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/PlatONnetwork/Samurai/releases) to download. 
+Samurai is Compatible with Windows/MacOS/Linux, You can find the installation instructions for your platform below.
 
-+ **Instruction for installation on Windows:**
+### **Instruction for installation on Windows**
 
-```
-1.Download Windows installer samurai.exe.
-2.Dual-click the installer and follow the Installation wizard.
-3.Shortcut of Samurai is created on the desktop by Samurai installer automatically.
-```
+The Windows installer can be downloaded from [here](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe). Double-click the installer and follow the installation wizard. Shortcut of Samurai is created on the desktop by Samurai installer automatically.
 
-+ **Instruction for installation on Windows:**
+### **Instruction for installation on macOS**
 
-```
-1.Download samurai.dmg.
-2.Dual-click samurai.dmg to mount it to the disk image.
-3.Drag samurai.app file to the ‘Applications’ folder of disk image.
-```
+The macOS installer will be available soon, so stay tuned.
 
-+ **Instruction for installation on Linux:**
+### **Instruction for installation on Linux**
 
-```
-1.Download samurai.tar.gz.
-2.Unzip samurai.tar.gz 
-3.Extract the folder which contains executable ‘samurai’ file.
-```
-
+The linux installer will be available soon, so stay tuned.
 
 ## Common problems
 
