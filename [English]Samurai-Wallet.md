@@ -30,7 +30,7 @@ Attention please, Samurai is still in the beta and there may be some issues. Thi
 
 ## How to download and install Samurai
 
-Samurai is Compatible with Windows/MacOS/Linux, You can find the installation instructions for your platform below.
+Samurai is Compatible with Windows/MacOS/Linux. You can find the installation instructions for your platform as below.
 
 ### **Instruction for installation on Windows**
 
