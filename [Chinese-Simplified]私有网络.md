@@ -261,7 +261,21 @@ PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d06
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3.修改创世块配置文件`platon.json`。
+3.若使用 `MPC` 功能还需增加如下步骤。若不需要或者已经配置过，则跳到第4步
+- 从[这里](https://github.com/downloads/)下载 `MPC` 依赖lib，解压缩放在节点服务器上。这里我们放在节点路径下：~/platon-node/mpclib
+
+- 使用root用户或者sudo权限打开profile文件
+```
+$vi /etc/profile
+```
+
+- 添加环境变量
+```bash
+export LD_LIBRARY_PATH=$PATH:/home/XXXX/platon-node/mpclib
+```
+其中，`XXXX` 在本机为 platon 用户。开发者需改为自己登录的用户。
+
+4.修改创世块配置文件`platon.json`。
 
 将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。
 需要修改`platon.json`文件：
@@ -289,7 +303,7 @@ PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点�
 ……
 ```
 
-4.分别生成两个节点的nodekey文件，文件内容为节点私钥节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下。注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
+5.分别生成两个节点的nodekey文件，文件内容为节点私钥节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下。注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
 
 - Windows命令行：
 ```
@@ -313,7 +327,7 @@ $ echo "9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320" > ./da
 $ cat ./data1/platon/nodekey
 ```
 
-5.为节点0初始化创世块信息，拉起节点0
+6.为节点0初始化创世块信息，拉起节点0
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data0 init platon.json
@@ -326,7 +340,7 @@ $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data0/platon/nodekey"
 ```
 
-6.为节点1初始化创世块信息，拉起节点1
+7.为节点1初始化创世块信息，拉起节点1
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
@@ -340,4 +354,26 @@ $ ./platon --datadir ./data1 init platon.json
 $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data1/platon/nodekey"
 ```
 
-7.当两个节点都提示共识成功，区块插入到链，则集群环境启动成功。
+8.当两个节点都提示共识成功，区块插入到链，则集群环境启动成功。
+
+## 为节点启用MPC功能
+
+如需要使用MPC计算功能，首先请确保编译出的是 `包含了MPC` 的执行程序，并且下载配置了依赖包。在启动时还需要如下操作：
+
+1.启动节点时，增加如下参数选项以显式声明开启MPC计算功能
+```
+--mpc --mpc.ice ./cfg.server1.config --mpc.actor 0xa7e6d8a00ba33ea732b2c924e1edc4e4b753e9ca
+```
+
+选项说明：
+
+| 选项 | 描述 |
+| :------------ | :------------ |
+| --mpc       | （必选）开启mpc计算功能 |
+| --mpc.actor | （可选）mpc计算指定钱包地址，与合约参与指定地址保持一致（可通过rpc接口eth_setActor(Address)进行设置） |
+| --mpc.ice   | （可选）mpc节点初始化ice配置（不指定则mpc计算默认启动8201端口）|
+
+2.若启用 `--mpc.ice` 选项，则需预先在节点工作工作目录下配置 `cfg.server1.config` 文件。
+```
+MpcNode.Server.Endpoints=default -p 8201
+```
