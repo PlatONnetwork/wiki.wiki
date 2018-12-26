@@ -58,35 +58,35 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 
 ### Network
 
-- [How to join in PlatON TestNet](join-in-a-network#join_net)
+- [How to join in PlatON TestNet](_platon-samurai-EN/_join-in-a-network#join_net)
 
-- [How to create and join in PlatON Private-net](join-in-a-network#create_private)
+- [How to create and join in PlatON Private-net](_platon-samurai-EN/_join-in-a-network#create_private)
 
 ### Wallet
 
-- [How to create a wallet](general-wallet#create_wallet)
+- [How to create a wallet](_platon-samurai-EN/_general-wallet#create_wallet)
 
-- [How to import & restore a wallet](general-wallet#import_wallet)
-- [How to send and receive funds](general-wallet#send_recv_atp)
+- [How to import & restore a wallet](_platon-samurai-EN/_general-wallet#import_wallet)
+- [How to send and receive funds](_platon-samurai-EN/_general-wallet#send_recv_atp)
 
 ### Shared Wallet
 
-- [What is shared wallet](shared-wallet#what_is)
-- [How to create a shared wallet](shared-wallet#how_to_create)
+- [What is shared wallet](_platon-samurai-EN/_shared-wallet#what_is)
+- [How to create a shared wallet](_platon-samurai-EN/_shared-wallet#how_to_create)
 
-- [How to add a shared wallet that has been created](shared-wallet#how_to_add)
-- [How to send and receive funds with shared wallet](shared-wallet#how_to_use)
+- [How to add a shared wallet that has been created](_platon-samurai-EN/_shared-wallet#how_to_add)
+- [How to send and receive funds with shared wallet](_platon-samurai-EN/_shared-wallet#how_to_use)
 
 ### Transaction
 
-- [How to confirm a transaction](confirm-transactions#comfire_txs)
+- [How to confirm a transaction](_platon-samurai-EN/_confirm-transactions#comfire_txs)
 
 ### Wasm contracts
 
-- [What is wasm contract and it’s usage](wasm-contracts#what_is_msc)
+- [What is wasm contract and it’s usage](_platon-samurai-EN/_wasm-contracts#what_is_msc)
 
-- [How to deploy a contract](wasm-contracts#how_to_deploy)
+- [How to deploy a contract](_platon-samurai-EN/_wasm-contracts#how_to_deploy)
 
-- [How to add a contract that has been created ](wasm-contracts#how_to_add)
+- [How to add a contract that has been created ](_platon-samurai-EN/_wasm-contracts#how_to_add)
 
-- [How to execute a contract ](wasm-contracts#how_to_run)
+- [How to execute a contract ](_platon-samurai-EN/_wasm-contracts#how_to_run)
