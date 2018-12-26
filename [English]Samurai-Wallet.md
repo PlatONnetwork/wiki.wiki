@@ -33,6 +33,7 @@ Attention please, Samurai is still in the beta and there may be some issues. Thi
 Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/PlatONnetwork/Samurai/releases) to download. 
 
 + **Instruction for installation on Windows:**
+
 ```
 1.Download Windows installer samurai.exe.
 2.Dual-click the installer and follow the Installation wizard.
@@ -40,6 +41,7 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 ```
 
 + **Instruction for installation on Windows:**
+
 ```
 1.Download samurai.dmg.
 2.Dual-click samurai.dmg to mount it to the disk image.
@@ -47,6 +49,7 @@ Samurai is Compatible with Windows/MacOS/Linux, click [here](https://github.com/
 ```
 
 + **Instruction for installation on Linux:**
+
 ```
 1.Download samurai.tar.gz.
 2.Unzip samurai.tar.gz 
