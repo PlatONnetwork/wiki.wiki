@@ -3,7 +3,7 @@
 
 On the [Transaction] page, the transaction records of all your wallet are displayed,click one transaction, the client switches to [Transaction Information] for viewing of transaction details.
 
-1. **confirm**
+1.**confirm**
 
 In the list of transactions, for those to be confirmed, as shown below:
 
@@ -15,7 +15,7 @@ Click [Confirm], the dialogue box of [confirm] pops up, as shown below:
 
 Input the owner’s [Wallet Password] of shared wallet, click [Submit], and the transaction is confirmed.
 
-2. **Reject**
+2.**Reject**
 
 Click [Reject],  the dialogue box of [confirm] pops up, as shown below:
 
