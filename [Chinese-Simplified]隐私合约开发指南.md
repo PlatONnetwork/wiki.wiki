@@ -342,7 +342,7 @@ digest:
 
 用上一步生成的mpcc.cpp文件，编译生成.wasm文件，使用cli工具进行合约发布。
 
-具体参考[合约发布与调用](%5bChinese-Simplified%5dWasm%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97%23%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95)。
+具体参考<a href="%5bChinese-Simplified%5dWasm%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97%23%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95">合约发布与调用</a>。
 
 假设发布合约后生成的合约地址是：
 
