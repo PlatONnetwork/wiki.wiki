@@ -6,7 +6,7 @@
 
 ## 架构图
 
-<img src="private_contract/images/mpc_structure.png" width = "1000" />   
+<img src="privacy-contract/images/mpc_structure.png" width = "1000" />   
 
 ## MPC 使用场景
 
