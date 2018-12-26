@@ -15,7 +15,7 @@ Samurai核心功能如下：
 - 候选节点竞选申请与质押管理
 - 参与候选节点投票
 
-请注意，Samurai仍处于测试阶段，可能会出现一些问题。 本指南将帮助您解决一些最常见的问题。欢迎将相关问题在[issues](https://github.com/PlatONnetwork/wiki/issues) 处提交，还欢迎加入我们的技术讨论社区！
+请注意，Samurai仍处于测试阶段，可能会出现一些问题。 本指南将帮助您解决一些最常见的问题。如有更对问题欢迎提交到[issues](https://github.com/PlatONnetwork/wiki/issues) ！
 
 
 ## 如何下载安装PlatON Samurai客户端
