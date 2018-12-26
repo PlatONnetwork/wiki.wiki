@@ -39,21 +39,7 @@ PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f52
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3.若使用 `MPC` 功能还需增加如下步骤。若不需要或者已经配置过，则跳到第4步
-- 从[这里](https://github.com/downloads/)下载 `MPC` 依赖lib，解压缩放在节点服务器上。这里我们放在节点路径下：~/platon-node/mpclib
-
-- 使用root用户或者sudo权限打开profile文件
-```
-$vi /etc/profile
-```
-
-- 添加环境变量
-```bash
-export LD_LIBRARY_PATH=$PATH:/home/XXXX/platon-node/mpclib
-```
-其中，`XXXX` 在本机为 platon 用户。开发者需改为自己登录的用户。
-
-4.生成coinbase账户（coinbase账户是矿工的钱包地址， 即当前出块的gas和增发奖励应该给到矿工指定的coinbase地址，对于创世区块，由于没有矿工，这个地址应该为0x0000000000000000000000000000000000000000），为方便测试，可以在创世区块为该账户预先分配一定的Energon
+3.生成coinbase账户（coinbase账户是矿工的钱包地址， 即当前出块的gas和增发奖励应该给到矿工指定的coinbase地址，对于创世区块，由于没有矿工，这个地址应该为0x0000000000000000000000000000000000000000），为方便测试，可以在创世区块为该账户预先分配一定的Energon
 
 - Windows命令行：
 ```
@@ -78,7 +64,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 记下生成的**Address**
 
-5.生成创世块配置文件`platon.json`
+4.生成创世块配置文件`platon.json`
 
 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世配置文件模板`platon.json`保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的 ***节点ID*** ，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。`platon.json`内容如下：
 ```
@@ -113,7 +99,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 }
 ```
 
-6.生成节点私钥文件
+5.生成节点私钥文件
 
 注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
 
@@ -131,7 +117,7 @@ $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./da
 $ cat ./data/platon/nodekey
 ```
 
-7.根据创世配置文件初始化创世信息
+6.根据创世配置文件初始化创世信息
 
 - Windows命令行：
 ```
@@ -147,7 +133,7 @@ $ ./platon --datadir ./data init platon.json
 Successfully wrote genesis state
 ```
 
-8.启动节点
+7.启动节点
 
 - Windows命令行：
 ```
@@ -176,7 +162,7 @@ $ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 -
 
 至此我们就搭建好了一个拥有单节点的 PlatON 私有网络。网络名称为 `platon`， 网络 `ID` 为`300`，你可以在你的私有 `PlatON` 网络中像在公网一样的单节点中执行任何操作。
 
-9.后台不挂起运行
+8.后台不挂起运行
 一般情况下，platon 进程一直在前台进行，这样我们就不能进行其他操作了，并且如果中途退出该终端，程序将退出。
 
 Windows不支持后台运行。
@@ -358,9 +344,14 @@ $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 
 
 ## 为节点启用MPC功能
 
-如需要使用MPC计算功能，首先请确保编译出的是 `包含了MPC` 的执行程序，并且下载配置了依赖包。在启动时还需要如下操作：
+如需要使用MPC计算功能，首先请确保编译出的是 `包含了MPC` 的执行程序，并且下载配置了依赖包。
 
-1.启动节点时，增加如下参数选项以显式声明开启MPC计算功能
+**重要提示：**
+**MPC计算功能仅能在集群环境下启用，并且当前只支持 Linux 环境。**
+
+在启动节点时还需要如下操作：
+
+1.增加如下参数选项以显式声明开启MPC计算功能
 ```
 --mpc --mpc.ice ./cfg.server1.config --mpc.actor 0xa7e6d8a00ba33ea732b2c924e1edc4e4b753e9ca
 ```
@@ -377,3 +368,12 @@ $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 
 ```
 MpcNode.Server.Endpoints=default -p 8201
 ```
+
+3.-p 后面的8201端口可自行修改，但不可与系统其他端口重复。
+
+4.查看日志./log/platon_mpc_xxx.log(xxx为当前节点进程号)如打印如下：
+```
+MPC ENGINE INIT SUCCESS
+```
+则mpc初始化成功。
+
