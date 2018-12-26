@@ -92,13 +92,14 @@ $ sudo apt-get install git
 $ git clone https://github.com/PlatONnetwork/PlatON-Go.git
 ```
 
-4.执行如下命令编译生成 `platon` 可执行文件
+4. 执行如下命令编译生成 `platon` 可执行文件
 
 ```shell
 $ cd PlatON-Go
 $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all
 ```
+**注意：** 若使用MPC功能，应使用 `make all-with-mpc` 命令编译
 
 5. 将编译生成的`platon`文件拷贝到`~/platon-node`目录
 ```
