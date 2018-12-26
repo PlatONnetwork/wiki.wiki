@@ -6,7 +6,8 @@
 
 ## 单节点环境
 
-1. 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录。
+1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录
+
 - Windows通过浏览器下载后修改文件名
 ```
 D:\platon-node> move ethkey-windows-amd64.exe ethkey.exe
@@ -18,7 +19,7 @@ $ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v
 $ mv ethkey-linux-amd64 ethkey
 ```
 
-2. 运行公私钥对生成工具`ethkey`生成节点ID和节点私钥。
+2.运行公私钥对生成工具`ethkey`生成节点ID和节点私钥
 
 - Windows命令行：
 ```
@@ -38,7 +39,21 @@ PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f52
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3. 生成coinbase账户（coinbase账户是矿工的钱包地址， 即当前出块的gas和增发奖励应该给到矿工指定的coinbase地址，对于创世区块，由于没有矿工，这个地址应该为0x0000000000000000000000000000000000000000），为方便测试，可以在创世区块为该账户预先分配一定的Energon
+3.若使用 `MPC` 功能还需增加如下步骤。若不需要或者已经配置过，则跳到第4步
+- 从[这里](https://github.com/downloads/)下载 `MPC` 依赖lib，解压缩放在节点服务器上。这里我们放在节点路径下：~/platon-node/mpclib
+
+- 使用root用户或者sudo权限打开profile文件
+```
+$vi /etc/profile
+```
+
+- 添加环境变量
+```bash
+export LD_LIBRARY_PATH=$PATH:/home/XXXX/platon-node/mpclib
+```
+其中，`XXXX` 在本机为 platon 用户。开发者需改为自己登录的用户。
+
+4.生成coinbase账户（coinbase账户是矿工的钱包地址， 即当前出块的gas和增发奖励应该给到矿工指定的coinbase地址，对于创世区块，由于没有矿工，这个地址应该为0x0000000000000000000000000000000000000000），为方便测试，可以在创世区块为该账户预先分配一定的Energon
 
 - Windows命令行：
 ```
@@ -63,7 +78,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 记下生成的**Address**
 
-4. 生成创世块配置文件`platon.json`
+5.生成创世块配置文件`platon.json`
 
 从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世配置文件模板`platon.json`保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的 ***节点ID*** ，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。`platon.json`内容如下：
 ```
@@ -98,7 +113,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 }
 ```
 
-5. 生成节点私钥文件
+6.生成节点私钥文件
 
 注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
 
@@ -116,7 +131,7 @@ $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./da
 $ cat ./data/platon/nodekey
 ```
 
-6. 根据创世配置文件初始化创世信息
+7.根据创世配置文件初始化创世信息
 
 - Windows命令行：
 ```
@@ -132,7 +147,7 @@ $ ./platon --datadir ./data init platon.json
 Successfully wrote genesis state
 ```
 
-7. 启动节点
+8.启动节点
 
 - Windows命令行：
 ```
@@ -161,7 +176,7 @@ $ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 -
 
 至此我们就搭建好了一个拥有单节点的 PlatON 私有网络。网络名称为 `platon`， 网络 `ID` 为`300`，你可以在你的私有 `PlatON` 网络中像在公网一样的单节点中执行任何操作。
 
-8. 后台不挂起运行
+9.后台不挂起运行
 一般情况下，platon 进程一直在前台进行，这样我们就不能进行其他操作了，并且如果中途退出该终端，程序将退出。
 
 Windows不支持后台运行。
@@ -181,7 +196,7 @@ $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0
 - 节点必须知道对方的存在
 - ipc端口要么禁止，要么唯一
 
-1. 在platon-node目录下创建目录data0和data1，作为两个节点的数据目录。分别生成两个节点的coinbase账户。
+1.在platon-node目录下创建目录data0和data1，作为两个节点的数据目录。分别生成两个节点的coinbase账户。
 - Windows命令行：
 ```
 D:\platon-node> mkdir data0
@@ -216,7 +231,7 @@ Repeat passphrase:
 Address: {ce3a4aa58432065c4c5fae85106aee4aef77a115}
 ```
 
-2. 使用ethkey工具分别为两个节点生成节点ID和节点私钥
+2.使用ethkey工具分别为两个节点生成节点ID和节点私钥
 - Windows命令行：
 ```
 D:\platon-node> ethkey.exe genkeypair
@@ -246,7 +261,7 @@ PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d06
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3. 修改创世块配置文件`platon.json`。
+3.修改创世块配置文件`platon.json`。
 
 将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。
 需要修改`platon.json`文件：
@@ -274,11 +289,7 @@ PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点�
 ……
 ```
 
-4. 分别生成两个节点的nodekey文件，文件内容为节点私钥
-
-   节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下。
-
-   注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
+4.分别生成两个节点的nodekey文件，文件内容为节点私钥节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下。注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
 
 - Windows命令行：
 ```
@@ -302,7 +313,7 @@ $ echo "9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320" > ./da
 $ cat ./data1/platon/nodekey
 ```
 
-5. 为节点0初始化创世块信息，拉起节点0
+5.为节点0初始化创世块信息，拉起节点0
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data0 init platon.json
@@ -315,7 +326,7 @@ $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data0/platon/nodekey"
 ```
 
-6. 为节点1初始化创世块信息，拉起节点1
+6.为节点1初始化创世块信息，拉起节点1
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
