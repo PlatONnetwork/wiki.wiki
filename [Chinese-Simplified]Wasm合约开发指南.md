@@ -29,7 +29,7 @@ Windows合约开发环境需要符合以下条件：
 
 1. **下载pWASM开发工具包**
 
-`window` 版本：[点击下载](https://download.platon.network/pWASM.zip)
+`window` 版本pWASM开发工具包请从[这里](https://download.platon.network/pWASM.zip)下载。
 
 从上述地址下载后会得到一个压缩包，解压到工作目录 `D:\` 。以下关于合约环境搭建的操作均在该目录下完成。
 另外假定获取包名为：`pWASM.tar.gz` 。解压完成后生成`pWASM`目录 ，该目录文件结构如下：
