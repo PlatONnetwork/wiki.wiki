@@ -86,8 +86,6 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 
 构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。首次使用时需要进行一次有效的构建。在dos窗口进入工作目录下执行如下命令：
 
-**Windows 命令行**
-
 ```shell
 D:\> cd pWASM
 D:\pWASM> mkdir build
