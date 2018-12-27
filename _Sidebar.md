@@ -1,24 +1,24 @@
 **Basics**
 - [Home](https://github.com/PlatONnetwork/wiki/wiki/)
-- [White Paper](https://github.com/PlatONnetwork/wiki/wiki/[English]Whitepaper)
-- [Introduction](https://github.com/PlatONnetwork/wiki/wiki/[English]Introduction)
-- [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[English]Getting-Started)
-- [Installation Instructions](https://github.com/PlatONnetwork/wiki/wiki/[English]Installation-Instructions)
-- [Create Private Networks](https://github.com/PlatONnetwork/wiki/wiki/[English]Private-Networks)
-- [FAQs](https://github.com/PlatONnetwork/wiki/wiki/[English]FAQs)
+- [White Paper](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Whitepaper)
+- [Introduction](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Introduction)
+- [Getting Started](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Getting-Started)
+- [Installation Instructions](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Installation-Instructions)
+- [Create Private Networks](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Private-Networks)
+- [FAQs](https://github.com/PlatONnetwork/wiki/wiki/[English]%20FAQs)
 
 **User Interfaces**
 - Command line interface
-- [Samurai Wallet](https://github.com/PlatONnetwork/wiki/wiki/[English]Samurai-Wallet)
+- [Samurai Wallet](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Samurai-Wallet)
 
 **Development**
 - Wasm Contract
 - Verifiable Contract
-- [Privacy Contract](https://github.com/PlatONnetwork/wiki/wiki/[English]PlatON-Privacy-Contract-Guide)
+- [Privacy Contract](https://github.com/PlatONnetwork/wiki/wiki/[English]%20PlatON-Privacy-Contract-Guide)
 
 **Interact with PlatON**
 - Javascript SDK
-- [Java SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]Java%20SDK)
+- [Java SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Java%20SDK)
 - Python SDK
 - Android SDK
 - iOS SDK
