@@ -12,28 +12,32 @@
     - [配置合约开发环境](#%e9%85%8d%e7%bd%ae%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e7%8e%af%e5%a2%83)
     - [Hello World 示例](#hello-world-%E7%A4%BA%E4%BE%8B)
     - [合约发布及测试](#%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95)
-    - [常见问题](#%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98)
+- [常见问题](#%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98)
+    -[基础问题](#%e5%9f%ba%e7%a1%80%e9%97%ae%e9%a2%98)
+    -[合约无法发布问题](#%e5%90%88%e7%ba%a6%e6%97%a0%e6%b3%95%e5%8f%91%e5%b8%83%e9%97%ae%e9%a2%98)
+    -[高级问题](#%e9%ab%98%e7%ba%a7%e9%97%ae%e9%a2%98)
+    -[更多问题](#%e6%9b%b4%e5%a4%9a%e9%97%ae%e9%a2%98)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 
-## Wasm合约概述
+# Wasm合约概述
 
-### Wasm合约简述
+## Wasm合约简述
 
 Wasm合约是编译成Webassembly字节码，并部署和运行在PlatON上。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务，且只需要为执行代码过程中消耗的资源支付能量。
 
 Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
 的丰富类库 - [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/index.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
 
-### pWASM虚拟机
+## pWASM虚拟机
 
 `pWASM`虚拟机是Wasm合约的运行环境。通过沙盒化运行，进行完全隔离来保障合约运行环境的安全性。合约的逻辑无法访问网络、文件系统和其他外部的资源。
 甚至Wasm合约之间的访问也是受限的。
 
-## 安装Wasm合约编译器
+# 安装Wasm合约编译器
 
-### 安装环境要求
+## 安装环境要求
 
 > 本指南涉及Wasm合约开发环境为 `Windows` 系统，更多环境敬请期待。
 
@@ -49,10 +53,9 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 
 下载后无需执行安装动作，配置`PATH`环境变量即可。
 
+## 配置合约开发环境
 
-### 配置合约开发环境
-
-#### 下载官方合约开发工具包
+### 下载官方合约开发工具包
 
 - `window` 版本：[点击下载](https://download.platon.network/pWASM.zip)
 - `linux`&nbsp;&nbsp;&nbsp;版本：点击下载
@@ -80,8 +83,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
 * `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[PlatON合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/index.html)
 
-
-#### 编译及构建
+### 编译及构建
 
 构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。在工作目录下dos窗口执行如下命令：
 
@@ -112,12 +114,11 @@ D:\pWASM> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_RO
 ...
 ```
 
-
-#### 编写第一个Wasm合约
+# 编写第一个Wasm合约
 
 下面我们演示如何创建一个自己的 "hello world" 合约，主要的功能是完成智能合约的数据上链存储与查询功能，并通过事件把结果返回给调用者。
 
-##### 初始化合约开发模板文件
+## 初始化合约开发模板文件
 
 Windows下执行 `git-bash.exe` 文件以打开 `git-bash` 窗口。假设工程根目录 {pWASM} 为 `D:\pWASM`。
 
@@ -144,7 +145,7 @@ $ ./script/autoproject.sh ./ firstdemo
 
 默认生成的文件内容为空，后续的合约内容需要自行编写。
 
-**合约代码示例**
+## 合约代码示例
 
 ```c++
 #include <stdlib.h>
@@ -194,7 +195,7 @@ PLATON_ABI(demo::FirstDemo, invokeNotify)
 PLATON_ABI(demo::FirstDemo, getName)
 ```
 
-##### 编译合约
+## 编译合约
 
 1. 合约编译是为了将`.cpp` 源码编译成所需要的`abi`与`wasm`二进制文件（虚拟机指令集）。
 2. 使用示例中的合约替换默认生成的 `firstdemo.cpp` 文件，完成合约部署。
@@ -220,8 +221,7 @@ $ mingw32-make.exe
       └── cmake_install.cmake 
 ```
 
-
-**主要文件简介：**
+主要文件简介：
 
 * `.bc` 连接标准库后的LLVM字节码文件，含所有依赖库；
 * `.json` 合约对应的接口描述文件；
@@ -230,10 +230,8 @@ $ mingw32-make.exe
 * `.wast` 合约编译后的可被认为读懂的指令文件；
 * `.cpp.bc` ；LLVM 字节码文件，仅包含合约代码本身的；
 
-
 **注意：**
 上述目录中，在进行合约发布需要用到的是 `firstdemo.wast` 和 `firstdemo.cpp.abi.json`。
-
 
 **提示：**
 如果在编译中出现如下错误信息，请不要惊慌，正常输出。
@@ -243,9 +241,10 @@ Could not auto-detect compilation database for file "/workspace/pWASM/hello/hell
 No compilation database found in /workspace/pWASM/hello or any parent directory
 json-compilation-database: Error while opening JSON database: No such file or directory 
 ```
-### 合约发布及测试
 
-#### 测试工具介绍
+# 合约发布及测试
+
+## 测试工具介绍
 
 PlatON 平台提供了合约测试工具`ctool` ：
 
@@ -271,6 +270,7 @@ $ ./ctool.exe -cmd <command> [-addr contractAddress] [--func funcInfo] -abi <abi
 如果命令行中未明确指明配置文件路径，则会在当前工作路径读取文件：`config.json`。 
 
 配置文件示例：
+
 ```JSON
 {
   "url":"http://127.0.0.1:8545",
@@ -287,7 +287,7 @@ $ ./ctool.exe -cmd <command> [-addr contractAddress] [--func funcInfo] -abi <abi
 - `from` 交易发送者的地址，注意，需要节点保证了该账户已进行了解锁动作；
 
 
-##### 发布合约
+## 发布合约
 
 在编译目录`{pWASM}/build/user/firstdemo` 中创建 `config.json` 配置文件后进行下列操作。
 
@@ -303,7 +303,7 @@ contract address: 0x43355c787c50b647c425f594b441d4bd751951c1
 ```
 如果下一步需要进行合约调用则需要记录该地址信息！
 
-##### 调用合约（发送交易）
+## 调用合约（发送交易）
 
 合约发布成功后，接下来进行合约调用，示例合约对外暴露了两个方法:`invokeNotify` `getName`，此处先发送交易调用`invokeNotify`，然后调用`getName`获取值。操作如下：
 
@@ -323,17 +323,16 @@ $ ./ctool.exe -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --f
 
 > 实际操作中 `invokeNotify` 传入的参数在 `getName` 中查询出来，表示合约发布、交易、查询过程已全部成功。
 
-### 常见问题
+# 常见问题
 
-#### 基础问题
+## 基础问题
 
-##### 合约无法发布问题？
+## 合约无法发布问题？
 
 **A**: 请确保配置文件中的能量设置合理，使用的账户已在节点侧解锁。
 
-#### 高级问题
+## 高级问题
 
-
-#### 更多问题
+## 更多问题
 
 如果你有其他问题，或者你的问题在这里找不到答案，请在此提交一个 [issue](https://github.com/PlatONnetwork/PlatON-Go/issues/new) 。
