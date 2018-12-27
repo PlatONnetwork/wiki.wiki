@@ -43,20 +43,11 @@ At present，Samurai can run on Windows,  please click [here](https://github.com
 
 + **Brief installation instruction on MacOS:**
 
-```
-1.Download samurai.dmg.
-2.Dual-click samurai-v0.3.0.dmg to mount it as a new disk image.
-3.Drag samurai.app file from the new disk image to the ‘Applications’ folder.
-```
+MacOS is not supported for the time being
 
 + **Brief installation instruction on Linux:**
 
-```
-1.Download samurai.tar.gz.
-2.Unzip samurai.tar.gz 
-3.Extract the folder which contains executable ‘samurai’ file.
-```
-
+Linux is not supported for the time being
 
 ## Common problems
 
