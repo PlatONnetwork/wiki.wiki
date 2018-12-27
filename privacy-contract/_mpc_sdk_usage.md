@@ -792,7 +792,7 @@ Bob方得到计算结果的明文后，会回调`result`方法。
 ### 编程指南
 
 
-有一些编程示例，源码文件中有详细的注释，请参考[Client1.java](./privacy-contract/samples/Client1.java), [Client2.java](./privacy-contract/samples/Client2.java), [Client3.java](./privacy-contract/samples/Client3.java)。
+有一些编程示例，源码文件中有详细的注释，请参考[Client1.java](./privacy-contract/java/Client1.java), [Client2.java](./privacy-contract/java/Client2.java), [Client3.java](./privacy-contract/java/Client3.java)。
 
 还有一个样例的命令行工具，参考下面章节。
 
