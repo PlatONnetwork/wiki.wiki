@@ -289,7 +289,7 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 
 ```shell
 $ cd {pWASM}/build/user/firstdemo 
-$ ctool deploy --abi ./firstdemo.cpp.abi.json --code ./firstdemo.wasm --config ./config.json 
+$ ./ctool.exe deploy --abi ./firstdemo.cpp.abi.json --code ./firstdemo.wasm --config ./config.json 
 ```
 
 命令执行成功后，会返回合约地址：
