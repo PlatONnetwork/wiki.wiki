@@ -348,7 +348,7 @@ Bob方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_0
     01 输入角色。
     这里使用MD5是为了以后使用函数重载考虑的。
 ```
-完整项目，Alice方参考[samples/mpc-data-sdk-client1](../../samples/mpc-data-sdk-client1/src/main/java/net/platon/vm/mpc/MPCYaoMillionairesProblem.java)，Bob方参考[samples/mpc-data-sdk-client2](../../samples/mpc-data-sdk-client2/src/main/java/net/platon/vm/mpc/MPCYaoMillionairesProblem.java)。
+完整项目，Alice方参考[samples/mpc-data-sdk-client1](./privacy-contract/samples/MPCYaoMillionairesProblem.java)，Bob方参考[samples/mpc-data-sdk-client2](./privacy-contract/samples/MPCYaoMillionairesProblem.java)。
 
 ### 步骤5 启动服务
 
