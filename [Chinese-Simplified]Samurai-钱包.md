@@ -28,11 +28,11 @@ Windows安装程序可从[这里](https://github.com/PlatONnetwork/Samurai/relea
 
 ### macOS安装
 
-macOS安装程序可从[这里（暂不可用）](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe)下载。安装时双击打开samurai.dmg文件。将其中的samurai.app文件拖到右侧Applications文件夹中，然后就能在Finder的应用程序列表中找到samurai。
+macOS 环境暂不支持。
 
 ### Linux安装
 
-Linux应用程序压缩包可从[这里（暂不可用）](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe)下载。下载后直接解压缩可找到可执行文件samurai，该文件可直接运行。
+Linux 环境暂不支持。
 
 ## 如何使用Samurai
 
