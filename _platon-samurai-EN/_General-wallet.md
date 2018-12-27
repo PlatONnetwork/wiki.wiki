@@ -7,7 +7,7 @@
 
 2.The client will navigate to the [Create Individual Wallet] page, input [Name], and set the wallet’s [password], click [Create], as shown below:
 
-![Image text](./_platon-samurai-EN/image/Individual_wallet_creation.png)
+![Image text](./_platon-samurai-EN/image/Wallet_info_input.png)
 
 3.By default, the system generates a .json file under the local path:  C:/Users/Username/AppData/Roaming/PlatON/net_test/keystore/ (encrypted wallet file, default path, can be changed). Then, it will display ‘Create Individual Wallet Successfully’ message, together with all the important wallet information such as [Name], [Address], [Public Key], [Signature Scheme], [private key] etc. as shown below:
 
