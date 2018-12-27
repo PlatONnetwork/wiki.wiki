@@ -22,8 +22,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-
-
 # Wasm合约概述
 
 ## Wasm合约简述
@@ -37,11 +35,14 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与PlatON平台�
 
 PlatON 虚拟机 `pWASM` 是Wasm合约的运行环境。具有沙盒化运行，完全隔离，合约逻辑中无法访问网络、文件系统和其他外部资源的特点。甚至Wasm合约之间的访问也是受限的。
 
+本文档主要介绍Windows环境下的Wasm合约开发指南，其他环境开发指南会尽快推出，敬请关注。
+
+
 ## 配置Wasm合约开发环境
 
 ### 第三方工具包安装
 
->  **温馨提示：本指南涉及Wasm合约开发环境为 `Windows` 系统，更多环境敬请期待。**
+Windows合约开发环境需要符合以下条件：
 
 * [cmake 3.0+](https://cmake.org/download/) 用于生成构建文件 
 * [mingw 6.0.0+](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z/download) 用于编译构建文件 
@@ -59,10 +60,8 @@ PlatON 虚拟机 `pWASM` 是Wasm合约的运行环境。具有沙盒化运行，
 
 1. **下载pWASM开发工具包**
 
-`window` 版本：[点击下载](https://download.platon.network/pWASM.zip)
-
-从上述地址下载后会得到一个压缩包，解压到工作目录 `D:\` 。以下关于合约环境搭建的操作均在该目录下完成。
-另外假定获取包名为：`pWASM.tar.gz` 。解压完成后生成`pWASM`目录 ，该目录文件结构如下：
+`window` 版本pWASM开发工具包请从[这里](https://download.platon.network/pWASM.zip)下载。
+pWASM开发工具包为一个压缩包`pWASM.tar.gz`，下载后完成后解压到工作目录如`D:\`（以下关于合约环境搭建的操作均在该目录下完成），解压后所有文件均位于`pWASM`目录下，该目录文件结构如下：
 
 ```txt
 ├── CMakeLists.txt
@@ -82,7 +81,7 @@ PlatON 虚拟机 `pWASM` 是Wasm合约的运行环境。具有沙盒化运行，
 部分文件夹功能概述：
 * `external` 用于存放编译过程中需要的二进制包，主要包含`abi`与`bin`文件的生成工具链
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
-* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)
+* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://pwasmdoc.platon.network/modules.html)
 
 2. **构建合约开发环境**
 
@@ -142,7 +141,7 @@ $ ./script/autoproject.sh ./ firstdemo
 * `firstdemo.cpp` 为合约源文件，新的合约逻辑可以基于此文件进行更改
 * `CMakeLists.txt` CMake 的描述文件
 
-**默认生成的文件内容为空，后续的合约内容需要自行编写。下面介绍一个简单示例。**
+**注意：默认生成的文件内容为空，后续的合约内容需要自行编写。下面介绍一个简单示例。**
 
 ### 合约代码示例
 

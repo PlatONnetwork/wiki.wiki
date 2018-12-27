@@ -4,7 +4,7 @@ These FAQs are provided for informational purposes only and should not be relied
 
 ## What is PlatON?
 
-More than a blockchain platform, PlatON introduces a trustless computing architecture to address scalability and privacy issues. This is achieved through advanced encryption algorithms including verifiable computing, homomorphic encryption, secure multiparty computing, and more. This resulting technology allows the executing of more heavy, data-privated smart contracts. For more information, please read the PlatON Technical White Paper.
+More than a blockchain platform, PlatON introduces a trustless computing architecture to address scalability and privacy issues with advanced encryption algorithms including verifiable computing, homomorphic encryption, secure multiparty computing, and more. PlatON's technology allows the executing of more heavy, data-privacy smart contracts. For more information, please read the PlatON Technical White Paper.
 
 ## Which programming language/s do you use?
 
@@ -16,7 +16,7 @@ Yes, PlatON has developed under an open-source LGPL3.0 software license.
 
 ## How can I access an PlatON network?
 
-You can access an PlatON network with your private key. The Baleyworld TestNet will be available at the end of December 2018, and Trantor mainnet will go alive at the end of September 2019. Please note the networks are run independently by the community and you need to do your own community research to find the networks that work for you. Please be mindful of applications requesting your private key - some of them may be scammers wishing to steal your key. Do thorough research before potentially giving out access to your account.
+You can access an PlatON network with your private key. The Baleyworld TestNet will be available at the end of December 2018, and Trantor mainnet will go alive at the end of September 2019. Please note the networks are run by the community independently so please do research by yourself to find the network that you need. Please be mindful of applications requesting your private key - some of them may be scammers wishing to steal your key. Do thorough research before potentially giving out access to your account.
 
 ## Can I launch a blockchain myself using the PlatON software?
 
@@ -32,9 +32,9 @@ The PlatON Foundation will support community partners to develop enterprise vers
 
 ## Where can I download an PlatON wallet? 
 
- There is a graphical wallet for an basic PlatON wallet (a.k.a.“Samurai”) provided along with the PlatON Software.
+ There is a graphical client for basic PlatON wallets (a.k.a.“Samurai”) provided along with the PlatON Software.
 
-There are various community projects seeking to create a graphical interface for an PlatON wallet that you can refer to. However, PlatON does not endorse any of these projects, so you need to make your own evaluation of any such offering.
+There are various community projects that you can refer to which are seeking to create a client with graphical interface for PlatON wallet. However, PlatON does not endorse any of these projects officially, so you need to make your own evaluation of any such offering.
 
 ## What is Energon？
 Each Dapp running on PlatON needs to consume a certain amount of resources (including computing power, bandwidth, storage, data, etc.). Energon is used to pay for transaction fees that are priced based on resource usage.
