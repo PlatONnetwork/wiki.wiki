@@ -42,7 +42,7 @@ PlatON公链封装了隐私计算运算需要的基础数据类型，并提供�
 
 如何快速的搭建一个MPC计算的开发和运行环境，请参考如下步骤：
 
-* [快速搭建2个MPC计算节点](https://github.com/PlatONnetwork/wiki/wiki/%5BEnglish%5DPrivate-Networks)
+* [快速搭建2个MPC计算节点]([Chinese-Simplified]私有网络)
 * [启动测试程序与节点建立连接](_mpc_sdk_usage)
 * [编写算法创建Private Contract](_private_contract_manual)
 * [发起计算并查看结果](_mpc_sdk_usage)
