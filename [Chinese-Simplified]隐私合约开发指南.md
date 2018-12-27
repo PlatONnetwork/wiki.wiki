@@ -2,7 +2,7 @@
 
 ## PlatON MPC 简介
 
-[PlatON](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E5%BF%AB%E9%80%9F%E6%8C%87%E5%8D%97) 平台作为下一代`Trustless`安全数据计算架构，为实现私密计算提供了基础设施。PlatON公链网络和外部计算网络组合成一个数据为中心的复合网络，为用户提供安全计算服务，实现数据的价值的流动。这个`PlatON`这个平台上，`MPC` 计算虚拟机（`MPC VM` ）作为 `PlatON` 计算架构中作为关键组件，提供了`MPC`计算任务的动态执行环境。
+[PlatON](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E5%BF%AB%E9%80%9F%E6%8C%87%E5%8D%97) 平台作为下一代`Trustless`安全数据计算架构，为实现私密计算提供了基础设施。PlatON公链网络和外部计算网络组合成一个数据为中心的复合网络，为用户提供安全计算服务，实现数据的价值的流动。这个`PlatON`这个平台上，`MPC` 计算虚拟机（`MPC VM` ）作为 `PlatON` 计算架构中关键组件，提供了`MPC`计算任务的动态执行环境。
 
 ## 架构图
 
@@ -16,7 +16,7 @@
 
 **解决方案**：使用`MPC`计算，两个富翁可以在不知道对方具体财产的情况下，与对方进行比较，并计算出谁最大（最富有）。
 
-## Privacy Contract 
+## 隐私合约
 
 隐私合约是PlatON上一种特殊的智能合约，使用`C++`语言进行开发，运行在`PlatON`公链节点的隐私合约虚机（PCVM：Privacy Contract VM）里。隐私合约借助安全多方计算（MPC）的能力，实现了对计算方数据的隐私保护并提供了安全多方计算的服务。
 
