@@ -876,7 +876,7 @@ public String getPlainText(String cipher)
 
 ***再次说明，这个工具是基于samples/Samples的。供开发测试人员使用。如果你的MPC算法不是Samples，请参考[编程指南](#%E7%BC%96%E7%A8%8B%E6%8C%87%E5%8D%97-1)自行编写相关代码。***
 
-[源码在这里](../../samples/mpc-proxy-sdk-tool/src/main/java/client/Client.java)。
+[源码在这里](./privacy-contract/java/Client.java)。
 
 执行`java -jar xxxxxx-tool.jar --help`会显示帮助信息，使用时参考之即可。文档可能未及时更新，请以程序的输出为准，示例如下：
 ```
