@@ -20,19 +20,11 @@ Samurai核心功能如下：
 
 ## 如何下载安装PlatON Samurai客户端
 
-Samurai目前仅适用于Windows 下载请点击[这里](https://github.com/PlatONnetwork/Samurai/releases)。未来Samurai还会支持在MacOS/Linux系统上运行，敬请期待。
+Samurai目前仅适用于Windows 下载请点击[这里](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe)。未来Samurai还会支持在MacOS/Linux系统上运行，敬请期待。
 
 ### Windows安装
 
-Windows安装程序可从[这里](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe)下载。双击安装程序并按照说明进行操作。安装程序会在桌面上添加Samurai的快捷方式。
-
-### macOS安装
-
-macOS安装程序可从[这里（暂不可用）](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe)下载。安装时双击打开samurai.dmg文件。将其中的samurai.app文件拖到右侧Applications文件夹中，然后就能在Finder的应用程序列表中找到samurai。
-
-### Linux安装
-
-Linux应用程序压缩包可从[这里（暂不可用）](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe)下载。下载后直接解压缩可找到可执行文件samurai，该文件可直接运行。
+Windows安装程序下载后解压。双击安装程序并按照说明进行操作。安装程序会在桌面上添加Samurai的快捷方式。
 
 ## 如何使用Samurai
 
