@@ -78,7 +78,7 @@ Linux is not supported for the time being
 
 ### Wasm contracts
 
-- [What is wasm contract and it’s usage](_wasm-contracts#what_is_msc)
+- [What is wasm contract](_wasm-contracts#what_is_msc)
 
 - [How to deploy a contract](_wasm-contracts#how_to_deploy)
 

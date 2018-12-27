@@ -5,7 +5,7 @@
 
 1.On the page of [Wallet]-[Shared Wallet], click [Create Wallet], as shown below.
 
-![Image text](./_platon-samurai-EN/image/Select_Swallet.png)
+![Image text](./_platon-samurai-EN/image/Swallet_creation.png)
 
 2.Name the shared wallet and select current owner (i.e. an individual wallet), then input at least one or more other owners (also individual wallet) to share with, and click [Next], as shown below:
 

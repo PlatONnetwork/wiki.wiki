@@ -1,4 +1,4 @@
-## <a name="what_is_msc"></a>什么是Wasm合约，如何创建、观察、执行Wasm合约
+## <a name="what_is_msc"></a>Wasm合约是什么
 Wasm合约是使用webassebly构建，部署于PlatON上的应用。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务。
 
 

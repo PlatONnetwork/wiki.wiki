@@ -34,7 +34,7 @@
 
 ![Image text](./_platon-samurai-EN/image/Private-net_success.png)
 
-Note:To learn how to get the node's private key, IP, port, click [here]()
+Note: To learn how to get the node's private key, IP, port, click [here](https://github.com/PlatONnetwork/wiki/wiki/%5BEnglish%5DPrivate-Networks)
 
 
 

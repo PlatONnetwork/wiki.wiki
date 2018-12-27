@@ -1,4 +1,4 @@
-## <a name="what_is_msc"></a>What is wasm contract and it’s usage
+## <a name="what_is_msc"></a>What is wasm contract
 Wasm contracts  are applications deployed on PlatON. User can publish services directly by submitting code then deploying it via PlatON Samurai.
 
 

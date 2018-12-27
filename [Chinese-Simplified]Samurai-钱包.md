@@ -58,7 +58,7 @@ Windows安装程序下载后解压。双击安装程序并按照说明进行操�
 
 ### Wasm合约
 
-- [什么是Wasm合约，能干什么](_Wasm合约#what_is_msc)
+- [Wasm合约是什么](_Wasm合约#what_is_msc)
 
 - [如何部署一个Wasm合约](_Wasm合约#how_to_deploy)
 
