@@ -43,7 +43,7 @@ Repeat passphrase:
 > eth.accounts
 ["0x566c274db7ac6d38da2b075b4ae41f4a5c481d21", "0x3dea985c48e82ce4023263dbb380fc5ce9de95fd"]
 ```
-本例中，`0x566c274db7ac6d38da2b075b4ae41f4a5c481d21`为[搭建私有网络]([Chinese-Simplified]私有网络)时创建且已经在创世区块中预分配一定的Energon的coinbase账户。
+本例中，`0x566c274db7ac6d38da2b075b4ae41f4a5c481d21`为[搭建私有网络]([Chinese-Simplified]%20私有网络)时创建且已经在创世区块中预分配一定的Energon的coinbase账户。
 
 ## 解锁账户
 发送交易前，需要解锁账户。
