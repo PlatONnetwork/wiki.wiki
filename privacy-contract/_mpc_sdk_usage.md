@@ -523,10 +523,10 @@ option java_package = "your.organization.groupid";
 
 一些样例如下([编译参考这里](#%E6%A0%B7%E4%BE%8B))：
 
-- 一个简单样例。[Simple.cpp](samples/Simple.cpp)。
-- 两个带有proto的简单样例。[SimpleProto1.cpp](samples/SimpleProto1.cpp),[SimpleProto1.proto](samples/SimpleProto1.proto);[SimpleProto2.cpp](samples/SimpleProto2.cpp),[SimpleProto2.proto](samples/SimpleProto2.proto)。
-- 一个带有多个proto多个算法的样例。[Foo.cpp](samples/Foo.cpp),[Bar.cpp](samples/Bar.cpp),[Foo.proto](samples/Foo.proto),[Bar.proto](samples/Bar.proto)。
-- 一个综合样例。[Samples.cpp](samples/Samples.cpp),[Samples.proto](samples/Samples.proto)。***注意：以下所有关于`数据提供方`与`计算发起方`的说明，都是基于这两个样例，阅读那两部分之前请首先大致浏览一下。***
+- 一个简单样例。[Simple.cpp](./privacy-contract/samples/Simple.cpp)。
+- 两个带有proto的简单样例。[SimpleProto1.cpp](./privacy-contract/samples/SimpleProto1.cpp), [SimpleProto1.proto](./privacy-contract/samples/SimpleProto1.proto), [SimpleProto2.cpp](./privacy-contract/samples/SimpleProto2.cpp), [SimpleProto2.proto](./privacy-contract/samples/SimpleProto2.proto)。
+- 一个带有多个proto多个算法的样例。[Foo.cpp](./privacy-contract/samples/Foo.cpp), [Bar.cpp](./privacy-contract/samples/Bar.cpp), [Foo.proto](./privacy-contract/samples/Foo.proto), [Bar.proto](./privacy-contract/samples/Bar.proto)。
+- 一个综合样例。[Samples.cpp](./privacy-contract/samples/Samples.cpp), [Samples.proto](./privacy-contract/samples/Samples.proto)。***注意：以下所有关于`数据提供方`与`计算发起方`的说明，都是基于这两个样例，阅读那两部分之前请首先大致浏览一下。***
 
 
 
@@ -648,9 +648,9 @@ OPTIONS:
 
 下面是一些测试用例。
 
-- 基本类型。[TestBasicType.cpp](test/TestBasicType.cpp)
-- 结构类型。[TestProto.cpp](test/TestProto.cpp), [TestProto.proto](test/TestProto.proto)
-- 性能测试。[TestPerf.cpp](test/TestPerf.cpp)
+- 基本类型。[TestBasicType.cpp](./privacy-contract/test/TestBasicType.cpp)
+- 结构类型。[TestProto.cpp](./privacy-contract/test/TestProto.cpp), [TestProto.proto](./privacy-contract/test/TestProto.proto)
+- 性能测试。[TestPerf.cpp](./privacy-contract/test/TestPerf.cpp)
 
 
 ## 数据提供方
@@ -782,7 +782,7 @@ Bob方得到计算结果的明文后，会回调`result`方法。
         }
     }
 ```
-更多示例，参考[MPCSamples.java](../../samples/mpc-data-sdk-client/src/main/java/net/platon/vm/mpc/MPCSamples.java)。
+更多示例，参考[MPCSamples.java](./privacy-contract/samples/MPCSamples.java)。
 
 
 ## 计算发起方
@@ -792,7 +792,7 @@ Bob方得到计算结果的明文后，会回调`result`方法。
 ### 编程指南
 
 
-有一些编程示例，源码文件中有详细的注释，请参考[Client1.java](../../samples/mpc-proxy-sdk-client/src/main/java/client/Client1.java),[Client2.java](../../samples/mpc-proxy-sdk-client/src/main/java/client/Client2.java),[Client3.java](../../samples/mpc-proxy-sdk-client/src/main/java/client/Client3.java)。
+有一些编程示例，源码文件中有详细的注释，请参考[Client1.java](./privacy-contract/samples/Client1.java), [Client2.java](./privacy-contract/samples/Client2.java), [Client3.java](./privacy-contract/samples/Client3.java)。
 
 还有一个样例的命令行工具，参考下面章节。
 
