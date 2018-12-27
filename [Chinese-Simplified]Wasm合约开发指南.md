@@ -85,13 +85,15 @@ pWASM开发工具包为一个压缩包`pWASM.gz`，下载后完成后解压到�
 
 2. **构建合约开发环境**
 
-构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。首次使用时需要进行一次有效的构建。在dos窗口进入工作目录下执行如下命令：
+构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。首次使用时需要进行一次有效的构建。
+
+Windows下执行 `git-bash.exe` 文件以打开 `git-bash` 窗口。假设工程根目录 {pWASM} 为 `D:\pWASM`。
 
 ```shell
-D:\> cd pWASM
-D:\pWASM> mkdir build
-D:\pWASM> cd build 
-D:\pWASM> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_ROOT=..\external -DCLANG_ROOT=..\external -DPLATON_TOOL_ROOT=..\external
+$ cd /d/pWASM
+$ mkdir build
+$ cd build 
+$ cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_ROOT=/d/pWASM/external -DCLANG_ROOT=/d/pWASM/external -DPLATON_TOOL_ROOT=/d/pWASM/external
 ```
 
 ```
@@ -117,8 +119,6 @@ D:\pWASM> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_RO
 下面我们演示如何创建一个自己的 "hello world" 合约，主要的功能是完成智能合约的数据上链存储与查询功能，并通过事件把结果返回给调用者。
 
 ### 创建Wasm合约工程
-
-Windows下执行 `git-bash.exe` 文件以打开 `git-bash` 窗口。假设工程根目录 {pWASM} 为 `D:\pWASM`。
 
 使用脚本 `{pWASM}/script/autoproject.sh` 可以快速构建工程目录。命令如下：
 
