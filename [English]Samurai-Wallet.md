@@ -2,55 +2,69 @@
 
 ## What is Samurai
 
-Samurai is Platon's open-source graphical desktop wallet client, which supports basic common wallet management, shared wallet management based on Multi-signature technology. and also provides developers with deployment and operation of wasm contracts, visualized building of Platon's private chain, candidate campaign application and voting under the PlatON economic model, participation in PlatON ecological governance etc.
+Samurai is PlatON's open-sourced digital wallet desktop client terminal (the client), which can manage basic wallet as well as multi-signature wallet (or shared wallet). It also provides deployment and operational guides of meta-smart contracts for developers, procedures of PlatON private chain building, voting mechanism of candidate nodes according to PlatON economic model, participation rules of PlatON ecosystem governance etc.
 
-In the future, Samurai will continue to provide more basic and richer application functions for different users, and we are dedicated for you to understand and use the PlatON ecosystem better and better. 
+In the future, Samurai will provide more rich functions for different users, and we are dedicated to help user to understand and use the PlatON ecosystem better and deeper.
 
-**Core function as below:**
+**Core function are listed as below:**
 
-- Creating PlatON Private-Net
+- Building PlatON Private network (a.k. private chain)
 
-- Wallet Creation & Importation (Keystore, Mnemonic phrase, private key)
+- Wallet creation & importation (supports Keystore, Mnemonic phrase, private key)
 
-- Shared wallet(Multi-signature Tech.)
+- Shared wallet(multi-signature) creation and importation 
 
-- Viewing the wallet balance and transaction details 
+- Management of wallet balance and transaction details
 
-- Sending & receiving of funds 
+- Transaction of PlatON Energon
 
-- Contract deployment and test-runing
+- Contracts debug test and deployment
 
-- Application for validator node & stake management
+- Application for Validator candidate node with staking
 
-- Participating in the voting of candidates (Unavailable)
+- Participating in Validator node voting (To be released)
 
+Attention please, Samurai is still in the beta and there may be some issues. This manual will help you solve some common problems, please feel free to submit the relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues), and welcome to join our technical community!
 
-Attention please, Samurai is still in the beta and there may be some issues. This manual will help you solve some common problems, please feel free to submit the relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues)!
+Btw, Current Samurai is a beta release. This manual intents to help you solving common issue, please feel free to submit any relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues),  and welcome to join our technical community!
 
 
 ## How to download and install Samurai
 
-Samurai is compatible with Windows/MacOS/Linux. You can find the installation instructions for your platform as below.
+Samurai can run on Windows, MacOS, and Linux, please click [here](https://github.com/PlatONnetwork/Samurai/releases) to download. 
 
-### **Instruction for installation on Windows**
++ **Brief installation instruction on Windows:**
 
-The Windows installer can be downloaded from [here](https://github.com/PlatONnetwork/Samurai/releases/download/v0.2.0/Samurai.Setup.0.2.0.5.exe). Double-click the installer and follow the installation wizard. Shortcut of Samurai is created on the desktop by Samurai installer automatically.
+```
+1.Download Windows installer samurai.exe.
+2.Dual-click the installer and follow the Installation wizard.
+3.Shortcut of Samurai will be created on the desktop automatically.
+```
 
-### **Instruction for installation on MacOS**
++ **Brief installation instruction on MacOS:**
 
-The MacOS installer will be available soon, so stay tuned.
+```
+1.Download samurai.dmg.
+2.Dual-click samurai-v0.3.0.dmg to mount it as a new disk image.
+3.Drag samurai.app file from the new disk image to the ‘Applications’ folder.
+```
 
-### **Instruction for installation on Linux**
++ **Brief installation instruction on Linux:**
 
-The Linux installer will be available soon, so stay tuned.
+```
+1.Download samurai.tar.gz.
+2.Unzip samurai.tar.gz 
+3.Extract the folder which contains executable ‘samurai’ file.
+```
 
-## How to use Samurai
+
+## Common problems
 
 ### Network
 
 - [How to join in PlatON TestNet](_join-in-a-network#join_net)
 
-- [How to create and join in PlatON Private-net](_join-in-a-network#create_private)
+- [How to create a PlatON Private-net](_join-in-a-network#create_private)
 
 ### Wallet
 

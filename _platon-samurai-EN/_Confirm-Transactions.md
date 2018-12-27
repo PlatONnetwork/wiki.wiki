@@ -1,7 +1,9 @@
 
 ## <a name="comfire_txs"></a>How to confirm a transaction
 
-On the [Transaction] page, the transaction records of all your wallet are displayed,click one transaction, the client switches to [Transaction Information] for viewing of transaction details.
+[Transaction] page displays all transaction records of all your wallet. By select and click one of them, the client navigates to [Transaction Information] of transaction details.
+
+For those transactions to be confirmed, there will be a “Confirm” button as shown below:
 
 1.**confirm**
 
@@ -21,6 +23,6 @@ Click [Reject],  the dialogue box of [confirm] pops up, as shown below:
 
 ![Image text](./_platon-samurai-EN/image/Execute_contract_reject.png)
 
-Input the owner’s [Wallet Password] of shared wallet, click [Submit], and the transaction is rejected. But it doesn’t indicate the failure of transaction, for so long as the number of confirmed signatures is not less than the preset number, the transaction can still be executed. 
+Input the owner’s [Wallet Password] of shared wallet, click [Submit] to reject the transaction. But it doesn’t mean termination of the transaction, the transaction may still get enough signatures to be executed. 
 
 
