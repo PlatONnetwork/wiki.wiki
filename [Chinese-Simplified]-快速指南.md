@@ -1,7 +1,7 @@
 > 快速安装、搭建、测试PlatON网络
 
 ## 安装PlatON
-PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装指南请参考[PlatON安装指南]([Chinese-Simplified]安装指南)。
+PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装指南请参考[PlatON安装指南]([Chinese-Simplified]%20安装指南)。
 
 本文假设Ubuntu环境下工作目录为 ~/platon-node ，Windows环境下工作目录为 D:\platon-node，请确保将PlatON安装指南中生成的platon程序拷贝到工作目录。注意后续均在工作目录下进行。
 
@@ -11,7 +11,7 @@ PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装�
 贝莱世界测试网络将在2018年12月底上线，敬请期待。
 
 ### 搭建私有网络
-如果限制于网络条件不能连接到外部网络，或者希望在本地测试验证PlatON，可[搭建私有网络]([Chinese-Simplified]私有网络)。
+如果限制于网络条件不能连接到外部网络，或者希望在本地测试验证PlatON，可[搭建私有网络]([Chinese-Simplified]%20私有网络)。
 
 ### 连接到节点
 
