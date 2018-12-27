@@ -34,9 +34,9 @@
 
 ![Image text](./_platon-samurai-EN/image/Private-net_success.png)
 
-Note: Node private key, Node IP, Node Port:
+Note:To learn how to get the node's private key, IP, port, click [here]()
 
-To learn how to get the node's private key, IP, port, click <u>here</u>
+
 
 
 
