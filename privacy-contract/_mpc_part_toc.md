@@ -15,7 +15,7 @@
 
 ### 合约模板
 
-合约语法规则请参考资料：[PlatON 智能合约编写指南](#)
+合约语法规则请参考资料：[PlatON 智能合约编写指南]([Chinese-Simplified]Wasm合约开发指南)
 
 `Private Contract` 范例：[点击下载](privacy-contract/mpcc.cpp)
 
