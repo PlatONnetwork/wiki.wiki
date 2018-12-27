@@ -48,7 +48,7 @@ Click [Mnemonic Phrase] tap, input the wallet’s mnemonic phrase, set new [wall
 
 
 ## <a name="send_recv_atp"></a>How to send and receive funds
-- **send Energon**
+- **Send Energon**
 
 1.Click [Send], the client switches to the page as shown below:
 

@@ -1,10 +1,10 @@
-## <a name="what_is_msc"></a>什么是wasm合约，能干什么
-wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务。
+## <a name="what_is_msc"></a>什么是Wasm合约，如何创建、观察、执行Wasm合约
+Wasm合约是使用webassebly构建，部署于PlatON上的应用。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务。
 
 
 ## <a name="how_to_deploy"></a>如何部署一个Wasm合约
 
-1.客户端【合约】页面，点击【部署可约】，如下图所示：
+1.客户端【合约】页面，点击【部署合约】，如下图所示：
 
 ![Image text](./_platon-samurai/image/Contract_deploy-cn.png)
 
@@ -22,7 +22,7 @@ wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要
 
 **注：合约ABI（接口）**
 
-*在合约编译后，也会产生一份后缀为.json的ABI文件。ABI全称 Application Binary Interface，字面意思是应用程序二进制接口，可以通俗的理解为合约的接口说明，当合约被编译后，它对应的ABI也就确定了。ABI有点类似于程序中的接口定义，描述了字段名称、字段类型、方法名称、参数名称、参数类型、方法返回值类型等。*
+*在合约编译后，也会产生一份后缀为.json的ABI文件。ABI全称 Application Binary Interface，字面意思是应用程序二进制接口，可以通俗地理解为合约的接口说明，当合约被编译后，它对应的ABI也就确定了。ABI有点类似于程序中的接口定义，描述了字段名称、字段类型、方法名称、参数名称、参数类型、方法返回值类型等。*
 
 ## <a name="how_to_add"></a>如何添加别人已部署的合约
 一个合约创建完成之后，其他用户可以将该合约添加到客户端进行观察及运行，添加步骤如下：
@@ -36,6 +36,12 @@ wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要
 ![Image text](./_platon-samurai/image/Add_contract_info-cn.png)
 
 3.合约添加完成，在合约页面即可查看该合约。
+
+注：合约接口
+
+其他用户在添加您已经部署的合约，需要您提供【合约接口】和【合约地址】，您可以在合约详情页面点击【复制链接】获取【合约地址】，点击【合约接口】并复制获取【合约接口】，然后发送给他们即可。如下图所示：
+
+![Image text](./_platon-samurai/image/Address+ABI-cn.png)
 
 
 ## <a name="how_to_run"></a>怎样运行Wasm合约
@@ -51,6 +57,8 @@ wasm合约使用webassebly构建，部署于PlatON上的应用。用户只需要
 3.弹出确认对话框，输入执行钱包密码，点击【提交】，则该合约交易及发送成功。
 
 ![Image text](./_platon-samurai/image/Execute_Contract-cn.png)
+
+
 
 
 

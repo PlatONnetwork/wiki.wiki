@@ -3,6 +3,8 @@
 
 [Transaction] page displays all transaction records of all your wallet. By select and click one of them, the client navigates to [Transaction Information] of transaction details.
 
+Sharing wallets requires signature confirmation by multiple shared users. Therefore, in the transaction list, it is necessary to "confirm" or "reject" transactions pending confirmation of shared wallets.
+
 For those transactions to be confirmed, there will be a “Confirm” button as shown below:
 
 1.**confirm**

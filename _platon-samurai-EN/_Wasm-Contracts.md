@@ -37,6 +37,10 @@ After a contract being created by someone, you can add it to your client, the st
 
 3.Once completed, the newly added contract will be displayed on the home page of [Contract]. 
 
+You need to provide the contract interface and the contract address when Other users are adding contracts that you have deployed.  You can click the [Copy] button on the contract details page to get the contract address, click [interface] to copy and get the contract interface, and then send them to the users. As shown in the following figure:
+
+![Image text](./_platon-samurai/image/Address+ABI.png)
+
 
 ## <a name="how_to_run"></a>How to execute a contract
 

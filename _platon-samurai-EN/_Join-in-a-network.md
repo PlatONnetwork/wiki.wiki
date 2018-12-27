@@ -34,19 +34,9 @@
 
 ![Image text](./_platon-samurai-EN/image/Private-net_success.png)
 
-### Add Private Network
+Note: Node private key, Node IP, Node Port:
 
-After successfully building a private network, the static node files can be generated and sent to target users. Those target users can join the PlatON network you created as below. 
+To learn how to get the node's private key, IP, port, click <u>here</u>
 
-1.Start the client, and the client switches to the ‘Network Configuration’ interface, select  [Create the PlatON Private-net], as shown below:
 
-![Image text](./_platon-samurai-EN/image/private-net.png)
-
-2.Select [Add Private Network] tap, click ‘Import static node files’ chose a proper static node files, click [Next], as shown below:
-
-![Image text](./_platon-samurai-EN/image/Static_node.png)
-
-3.Set node’s address, input your node’s info: [Node private key], [Node IP], [Node port], click [Add and Start Node] to finish this operation. The system will initiate the current node, connect the selected private-net, and synchronize the data of blocks.
-
-![Image text](./_platon-samurai-EN/image/Add_net_address.png)
 

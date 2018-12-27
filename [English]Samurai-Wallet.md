@@ -31,7 +31,7 @@ Btw, Current Samurai is a beta release. This manual intents to help you solving 
 
 ## How to download and install Samurai
 
-Samurai can run on Windows, MacOS, and Linux, please click [here](https://github.com/PlatONnetwork/Samurai/releases) to download. 
+At present，Samurai can run on Windows,  please click [here](https://github.com/PlatONnetwork/Samurai/releases) to download. In the future, Samurai will also support running on MacOS/Linux system, Please look forward to it. 
 
 + **Brief installation instruction on Windows:**
 
