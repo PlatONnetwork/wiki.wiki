@@ -540,7 +540,7 @@ option java_package = "your.organization.groupid";
 
 #### 样例
 
-下面是关于[算法样例](#%E6%A0%B7%E4%BE%8B)的编译。
+下面是关于算法样例的编译。
 相关文件结构如下：
 ```
 .
