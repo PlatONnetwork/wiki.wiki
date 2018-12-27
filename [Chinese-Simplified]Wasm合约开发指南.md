@@ -5,11 +5,11 @@
 **内容列表**
 
 - [Wasm合约概述](#Wasm%e5%90%88%e7%ba%a6%e6%a6%82%e8%bf%b0)
-    - [Wasm合约简述](#Wasm%e5%90%88%e7%ba%a6%e7%ae%80%e8%bf%b0)
+    - [Wasm合约](#Wasm%e5%90%88%e7%ba%a6)
     - [pWASM虚拟机](#pWASM%e8%99%9a%e6%8b%9f%e6%9c%ba)
-- [安装Wasm合约编译器](#%e5%ae%89%e8%a3%85Wasm%e5%90%88%e7%ba%a6%e7%bc%96%e8%af%91%e5%99%a8)
-    - [安装环境要求](#%e5%ae%89%e8%a3%85%e7%8e%af%e5%a2%83%e8%a6%81%e6%b1%82)
-    - [配置合约开发环境](#%e9%85%8d%e7%bd%ae%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e7%8e%af%e5%a2%83)
+- [配置Wasm合约开发环境](#%e9%85%8d%e7%bd%aeWasm%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e7%8e%af%e5%a2%83)
+    - [基础环境要求](#%e5%9f%ba%e7%a1%80%e7%8e%af%e5%a2%83%e8%a6%81%e6%b1%82)
+    - [开始配置](#%e5%bc%80%e5%a7%8b%e9%85%8d%e7%bd%ae)
     - [编写第一个Wasm合约](#%e7%bc%96%e5%86%99%e7%ac%ac%e4%b8%80%e4%b8%aaWasm%e5%90%88%e7%ba%a6)
     - [合约发布及测试](#%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95)
 - [常见问题](#%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98)
@@ -23,42 +23,42 @@
 
 # Wasm合约概述
 
-## Wasm合约简述
+## Wasm合约
 
 Wasm合约是编译成Webassembly字节码，并部署和运行在PlatON上。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务，且只需要为执行代码过程中消耗的资源支付能量。
 
 Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
-的丰富类库 - [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/index.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
+的丰富类库 - [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
 
 ## pWASM虚拟机
 
 `pWASM`虚拟机是Wasm合约的运行环境。通过沙盒化运行，进行完全隔离来保障合约运行环境的安全性。合约的逻辑无法访问网络、文件系统和其他外部的资源。
 甚至Wasm合约之间的访问也是受限的。
 
-# 安装Wasm合约编译器
+# 配置Wasm合约开发环境
 
-## 安装环境要求
+## 基础环境要求
 
-> 本指南涉及Wasm合约开发环境为 `Windows` 系统，更多环境敬请期待。
+>  **温馨提示：本指南涉及Wasm合约开发环境为 `Windows` 系统，更多环境敬请期待。**
 
-* cmake 用于生成构建文件 [CMake下载](https://cmake.org/download/)
-* mingw 用于执行构建文件 [Mingw64下载](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z/download)
-* git-bash `window`环境下强烈建议安装 `gitbash`，很多执行脚本需要借助此工具完成[安装包下载](https://git-scm.com/downloads)
+* [cmake](https://cmake.org/download/) 用于生成构建文件 
+* [mingw](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z/download) 用于编译构建文件 
+* [git-bash](https://git-scm.com/downloads) `window`环境下强烈建议安装 `gitbash`，很多命令执行需要借助此工具完成
 
-**CMake安装**
+1. CMake安装
 
 一键式安装，根据提示一步一步安装即可。安装过程中，注意允许添加PATH环境变量。如果错过，请手动将cmake下bin文件夹所在路径添加到PATH。
 
-**mingw安装**
+2. mingw安装
 
-下载后无需执行安装动作，配置`PATH`环境变量即可。
+下载解压后为绿色版本，直接配置`PATH`环境变量后即可使用。
 
-## 配置合约开发环境
+## 开始配置
 
-### 下载官方合约开发工具包
+### 下载工具包
 
 - `window` 版本：[点击下载](https://download.platon.network/pWASM.zip)
-- `linux`&nbsp;&nbsp;&nbsp;版本：点击下载
+- `linux` 版本：点击下载
 
 从上述地址下载后会得到一个压缩包，解压到工作目录 `D:\` 。以下关于合约环境搭建的操作均在该目录下完成。
 另外假定获取包名为：`pWASM.tar.gz` 。解压完成后得到Wasm源码包：`pWASM` ，该目录文件结构如下：
@@ -81,11 +81,11 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 部分文件夹功能概述：
 * `external` 用于存放编译过程中需要的二进制包，主要包含`abi`与`bin`文件的生成工具链
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
-* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[PlatON合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/index.html)
+* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)
 
 ### 编译及构建
 
-构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。在工作目录下dos窗口执行如下命令：
+构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。首次使用时需要进行一次有效的构建。在dos窗口进入工作目录下执行如下命令：
 
 **Windows 命令行**
 
@@ -100,7 +100,7 @@ D:\pWASM> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_RO
 参数选项：`-DWASM_ROOT` `-DCLANG_ROOT` `-DPLATON_ROOT` 用于指明构建必须工具链所存放的根目录。
 ```
 
-编译完成后，会在 `build` 目录生成对应的 `CMake` 文件，可用于进行下一步构建：
+编译完成后，会在 `build` 目录生成对应的构建文件，可用于进行下一步构建，目录结构如下：
 ```text
 ├──build
   ├── CMakeCache.txt
@@ -143,7 +143,7 @@ $ ./script/autoproject.sh ./ firstdemo
 * `firstdemo.cpp` 为合约源文件，新的合约逻辑可以基于此文件进行更改
 * `CMakeLists.txt` CMake 的描述文件
 
-默认生成的文件内容为空，后续的合约内容需要自行编写。
+**默认生成的文件内容为空，后续的合约内容需要自行编写。**
 
 ## 合约代码示例
 
@@ -251,7 +251,7 @@ PlatON 平台提供了合约测试工具`ctool` ：
 - Windows版本 [点击下载](https://download.platon.network/ctool.exe)
 - Linux  点击下载
 
-**ctool工具用法**
+**ctool工具用法**：
 
 ```bash
 $ ./ctool.exe -cmd <command> [-addr contractAddress] [--func funcInfo] -abi <abi_path> -code <wasm_path> [-config <config_path>]
@@ -327,7 +327,7 @@ $ ./ctool.exe -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --f
 
 ## 基础问题
 
-## 合约无法发布问题？
+## 合约无法发布问题
 
 **A**: 请确保配置文件中的能量设置合理，使用的账户已在节点侧解锁。
 
