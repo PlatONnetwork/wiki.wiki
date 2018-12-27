@@ -3,7 +3,7 @@
 Wasm合约是编译成Webassembly字节码，并部署和运行在PlatON上。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务，且只需要为执行代码过程中消耗的资源支付能量。
 
 Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
-的丰富类库 - [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
+的丰富类库 - [Wasm合约内置库](https://pwasmdoc.platon.network/modules.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
 
 本文档主要介绍Windows环境下的Wasm合约开发指南，其他环境开发指南会尽快推出，敬请关注。
 
@@ -50,7 +50,7 @@ pWASM开发工具包为一个压缩包`pWASM.tar.gz`，下载后完成后解压�
 部分文件夹功能概述：
 * `external` 用于存放编译过程中需要的二进制包，主要包含`abi`与`bin`文件的生成工具链
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
-* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)
+* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://pwasmdoc.platon.network/modules.html)
 
 2. **构建pWASM开发工具包**
 
