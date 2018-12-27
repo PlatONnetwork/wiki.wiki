@@ -30,22 +30,22 @@ PlatON公链封装了隐私计算运算需要的基础数据类型，并提供�
 `MPC-Task Contract` 定义 `MPC` 计算规则，规定了计算的参与方、参与者的地址信息、算法信息、计算后的红利如何分配等。
 一个 `MPC-Task Contract` 定义的规则不可改变。例如：合约`CC`中定义了计算双方为 `A` 和 `B`，那么该 `Contract` 只能用于 `A/B` 进行计算，其它计算方无法成功调用该合约开启计算。
 
-* [深入理解 MPC-Task Contract](mpc_part_toc)
+* [深入理解 MPC-Task Contract](_mpc_part_toc)
 
 ## MPC-SDK
 
 提供给应用程序用于接入MPC计算环节的软件开发工具包（SDK），主要便于应用程序可以快速的进行对接，实现业务逻辑，多数细节对应用接入方透明。
 
-* [MPC-SDK接入手册](mpc_sdk_usage)
+* [MPC-SDK接入手册](_mpc_sdk_usage)
 
 ## Getting Start 
 
 如何快速的搭建一个MPC计算的开发和运行环境，请参考如下步骤：
 
 * [快速搭建2个MPC计算节点](https://github.com/PlatONnetwork/wiki/wiki/%5BEnglish%5DPrivate-Networks)
-* [启动测试程序与节点建立连接](mpc_sdk_usage)
-* [编写算法创建Private Contract](private_contract_manual)
-* [发起计算并查看结果](mpc_sdk_usage)
+* [启动测试程序与节点建立连接](_mpc_sdk_usage)
+* [编写算法创建Private Contract](_private_contract_manual)
+* [发起计算并查看结果](_mpc_sdk_usage)
 
 ## Related Resources
 
