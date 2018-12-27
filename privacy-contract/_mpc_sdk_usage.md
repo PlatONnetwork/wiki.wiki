@@ -461,7 +461,7 @@ public static void main(String[] args) {
 }
 ```
 
-更多细节与描述参考完整工程[mpc-proxy-sdk-quickstart](../../samples/mpc-proxy-sdk-quickstart/src/main/java/client/Client.java)。
+更多细节与描述参考完整工程[mpc-proxy-sdk-quickstart](./privacy-contract/quickstart/Client.java)。
 
 ***说明，多个ProxyXXXXX.java是可以在同一个工程下一起进行编程的，文件名及类名冲突请自行解决。***
 
