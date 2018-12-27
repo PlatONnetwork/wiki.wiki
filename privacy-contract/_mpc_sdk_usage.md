@@ -30,7 +30,7 @@
 
 ## 基本流程
 
-if you can not see a graph, [click here](images/platon-vm-structure.png).
+if you can not see a graph, [click here](./privacy-contract/images/platon-vm-structure.png).
 ```dot
 digraph a{
     label="PlatON vm structure"
@@ -60,7 +60,7 @@ digraph a{
 }
 ```
 
-if you can not see a graph, [click here](images/mpc-vm-node-structure.png).
+if you can not see a graph, [click here](./privacy-contract/images/mpc-vm-node-structure.png).
 ```dot
 digraph a{
     label="mpc vm node structure"
@@ -159,7 +159,7 @@ bool YaoMillionairesProblem(int money1, int money2);
 int YaoMillionairesProblem(int money1, int money2);
 ```
 
-在实现函数之前，需要先了解一下内部使用的[Integer](include/platon_integer.h)对象，它提供基本的算术运算、绝对值、位运算等MPC安全计算。其实，就是一个C++类，重载了基本运算符。在进行计算之前，先构造一个Integer对象，然后再参考运算。
+在实现函数之前，需要先了解一下内部使用的[Integer](./privacy-contract/include/platon_integer.h)对象，它提供基本的算术运算、绝对值、位运算等MPC安全计算。其实，就是一个C++类，重载了基本运算符。在进行计算之前，先构造一个Integer对象，然后再参考运算。
 
 就例子而言，比较两个富翁金额的大小，可以这么写：
 ```cpp
@@ -184,7 +184,7 @@ return ret >=0; // Return true, if Alice >= Bob
 ```
 
 
-完整[函数实现](quickstart/YaoMillionairesProblem.cpp)如下：
+完整[函数实现](./privacy-contract/quickstart/YaoMillionairesProblem.cpp)如下：
 ```cpp
 #include <iostream>
 
@@ -209,7 +209,7 @@ bool YaoMillionairesProblem(int money1, int money2) {
 
 ### 步骤2 编译算法
 
-在编译之前，准备所需要的头文件在`include/`，配置文件、源码文件在`quickstart/`，其中[YaoMillionairesProblem.cpp](quickstart/YaoMillionairesProblem.cpp)是我们编写的MPC算法；[config.json](quickstart/config.json)是配置文件，里面提供了两个参与方的基本信息，包括钱包地址，通信URL，调用费用，分润规则等。
+在编译之前，准备所需要的头文件在`include/`，配置文件、源码文件在`quickstart/`，其中[YaoMillionairesProblem.cpp](./privacy-contract/quickstart/YaoMillionairesProblem.cpp)是我们编写的MPC算法；[config.json](./privacy-contract/quickstart/config.json)是配置文件，里面提供了两个参与方的基本信息，包括钱包地址，通信URL，调用费用，分润规则等。
 
 config.json样例如下，请根据具体情况修改：
 ```json
@@ -276,7 +276,7 @@ digest:
 
 用上一步生成的mpcc.cpp文件，编译生成.wasm文件，使用cli工具进行合约发布。
 
-具体参考[合约发布与调用](#)，[合约编写](#)。
+具体参考[合约发布与调用](#)。
 
 假设发布合约后生成的合约地址是：
 ```
