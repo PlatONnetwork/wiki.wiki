@@ -55,7 +55,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 
 ### pWASM开发工具包安装
 
-1. 下载pWASM开发工具包
+1. **下载pWASM开发工具包**
 
 `window` 版本：[点击下载](https://download.platon.network/pWASM.zip)
 
@@ -82,7 +82,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
 * `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)
 
-2. 构建pWASM开发工具包
+2. **构建pWASM开发工具包**
 
 构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。首次使用时需要进行一次有效的构建。在dos窗口进入工作目录下执行如下命令：
 
