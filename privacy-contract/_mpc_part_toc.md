@@ -17,7 +17,7 @@
 
 合约语法规则请参考资料：[PlatON 智能合约编写指南](#)
 
-`Private Contract` 范例：[点击下载](./mpcc.cpp)
+`Private Contract` 范例：[点击下载](.privacy-contract/mpcc.cpp)
 
 ```c++
 namespace mpc {
