@@ -110,7 +110,7 @@ $ ./script/autoproject.sh ./ firstdemo
 * `firstdemo.cpp` 为合约源文件，新的合约逻辑可以基于此文件进行更改
 * `CMakeLists.txt` CMake 的描述文件
 
-**默认生成的文件内容为空，后续的合约内容需要自行编写。**
+*注意：默认生成的文件内容为空，后续的合约内容需要自行编写。*
 
 ### 编写合约代码
 
