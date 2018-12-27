@@ -61,7 +61,7 @@ Windows合约开发环境需要符合以下条件：
 1. **下载pWASM开发工具包**
 
 `window` 版本pWASM开发工具包请从[这里](https://download.platon.network/pWASM.zip)下载。
-pWASM开发工具包为一个压缩包`pWASM.gz`，下载后完成后解压到工作目录如`D:\`（以下关于合约环境搭建的操作均在该目录下完成），解压后所有文件均位于`pWASM`目录下，该目录文件结构如下：
+pWASM开发工具包为一个压缩包`pWASM.gz`，下载完成后解压到工作目录如`D:\`（以下关于合约环境搭建的操作均在该目录下完成），解压后所有文件均位于`pWASM`目录下，该目录文件结构如下：
 
 ```txt
 ├── boost
@@ -262,8 +262,11 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 * `wasm_path` ：WASM文件路径。示例中为：`firstdemo.wasm` 文件所在路径
 * `config_path` ：配置文件路径。配置文件用于设置[PlatON节点](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E5%BF%AB%E9%80%9F%E6%8C%87%E5%8D%97)及账户信息
 
-**提示：**
+**提示1：**
 如果命令行中未明确指明配置文件路径，则会在当前工作路径读取文件：`config.json`。 
+
+**提示2：**
+发布合约到PlatON网络，需要连接到节点，并保证发布合约的账户已进行了解锁操作，且没有超时。
 
 配置文件示例：
 
@@ -280,19 +283,32 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 - `url` PlatON开放的`JSON-RPC`地址信息； 
 - `gas` 本次交易所付出的能量数；
 - `gasPrice` 本次交易付出的能量单位值；
-- `from` 交易发送者的地址。**注意**，需要节点保证了该账户已进行了解锁动作；
+- `from` 发布合约者的账户地址。
 
 
 ### 发布合约
 
-在编译目录`{pWASM}/build/user/firstdemo` 中创建 `config.json` 配置文件后进行下列操作。
+1.你既可以把Wasm合约发布到[测试网络]()，也可以把合约发布到我们的[PlatON主网]()，单前提是你已经在网络中拥有了账号，并持有一定的Energon。如果没有，你也可以自行搭建一个[私有网络]()以供测试。
+
+2.连接到PlatON节点，连接到节点的操作请[查看这里]([Chinese-Simplified]-快速指南#%e8%bf%9e%e6%8e%a5%e5%88%b0%e7%bd%91%e7%bb%9c)。
+
+3.确保节点启动时开启 `personal` 相关RPC接口。解锁持有Energon的账户，输入账户密码
+
+```
+> personal.unlockAccount(“your-account”)
+Unlock account 0x2d616026162ad2d513691b790806fa6f6bc3c2ef
+Passphrase:
+true
+```
+
+4.进入编译目录`{pWASM}/build/user/firstdemo`，在此目录下创建 `config.json` 配置文件，并拷贝 `ctool.exe` 到当前目录。然后执行：
 
 ```shell
 $ cd {pWASM}/build/user/firstdemo 
 $ ./ctool.exe deploy --abi ./firstdemo.cpp.abi.json --code ./firstdemo.wasm --config ./config.json 
 ```
 
-命令执行成功后，会返回合约地址：
+5.命令执行成功后，会返回合约地址：
 ```
 trasaction hash: 0xdb0f9a28fcd447702e8d5961f47144d1ea830979e3c984acc8f72c0dca8bdcfc
 contract address: 0x43355c787c50b647c425f594b441d4bd751951c1
