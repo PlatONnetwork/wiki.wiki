@@ -49,7 +49,7 @@ PlatON公链封装了隐私计算运算需要的基础数据类型，并提供�
 
 ## Related Resources
 
-* [PlatON MPC计算节点搭建](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97)
+* [PlatON MPC计算节点搭建]([Chinese-Simplified]私有网络#%e4%b8%ba%e8%8a%82%e7%82%b9%e5%90%af%e7%94%a8MPC%e5%8a%9f%e8%83%bd)
 * [合约开发手册](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5DWasm%E5%90%88%E7%BA%A6%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)
 
 ## License of This List
