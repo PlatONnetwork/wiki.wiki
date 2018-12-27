@@ -323,7 +323,7 @@ contract address: 0x43355c787c50b647c425f594b441d4bd751951c1
 
 ```shell 
 $ cd {pWASM}/build/user/firstdemo
-$ ./ctool.exe -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --func 'invokeNotify("HelloWorld")' --abi ./firstdemo.cpp.abi.json --config ./config.json
+$ ./ctool.exe invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --func 'invokeNotify("HelloWorld")' --abi ./firstdemo.cpp.abi.json --config ./config.json
 ```
 
 **交易查询**
