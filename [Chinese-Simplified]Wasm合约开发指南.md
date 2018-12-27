@@ -144,7 +144,7 @@ $ ./script/autoproject.sh ./ firstdemo
 
 ### 编写合约代码
 
-修改`firstdemo.cpp`文件为如下内容：
+打开文件`firstdemo.cpp`文件，并修改为如下内容：
 
 ```c++
 #include <stdlib.h>
