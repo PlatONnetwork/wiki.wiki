@@ -1,13 +1,45 @@
 > 编写Wasm合约的快速教程
 
-Wasm合约是编译成Webassembly字节码，并部署和运行在PlatON上。用户只需要通过Samurai客户端提交Wasm合约代码到PlatON上，就可以对外发布服务，且只需要为执行代码过程中消耗的资源支付能量。
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**内容列表**
 
-Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
-的丰富类库 - [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
+- [Wasm合约概述](#Wasm%e5%90%88%e7%ba%a6%e6%a6%82%e8%bf%b0)
+    - [Wasm合约简述](#Wasm%e5%90%88%e7%ba%a6%e7%ae%80%e8%bf%b0)
+    - [PlatON 虚拟机](#PlatON-%e8%99%9a%e6%8b%9f%e6%9c%ba)
+- [配置Wasm合约开发环境](#%e9%85%8d%e7%bd%aeWasm%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e7%8e%af%e5%a2%83)
+    - [第三方工具包安装](#%e7%ac%ac%e4%b8%89%e6%96%b9%e5%b7%a5%e5%85%b7%e5%8c%85%e5%ae%89%e8%a3%85)
+    - [pWASM开发工具包安装](#pWASM%e5%bc%80%e5%8f%91%e5%b7%a5%e5%85%b7%e5%8c%85%e5%ae%89%e8%a3%85)
+- [编写第一个Wasm合约](#%e7%bc%96%e5%86%99%e7%ac%ac%e4%b8%80%e4%b8%aaWasm%e5%90%88%e7%ba%a6)
+    - [创建Wasm合约工程](#%e5%88%9b%e5%bb%baWasm%e5%90%88%e7%ba%a6%e5%b7%a5%e7%a8%8b)
+    - [合约代码示例](#%e5%90%88%e7%ba%a6%e4%bb%a3%e7%a0%81%e7%a4%ba%e4%be%8b)
+    - [编译合约](#%e7%bc%96%e8%af%91%e5%90%88%e7%ba%a6)
+- [合约发布及测试](#%e7%bc%96%e8%af%91%e5%90%88%e7%ba%a6)
+    - [合约发布测试工具](#%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e6%b5%8b%e8%af%95%e5%b7%a5%e5%85%b7)
+    - [发布合约](#%e5%8f%91%e5%b8%83%e5%90%88%e7%ba%a6)
+    - [测试合约](#%e6%b5%8b%e8%af%95%e5%90%88%e7%ba%a6)
+    - [常见问题](#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+
+
+# Wasm合约概述
+
+## Wasm合约简述
+`PlatON` 平台所采用的智能合约体系完全不同于传统智能合约。其致力于服务计算世界，提出面向计算的 *Wasm合约*。
+
+PlatON 本质上是一个去中心化拓扑结构下的 `Serverless` 架构分布式服务平台。Wasm合约则是部署于其上的 FaaS (Functions as a Service) 应用。用户只需要提交合约代码到 PlatON 平台，就可以对外发布服务，且只需为执行代码过程中消耗的资源支付能量。
+
+Wasm合约采用`c++`语法进行合约的编写，为了更好与PlatON平台的进行整合，同时提供了丰富的类库 —— [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
+
+### PlatON 虚拟机
+
+PlatON 虚拟机 `pWASM` 是Wasm合约的运行环境。具有沙盒化运行，完全隔离，合约逻辑中无法访问网络、文件系统和其他外部资源的特点。甚至Wasm合约之间的访问也是受限的。
 
 ## 配置Wasm合约开发环境
 
-## 第三方工具包安装
+### 第三方工具包安装
 
 >  **温馨提示：本指南涉及Wasm合约开发环境为 `Windows` 系统，更多环境敬请期待。**
 
@@ -17,7 +49,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 
 1. CMake安装
 
-一键式安装，根据提示一步一步安装即可。安装过程中，注意允许添加PATH环境变量。如果错过，请手动将cmake下bin文件夹所在路径添加到PATH。
+一键式安装，根据提示逐步安装即可。安装过程中，注意允许添加PATH环境变量。如果错过，请手动将cmake下bin文件夹所在路径添加到PATH。
 
 2. mingw安装
 
@@ -52,7 +84,7 @@ Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
 * `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)
 
-2. **构建pWASM开发工具包**
+2. **构建合约开发环境**
 
 构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。首次使用时需要进行一次有效的构建。在dos窗口进入工作目录下执行如下命令：
 
@@ -67,7 +99,7 @@ D:\pWASM> cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_RO
 参数选项：`-DWASM_ROOT` `-DCLANG_ROOT` `-DPLATON_ROOT` 用于指明构建必须工具链所存放的根目录。
 ```
 
-编译完成后，会在 `build` 目录生成对应的构建文件，目录结构如下：
+构建完成后，会在 `build` 目录生成对应的构建文件，目录结构如下：
 ```text
 ├──build
   ├── CMakeCache.txt
@@ -110,11 +142,9 @@ $ ./script/autoproject.sh ./ firstdemo
 * `firstdemo.cpp` 为合约源文件，新的合约逻辑可以基于此文件进行更改
 * `CMakeLists.txt` CMake 的描述文件
 
-**默认生成的文件内容为空，后续的合约内容需要自行编写。**
+**默认生成的文件内容为空，后续的合约内容需要自行编写。下面介绍一个简单示例。**
 
-### 编写合约代码
-
-打开文件`firstdemo.cpp`文件，并修改为如下内容：
+### 合约代码示例
 
 ```c++
 #include <stdlib.h>
@@ -218,18 +248,17 @@ json-compilation-database: Error while opening JSON database: No such file or di
 PlatON 平台提供了合约测试工具`ctool` ：
 
 - Windows版本 [点击下载](https://download.platon.network/ctool.exe)
+- Linux版本 点击下载
 
 **ctool工具用法**：
 
 ```bash
-$ ./ctool.exe -cmd <command> [-addr contractAddress] [--func funcInfo] -abi <abi_path> -code <wasm_path> [-config <config_path>]
+$ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--func funcInfo] --abi <abi_path> --code <wasm_path> [--config <config_path>]
 ```
 
 **参数：**
 
-* `command` ： 待执行的命令。更多功能选项请使用 `./ctool.exe help` 查询
-* `contractAddress `：
-* `funcInfo` ：
+* `command` ：待执行的命令。更多功能选项请使用 `./ctool.exe help` 查询
 * `abi_path` ：ABI文件的路径。示例中为：`firstdemo.cpp.abi.json` 文件所在路径
 * `wasm_path` ：WASM文件路径。示例中为：`firstdemo.wasm` 文件所在路径
 * `config_path` ：配置文件路径。配置文件用于设置[PlatON节点](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E5%BF%AB%E9%80%9F%E6%8C%87%E5%8D%97)及账户信息
@@ -252,7 +281,7 @@ $ ./ctool.exe -cmd <command> [-addr contractAddress] [--func funcInfo] -abi <abi
 - `url` PlatON开放的`JSON-RPC`地址信息； 
 - `gas` 本次交易所付出的能量数；
 - `gasPrice` 本次交易付出的能量单位值；
-- `from` 交易发送者的地址，注意，需要节点保证了该账户已进行了解锁动作；
+- `from` 交易发送者的地址。**注意**，需要节点保证了该账户已进行了解锁动作；
 
 
 ### 发布合约
@@ -261,7 +290,7 @@ $ ./ctool.exe -cmd <command> [-addr contractAddress] [--func funcInfo] -abi <abi
 
 ```shell
 $ cd {pWASM}/build/user/firstdemo 
-$ ./ctool.exe -cmd deploy -abi ./firstdemo.cpp.abi.json -code ./firstdemo.wasm --config ./config.json 
+$ ctool deploy --abi ./firstdemo.cpp.abi.json --code ./firstdemo.wasm --config ./config.json 
 ```
 
 命令执行成功后，会返回合约地址：
@@ -273,7 +302,7 @@ contract address: 0x43355c787c50b647c425f594b441d4bd751951c1
 
 ### 测试合约
 
-合约发布成功后，接下来进行合约调用，示例合约对外暴露了两个方法:`invokeNotify` `getName`，此处先发送交易调用`invokeNotify`，然后调用`getName`获取值。操作如下：
+合约发布成功后，接下来进行合约调用，示例合约对外暴露了两个方法:`invokeNotify` 和 `getName`，此处先发送交易调用`invokeNotify`，然后调用`getName`获取值。操作如下：
 
 **发送交易**
 
@@ -286,12 +315,12 @@ $ ./ctool.exe -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --f
 
 ```shell 
 $ cd {pWASM}/build/user/firstdemo
-$ ./ctool.exe -cmd invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --func 'getName()' --abi ./firstdemo.cpp.abi.json --config ./config.json
+$ ./ctool.exe invoke -addr "0x43355c787c50b647c425f594b441d4bd751951c1" --func 'getName()' --abi ./firstdemo.cpp.abi.json --config ./config.json
 ```
 
 > 实际操作中 `invokeNotify` 传入的参数在 `getName` 中查询出来，表示合约发布、交易、查询过程已全部成功。
 
-## 常见问题
+### 常见问题
 
 ### 合约无法发布问题
 
