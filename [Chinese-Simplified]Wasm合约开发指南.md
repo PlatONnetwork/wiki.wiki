@@ -13,10 +13,10 @@
     - [Hello World 示例](#hello-world-%E7%A4%BA%E4%BE%8B)
     - [合约发布及测试](#%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95)
 - [常见问题](#%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98)
-    -[基础问题](#%e5%9f%ba%e7%a1%80%e9%97%ae%e9%a2%98)
-    -[合约无法发布问题](#%e5%90%88%e7%ba%a6%e6%97%a0%e6%b3%95%e5%8f%91%e5%b8%83%e9%97%ae%e9%a2%98)
-    -[高级问题](#%e9%ab%98%e7%ba%a7%e9%97%ae%e9%a2%98)
-    -[更多问题](#%e6%9b%b4%e5%a4%9a%e9%97%ae%e9%a2%98)
+    - [基础问题](#%e5%9f%ba%e7%a1%80%e9%97%ae%e9%a2%98)
+    - [合约无法发布问题](#%e5%90%88%e7%ba%a6%e6%97%a0%e6%b3%95%e5%8f%91%e5%b8%83%e9%97%ae%e9%a2%98)
+    - [高级问题](#%e9%ab%98%e7%ba%a7%e9%97%ae%e9%a2%98)
+    - [更多问题](#%e6%9b%b4%e5%a4%9a%e9%97%ae%e9%a2%98)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
