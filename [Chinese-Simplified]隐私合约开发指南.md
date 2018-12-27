@@ -24,7 +24,7 @@ PlatON公链封装了隐私计算运算需要的基础数据类型，并提供�
 
 当前版本仅提供两方安全计算的隐私合约编写规范，三方及多方的隐私计算版本将会陆续发布。
 
-* [深入理解隐私合约](private_contract_manual)
+* [深入理解隐私合约](_private_contract_manual)
 ## MPC-Task Contract 
 
 `MPC-Task Contract` 定义 `MPC` 计算规则，规定了计算的参与方、参与者的地址信息、算法信息、计算后的红利如何分配等。
