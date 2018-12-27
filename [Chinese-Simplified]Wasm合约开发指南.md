@@ -5,11 +5,13 @@ Wasm合约是编译成Webassembly字节码，并部署和运行在PlatON上。�
 Wasm合约采用`c++`语法进行合约的编写，为了更好与`PlatON`平台的进行整合，同时提供了
 的丰富类库 - [Wasm合约内置库](https://platonnetwork.github.io/pwasmdoc/doc/modules.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
 
+本文档主要介绍Windows环境下的Wasm合约开发指南，其他环境开发指南会尽快推出，敬请关注。
+
 ## 配置Wasm合约开发环境
 
 ## 第三方工具包安装
 
->  **温馨提示：本指南涉及Wasm合约开发环境为 `Windows` 系统，更多环境敬请期待。**
+Windows合约开发环境需要符合以下条件：
 
 * [cmake 3.0+](https://cmake.org/download/) 用于生成构建文件 
 * [mingw 6.0.0+](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z/download) 用于编译构建文件 
