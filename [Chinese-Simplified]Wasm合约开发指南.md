@@ -61,21 +61,21 @@ Windows合约开发环境需要符合以下条件：
 1. **下载pWASM开发工具包**
 
 `window` 版本pWASM开发工具包请从[这里](https://download.platon.network/pWASM.zip)下载。
-pWASM开发工具包为一个压缩包`pWASM.tar.gz`，下载后完成后解压到工作目录如`D:\`（以下关于合约环境搭建的操作均在该目录下完成），解压后所有文件均位于`pWASM`目录下，该目录文件结构如下：
+pWASM开发工具包为一个压缩包`pWASM.gz`，下载后完成后解压到工作目录如`D:\`（以下关于合约环境搭建的操作均在该目录下完成），解压后所有文件均位于`pWASM`目录下，该目录文件结构如下：
 
 ```txt
-├── CMakeLists.txt
-├── CMakeModules
 ├── boost
-├── rapidjson
-├── docs
+├── CMakeModules
 ├── external
 ├── libc
 ├── libc++
 ├── platonlib
-├── README.md
+├── rapidjson
+├── docs
 ├── script
-└── user
+├── user
+├── CMakeLists.txt
+└── README.md
 ```
 
 部分文件夹功能概述：
