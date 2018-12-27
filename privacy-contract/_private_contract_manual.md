@@ -1,5 +1,18 @@
 # 隐私合约
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+## 内容列表
+- [依赖组件](#)
+- [隐私计算基础类型](#)
+- [隐私计算对象](#)
+- [隐私计算函数定义](#)
+- [函数实例](#)
+- [隐私计算定制流程](#)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## 依赖组件
 
 ### platon 隐私计算组件库
@@ -21,11 +34,10 @@ clang编译器对c++语言编译，隐私合约使用c++编写，需要编译生
 * plang编译器运行时依赖于clang，它需要与clang安装到同一个目录，一般将plang拷贝到clang所在的目录即可。
 
 
-##  隐私计算基础类型
+## 隐私计算基础类型
 
 隐私合约支持8位、16位、32位、64位整型以及其他任意长度的整型计算，统一使用**隐私计算**运算类型（**platon::mpc::Integer**）来表示隐私数据，借助MPC计算协议进行多方安全计算。
 计算双方的角色要分别为Alice、Bob，支持的隐私计算的算术符包括：**+, -, *, /, |, &, ^, %，移位** 等。
-
 
 下面以32位整型的隐私加法运算为例：
 
@@ -36,13 +48,13 @@ platon::mpc::Integer v1(123, ALICE);//声明Alice 隐私计算变量
 platon::mpc::Integer v2(456, BOB);//声明Bob 隐私计算变量
 ```
 
-2.  隐私加法运算
+2. 隐私加法运算
 
 ```cpp
 platon::mpc::Integer result = v1 + v2; //进行隐私加法运算
 ```
 
-3.  获取结果值
+3. 获取结果值
 
 ```cpp
 int plain_result = result.reveal_int();//Alice和Bob都获得计算结果579
