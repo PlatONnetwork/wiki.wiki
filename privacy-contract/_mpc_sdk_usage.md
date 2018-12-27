@@ -296,7 +296,7 @@ digest:
     </dependency>
 ```
 
-2. 编写代码。将第2步生成的供数据提供方使用的java代码放入工程，并实现inputImpl方法(在MPCYaoMillionairesProblem.java中)。`不要修改包名!!!`。
+2. 编写代码。将第2步生成的供数据提供方使用的java代码放入工程，并实现inputImpl方法(在[MPCYaoMillionairesProblem.java](./privacy-contract/samples/MPCYaoMillionairesProblem.java)中)。`不要修改包名!!!`。
 ```java
 
     /**
