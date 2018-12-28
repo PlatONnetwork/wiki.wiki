@@ -205,16 +205,12 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 ```JSON
 {
   "url":"http://127.0.0.1:6789",
-  "gas": "0xfffffffffff",
-  "gasPrice": "0x50de00",
   "from":"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219"
 } 
 ```
 
 配置文件字段简述：
 - `url` PlatON节点开放的`JSON-RPC`地址信息； 
-- `gas` 本次交易所付出的能量数；
-- `gasPrice` 本次交易付出的能量单位值；
 - `from` 发布合约者的账户地址。
 
 
