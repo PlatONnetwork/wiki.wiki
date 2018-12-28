@@ -20,9 +20,11 @@ In the future, Samurai will provide more rich functions for different users, and
 
 - Contracts debug test and deployment
 
-- Application for Validator candidate node with staking (To be released)
+- Application for Validator candidate node with staking
 
 - Participating in Validator node voting (To be released)
+
+Attention please, Samurai is still in the beta and there may be some issues. This manual will help you solve some common problems, please feel free to submit the relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues), and welcome to join our technical community!
 
 Btw, Current Samurai is a beta release. This manual intents to help you solving common issue, please feel free to submit any relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues),  and welcome to join our technical community!
 
@@ -60,7 +62,10 @@ Linux is not supported for the time being
 - [How to create a wallet](_general-wallet#create_wallet)
 
 - [How to import & restore a wallet](_general-wallet#import_wallet)
+
 - [How to send and receive funds](_general-wallet#send_recv_atp)
+
+- [Why is the test Energon in the wallet cleard](_general-wallet#why_is_cleard)
 
 ### Shared Wallet
 
