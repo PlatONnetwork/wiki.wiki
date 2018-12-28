@@ -16,9 +16,7 @@ Windows合约开发环境需要符合以下条件：
 
 下载解压后为绿色版本，直接配置`PATH`环境变量后即可使用。
 
-### pWASM开发工具包安装
-
-1. **下载pWASM开发工具包**
+### 下载pWASM开发工具包
 
 `window` 版本pWASM开发工具包请从[这里](https://download.platon.network/pWASM.zip)下载。
 pWASM开发工具包为一个压缩包`pWASM.gz`，下载完成后解压到工作目录如`D:\`（以下关于合约环境搭建的操作均在该目录下完成），解压后所有文件均位于`pWASM`目录下，该目录文件结构如下：
@@ -43,36 +41,6 @@ pWASM开发工具包为一个压缩包`pWASM.gz`，下载完成后解压到工�
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
 * `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://pwasmdoc.platon.network/modules.html)
 
-2. **构建合约开发环境**
-
-构建环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。首次使用时需要进行一次有效的构建。
-
-Windows下执行 `git-bash.exe` 文件以打开 `git-bash` 窗口。假设工程根目录 {pWASM} 为 `D:\pWASM`。
-
-```shell
-$ cd /d/pWASM
-$ mkdir build
-$ cd build 
-$ cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_ROOT=/d/pWASM/external -DCLANG_ROOT=/d/pWASM/external -DPLATON_TOOL_ROOT=/d/pWASM/external
-```
-
-```
-参数选项：`-DWASM_ROOT` `-DCLANG_ROOT` `-DPLATON_ROOT` 用于指明构建必须工具链所存放的根目录。
-```
-
-构建完成后，会在 `build` 目录生成对应的构建文件，目录结构如下：
-```text
-├──build
-  ├── CMakeCache.txt
-  ├── CMakeFiles
-  ├── cmake_install.cmake
-  ├── libc
-  ├── libc++
-  ├── Makefile
-  ├── platonlib
-  └── user
-...
-```
 
 ## 编写第一个Wasm合约
 
@@ -80,11 +48,13 @@ $ cmake .. -G "MinGW Makefiles" -DCMAKE_SH="CMAKE_SH-NOTFOUND" -DWASM_ROOT=/d/pW
 
 ### 创建Wasm合约工程
 
-使用脚本 `{pWASM}/script/autoproject.sh` 可以快速构建工程目录。命令如下：
+1.编译环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。
+2.Windows下执行 `git-bash.exe` 文件以打开 `git-bash` 窗口。假设工程根目录 {pWASM} 为Windows对应目录 `D:\pWASM`。
+3.使用脚本 `{pWASM}/script/autoproject.bat` 可以快速构建工程目录。命令如下：
 
 ```shell
 $ cd {pWASM}
-$ ./script/autoproject.sh ./ firstdemo 
+$ ./script/autoproject.bat . firstdemo 
 ```
 
 该 `firstdemo` 工程会默认在 `user` 目录生成。此时新生成的工程目录结构为：
@@ -157,7 +127,7 @@ PLATON_ABI(demo::FirstDemo, getName)
 
 1. 合约编译是为了将`.cpp` 源码编译成所需要的`abi`与`wasm`二进制文件（虚拟机指令集）。
 2. 使用示例中的合约替换默认生成的 `firstdemo.cpp` 文件，完成合约部署。
-3. 打开 `git-bash` 命令窗口，执行编译命令：
+3. 执行编译命令：
 
 ```shell
 $ cd {pWASM}/build/
@@ -232,7 +202,7 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 
 ```JSON
 {
-  "url":"http://127.0.0.1:8545",
+  "url":"http://127.0.0.1:6789",
   "gas": "0xfffffffffff",
   "gasPrice": "0x50de00",
   "from":"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219"
@@ -240,7 +210,7 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 ```
 
 配置文件字段简述：
-- `url` PlatON开放的`JSON-RPC`地址信息； 
+- `url` PlatON节点开放的`JSON-RPC`地址信息； 
 - `gas` 本次交易所付出的能量数；
 - `gasPrice` 本次交易付出的能量单位值；
 - `from` 发布合约者的账户地址。
