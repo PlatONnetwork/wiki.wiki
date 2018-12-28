@@ -1,18 +1,5 @@
 # 隐私合约
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
-## 内容列表
-- [依赖组件](#)
-- [隐私计算基础类型](#)
-- [隐私计算对象](#)
-- [隐私计算函数定义](#)
-- [函数实例](#)
-- [隐私计算定制流程](#)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ## 依赖组件
 
 - Google Protobuf库
