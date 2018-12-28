@@ -61,7 +61,7 @@ digraph a{
 }
 ```
 
-[点击这里](./privacy-contract/images/mpc-vm-node-structure.png)查看图片。
+[点击这里](./privacy-contract/images/mpc-vm-node-structure.png)查看图片
 ```dot
 digraph a{
     label="mpc vm node structure"
