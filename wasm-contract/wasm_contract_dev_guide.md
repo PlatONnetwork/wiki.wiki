@@ -220,7 +220,7 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 * `command` ：待执行的命令。更多功能选项请使用 `./ctool.exe help` 查询
 * `abi_path` ：ABI文件的路径。示例中为：`firstdemo.cpp.abi.json` 文件所在路径
 * `wasm_path` ：WASM文件路径。示例中为：`firstdemo.wasm` 文件所在路径
-* `config_path` ：配置文件路径。配置文件用于设置[PlatON节点](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E5%BF%AB%E9%80%9F%E6%8C%87%E5%8D%97)及账户信息
+* `config_path` ：配置文件路径。配置文件用于设置[PlatON节点]([Chinese-Simplified]-快速指南)及账户信息
 
 **提示1：**
 如果命令行中未明确指明配置文件路径，则会在当前工作路径读取文件：`config.json`。 
@@ -248,7 +248,7 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 
 ### 发布合约
 
-1.你既可以把Wasm合约发布到[测试网络]()，也可以把合约发布到我们的[PlatON主网]()，单前提是你已经在网络中拥有了账号，并持有一定的Energon。如果没有，你也可以自行搭建一个[私有网络]()以供测试。
+1.你既可以把Wasm合约发布到[测试网络]([Chinese-Simplified]-快速指南#%e8%bf%9e%e6%8e%a5%e5%88%b0%e8%b4%9d%e8%8e%b1%e4%b8%96%e7%95%8c%e6%b5%8b%e8%af%95%e7%bd%91%e7%bb%9c)，也可以把合约发布到我们的PlatON主网(暂未开放)，单前提是你已经在网络中拥有了账号，并持有一定的Energon。如果没有，你也可以自行搭建一个[私有网络]([Chinese-Simplified]-私有网络)以供测试。
 
 2.连接到PlatON节点，连接到节点的操作请[查看这里]([Chinese-Simplified]-快速指南#%e8%bf%9e%e6%8e%a5%e5%88%b0%e7%bd%91%e7%bb%9c)。
 
