@@ -15,17 +15,17 @@
 
 ### platon 
 
-* [Platon Command Line Options Introduction](./command-line-options.md)
+* [Platon Command Line Options Introduction](_command-line-options.md)
 	- Introducing the program `platon` instructions
 
 ### ctool
 
-* [ctool instructions for use](./command_line_ctool_description.md)
+* [ctool instructions for use](_ctool_usage.md)
 	- Easy tools for contract deploy, transaction delivery and call functions.
 
 ### console
 
-* [console command line tool](./javascript-console.md)
+* [console command line tool](_javascript-console.md)
 	- A javascript runtime environment (JSRE) that can be used in either interactive (console) or non-interactive (script) mode.
 
 ### Other projects, tools, etc.
