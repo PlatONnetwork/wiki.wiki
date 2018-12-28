@@ -2,7 +2,7 @@
 
 ## PlatON MPC 简介
 
-[PlatON](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E5%BF%AB%E9%80%9F%E6%8C%87%E5%8D%97) 平台作为下一代`Trustless`安全数据计算架构，为实现私密计算提供了基础设施。PlatON公链网络和外部计算网络组合成一个数据为中心的复合网络，为用户提供安全计算服务，实现数据的价值的流动。这个`PlatON`这个平台上，`MPC` 计算虚拟机（`MPC VM` ）作为 `PlatON` 计算架构中关键组件，提供了`MPC`计算任务的动态执行环境。
+[PlatON](%5bChinese-Simplified%5d+%e5%bf%ab%e9%80%9f%e6%8c%87%e5%8d%97) 平台作为下一代`Trustless`安全数据计算架构，为实现私密计算提供了基础设施。PlatON公链网络和外部计算网络组合成一个数据为中心的复合网络，为用户提供安全计算服务，实现数据的价值的流动。这个`PlatON`这个平台上，`MPC` 计算虚拟机（`MPC VM` ）作为 `PlatON` 计算架构中关键组件，提供了`MPC`计算任务的动态执行环境。
 
 ## 架构图
 
