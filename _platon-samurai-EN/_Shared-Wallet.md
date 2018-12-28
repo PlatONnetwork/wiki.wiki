@@ -46,7 +46,7 @@ An existing shared wallet can be added by user into their [shared wallets], the 
 
 ![Image text](./_platon-samurai-EN/image/Send_confirm_Swallet.png)
 
-3.Input the 1. owner’s [Wallet Password] of shared wallet, click [Submit] to create the transaction, and the progress of the transaction is displayed on the page of shared wallet details, as shown below:
+3.Input the owner’s [Wallet Password] of shared wallet, click [Submit] to create the transaction, and the progress of the transaction is displayed on the page of shared wallet details, as shown below:
 
 ![Image text](./_platon-samurai-EN/image/Transaction_to_be_confirmed_Swallet.png)
 
