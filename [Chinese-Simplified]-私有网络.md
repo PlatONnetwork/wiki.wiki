@@ -84,7 +84,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
   "nonce": "0x0",
   "timestamp": "0x5c074288",
   "extraData": "0x00",
-  "gasLimit": "0x7fffffffffffff",
+  "gasLimit": "0x3150000000",
   "difficulty": "0x40000",
   "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
   "coinbase": "0x0000000000000000000000000000000000000000",
