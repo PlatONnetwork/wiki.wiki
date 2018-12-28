@@ -12,9 +12,9 @@
 - [Samurai Wallet](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Samurai-Wallet)
 
 **Development**
-- Wasm Contract
+- [Wasm Contract](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]-Wasm合约开发指南)
 - Verifiable Contract
-- [Privacy Contract](https://github.com/PlatONnetwork/wiki/wiki/[English]%20PlatON-Privacy-Contract-Guide)
+- [Privacy Contract](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]-隐私合约开发指南)
 
 **Interact with PlatON**
 - [Javascript SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20JS%20SDK)
