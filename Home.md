@@ -12,9 +12,9 @@ For getting started guides, see here
 
 * [Step-by-Step Guide: Getting Started with PlatON]([English]getting-started)
 * [Step-by-Step Guide: Getting Started with PlatON Wallet]([English]Samurai-Wallet)
-* [Create a Wasm Contract in PlatON]
+* [Create a Wasm Contract in PlatON]([Chinese-Simplified]-Wasm合约开发指南)
 * [Create a Verifiable Contract in PlatON]
-* [Create a Privacy Contract in PlatON]([English]PlatON-Privacy-Contract-Guide)
+* [Create a Privacy Contract in PlatON]([Chinese-Simplified]-隐私合约开发指南)
 * [How to create a private PlatON network Comments Feed]([English]private-networks)
 
 ## Downloads
