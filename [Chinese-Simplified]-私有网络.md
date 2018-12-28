@@ -294,7 +294,7 @@ export LD_LIBRARY_PATH=$PATH:/home/XXXX/platon-node/mpclib
 - Windows命令行：
 ```
 D:\platon-node> mkdir .\data0\platon
-D:\platon-node> echo 1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36 > .\data0\platon\nodekey
+D:\platon-node> echo 1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36> .\data0\platon\nodekey
 D:\platon-node> type .\data0\platon\nodekey
 
 D:\platon-node> mkdir .\data1\platon
