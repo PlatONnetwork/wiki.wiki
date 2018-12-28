@@ -50,8 +50,6 @@ $ ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--fun
 ```
 
 - `url` PlatON开放的`JSON-RPC`地址信息； 
-- `gas` 本次交易所付出的能量数；
-- `gasPrice` 本次交易付出的能量单位值；
 - `from` 交易发送者的地址，注意，需要节点保证了该账户已进行了解锁动作；
 
 **发布合约**
