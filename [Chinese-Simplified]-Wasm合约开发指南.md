@@ -1,16 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**内容列表**
-
-- [Wasm合约概述](#wasm%E5%90%88%E7%BA%A6%E6%A6%82%E8%BF%B0)
-  - [Wasm合约简述](#wasm%E5%90%88%E7%BA%A6%E7%AE%80%E8%BF%B0)
-  - [PlatON 虚拟机](#platon-%E8%99%9A%E6%8B%9F%E6%9C%BA)
-- [开发环境配置](#%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE)
-- [快速开始](#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
-- [常见问题](#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ## Wasm合约概述
 
 ### Wasm合约简述
