@@ -24,7 +24,7 @@ Samurai目前仅适用于Windows 下载请点击[这里](https://github.com/Plat
 
 ### Windows安装
 
-Windows安装程序下载后解压。双击安装程序并按照说明进行操作。安装程序会在桌面上添加Samurai的快捷方式。
+Windows安装程序下载后，双击安装程序并按照说明进行操作。安装程序会在桌面上添加Samurai的快捷方式。
 
 ## 如何使用Samurai
 
