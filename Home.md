@@ -21,8 +21,7 @@ For getting started guides, see here
 PlatON Clients and Tools include:
 - [Go PlatON](https://github.com//PlatONnetwork/PlatON-Go), fully working, Golang implementation of the PlatON protocol
 - [Java PlatON](https://github.com//PlatONnetwork/PlatON-Java), Java implementation of the PlatON protocol
-- [Wasm Contract Compiler], the Compiler for wasm contract based on secure multi-party computation
-- [llvm-jit], the wrapper around the LLVM JIT
+- [PrivacyContract Compiler](https://github.com/PlatONnetwork/privacy-contract-compiler), the Compiler for Privacy contract based on secure multi-party computation
 - [pWASM](https://github.com/PlatONnetwork/pWASM), PlatON flavored WebAssembly
 - [pWASM-compiler](https://github.com/PlatONnetwork/pWASM-compiler), the compiler for PWasm
 - [pWASM-abigen](https://github.com/PlatONnetwork/pWASM-abigen), ABI code and data generator for pWASM VM
