@@ -17,7 +17,7 @@
 - [Privacy Contract](https://github.com/PlatONnetwork/wiki/wiki/[English]%20PlatON-Privacy-Contract-Guide)
 
 **Interact with PlatON**
-- Javascript SDK
+- [Javascript SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20JS%20SDK)
 - [Java SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Java%20SDK)
 - Python SDK
 - Android SDK
