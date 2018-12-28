@@ -8,7 +8,7 @@ PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装�
 ## 连接到网络
 
 ### 连接到贝莱世界测试网络
-贝莱世界测试网络将在2018年12月底上线，敬请期待。
+贝莱世界测试网络先已开放。想要链接到测试网络，请下载 [Samurai 钱包](https://github.com/PlatONnetwork/Samurai/releases)客户端，并移步[这里]([Chinese-Simplified]-Samurai-钱包)根据提示安装后连接。
 
 ### 搭建私有网络
 如果限制于网络条件不能连接到外部网络，或者希望在本地测试验证PlatON，可[搭建私有网络]([Chinese-Simplified]%20私有网络)。
