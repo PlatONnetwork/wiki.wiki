@@ -9,7 +9,8 @@ We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\pl
 ## Connecting to the network
 
 ### Connect to the Baleyworld testnet
-The Baleyworld testnet will be available at the end of December 2018, so stay tuned.
+
+The Baleyworld TestNet is now open. To conduct a test, please download the [Samurai Wallet](https://github.com/PlatONnetwork/Samurai/releases) client and follow the [instructions here]([English]-Samurai-Wallet) to install and connect to TestNet.
 
 ### Building a private network
 If you are unable to connect to external networks, or if you want to test Platon locally, see [Creating private networks]([English]private-networks).
