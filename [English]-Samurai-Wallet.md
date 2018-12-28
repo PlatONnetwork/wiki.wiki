@@ -20,7 +20,7 @@ In the future, Samurai will provide more rich functions for different users, and
 
 - Contracts debug test and deployment
 
-- Application for Validator candidate node with staking
+- Application for Validator candidate node with staking (To be released)
 
 - Participating in Validator node voting (To be released)
 
