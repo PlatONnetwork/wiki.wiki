@@ -233,7 +233,7 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 ```JSON
 {
   "url":"http://127.0.0.1:8545",
-  "gas": "0x9788888",
+  "gas": "0xfffffffffff",
   "gasPrice": "0x50de00",
   "from":"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219"
 } 
