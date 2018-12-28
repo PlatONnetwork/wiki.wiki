@@ -1,5 +1,3 @@
-[![Documentation chat](https://img.shields.io/badge/gitter-Docs%20chat-4AB495.svg)](#)
-
 ## 配置Wasm合约开发环境
 
 ### 第三方工具包安装
