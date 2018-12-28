@@ -30,7 +30,8 @@
 
 ## 基本流程
 
-if you can not see a graph, [click here](./privacy-contract/images/platon-vm-structure.png).
+[点击这里](./privacy-contract/images/platon-vm-structure.png)查看图片
+
 ```dot
 digraph a{
     label="PlatON vm structure"
@@ -60,7 +61,7 @@ digraph a{
 }
 ```
 
-if you can not see a graph, [click here](./privacy-contract/images/mpc-vm-node-structure.png).
+[点击这里](./privacy-contract/images/mpc-vm-node-structure.png)查看图片。
 ```dot
 digraph a{
     label="mpc vm node structure"
