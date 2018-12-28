@@ -8,7 +8,7 @@
 - [FAQs](https://github.com/PlatONnetwork/wiki/wiki/[English]%20FAQs)
 
 **User Interfaces**
-- Command line interface
+- [Command line interface](https://github.com/PlatONnetwork/wiki/wiki/Command-line-interface)
 - [Samurai Wallet](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Samurai-Wallet)
 
 **Development**
