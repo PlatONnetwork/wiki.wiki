@@ -24,8 +24,6 @@ In the future, Samurai will provide more rich functions for different users, and
 
 - Participating in Validator node voting (To be released)
 
-Attention please, Samurai is still in the beta and there may be some issues. This manual will help you solve some common problems, please feel free to submit the relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues), and welcome to join our technical community!
-
 Btw, Current Samurai is a beta release. This manual intents to help you solving common issue, please feel free to submit any relevant questions at [issues](https://github.com/PlatONnetwork/wiki/issues),  and welcome to join our technical community!
 
 
