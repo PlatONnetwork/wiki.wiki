@@ -1,23 +1,5 @@
 [![Documentation chat](https://img.shields.io/badge/gitter-Docs%20chat-4AB495.svg)](#)
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**内容列表**
-
-- [配置Wasm合约开发环境](#%E9%85%8D%E7%BD%AEwasm%E5%90%88%E7%BA%A6%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83)
-  - [第三方工具包安装](#%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B7%A5%E5%85%B7%E5%8C%85%E5%AE%89%E8%A3%85)
-  - [pWASM开发工具包安装](#pwasm%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E5%8C%85%E5%AE%89%E8%A3%85)
-- [编写第一个Wasm合约](#%E7%BC%96%E5%86%99%E7%AC%AC%E4%B8%80%E4%B8%AAwasm%E5%90%88%E7%BA%A6)
-  - [创建Wasm合约工程](#%E5%88%9B%E5%BB%BAwasm%E5%90%88%E7%BA%A6%E5%B7%A5%E7%A8%8B)
-  - [合约代码示例](#%E5%90%88%E7%BA%A6%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B)
-  - [编译合约](#%E7%BC%96%E8%AF%91%E5%90%88%E7%BA%A6)
-- [合约发布及测试](#%E5%90%88%E7%BA%A6%E5%8F%91%E5%B8%83%E5%8F%8A%E6%B5%8B%E8%AF%95)
-  - [合约发布测试工具](#%E5%90%88%E7%BA%A6%E5%8F%91%E5%B8%83%E6%B5%8B%E8%AF%95%E5%B7%A5%E5%85%B7)
-  - [发布合约](#%E5%8F%91%E5%B8%83%E5%90%88%E7%BA%A6)
-  - [测试合约](#%E6%B5%8B%E8%AF%95%E5%90%88%E7%BA%A6)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ## 配置Wasm合约开发环境
 
 ### 第三方工具包安装
