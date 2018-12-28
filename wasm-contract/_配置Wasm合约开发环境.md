@@ -49,7 +49,9 @@ pWASM开发工具包为一个压缩包`pWASM.gz`，下载完成后解压到工�
 ### 创建Wasm合约工程
 
 1.编译环境使用了 `cmake` 的规范，构建前请确保本机的 `cmake` 环境已准备就绪。
+
 2.Windows下执行 `git-bash.exe` 文件以打开 `git-bash` 窗口。假设工程根目录 {pWASM} 为Windows对应目录 `D:\pWASM`。
+
 3.使用脚本 `{pWASM}/script/autoproject.bat` 可以快速构建工程目录。命令如下：
 
 ```shell
