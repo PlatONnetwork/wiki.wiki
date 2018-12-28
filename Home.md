@@ -23,9 +23,9 @@ PlatON Clients and Tools include:
 - [Java PlatON](https://github.com//PlatONnetwork/PlatON-Java), Java implementation of the PlatON protocol
 - [Wasm Contract Compiler], the Compiler for wasm contract based on secure multi-party computation
 - [llvm-jit], the wrapper around the LLVM JIT
-- [pWASM], PlatON flavored WebAssembly
-- [pWASM-compiler], the compiler for PWasm
-- [pWASM-abigen], ABI code and data generator for pWASM VM
+- [pWASM](https://github.com/PlatONnetwork/pWASM), PlatON flavored WebAssembly
+- [pWASM-compiler](https://github.com/PlatONnetwork/pWASM-compiler), the compiler for PWasm
+- [pWASM-abigen](https://github.com/PlatONnetwork/pWASM-abigen), ABI code and data generator for pWASM VM
 - [Samurai](https://github.com/PlatONnetwork/Samurai), the Electron host for PlatON Wallet app
 - [ATON iOS], PlatON Wallet app for iOS device
 - [ATON Andriod], PlatON Wallet app for Andriod device
