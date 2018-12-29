@@ -125,26 +125,31 @@ namespace mpc {
 ```cpp
 return_type function_name(declare_type in1, declare_type in2, ...) 
 ```
+
 **含义**：
+
 ```
 return_type:   返回类型
 declare_type: C++基本类型或Google Protobuf定义的类型
 in1: Alice的输入
 in2: Bob的输入
 ```
+
 **注意**：
 1. 隐私计算函数声明的输入参数类型和返回类型要求:
    - 基本类型: char, unsigned, int, short, long, char, float, double等 ;
    - 字符串： std::string ;
    - 用户自定义类型： Google Protocol Buffer定义的消息类型;
+
 2. 隐私计算函数类型编码：
    - 返回值全部使用Google Protocol Buffer编码，包括基本类型，string，用户自定义类型
    - 输入参数全部使用使用Google Protocol Buffer编码，，包括基本类型，string，用户自定义类型 （使用java sdk外部可直接使用基本类型，无需显示打包为proto类型）
 
 ## 函数实例
-下面定义一个隐私计算函数实例，并使用用户自定义类型作为参数。
 
-1. 定义用户自定类型Foo（使用Google Protobuf定义）
+下面定义一个隐私计算函数实例，并使用用户自定义类型（使用Google Protobuf规则声明）作为参数。
+
+1. 定义用户自定类型Foo
 
 ```protobuf
 message Foo {
@@ -154,38 +159,49 @@ message Foo {
 };
 ```
 
-2. 定义函数
+2. 定义一个实现取绝对值运算的函数，其参数如下：
 
-这里定义函数实现进行了取绝对值运算，Alice和Bob的输入值在隐私运算过程都不会泄露，最终获得计算更新后的Foo对象。
+```cpp
+/**
+* @param const Foo& in1  携带Alice对象信息的Foo类型in1
+* @param int32_t in2     Bob输入的计算值
+* @param const std::string&  附加计算信息字符串  
+*/
+```
 
-**代码如下：**
+Alice和Bob的输入值在隐私运算过程都不会泄露，最终获得计算后的Foo对象。
+
+**完整代码如下：**
 
 ```cpp
 /** 
-* 对Alice输入的Foo对象item1，item2字段分别和Bob输入值进行绝对值运算，计算结果返回计算后的Foo对象
+* @brief 对Alice输入的Foo对象item1，item2字段分别和Bob输入值进行绝对值运算
+* @param const Foo& in1      携带Alice对象信息的Foo类型in1
+* @param int32_t in2         Bob输入的计算值
+* @param const std::string&  附加计算信息字符串  
+* @return 返回计算后的Foo结果对象
 */
 Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
 {
-    Foo foo = in1;
-    platon::mpc::Integer item1(in1.item1(), ALICE);//Alice输入item1
-    platon::mpc::Integer item2(in1.item2(), ALICE);//Alice输入item2
-    platon::mpc::Integer v2(in2, BOB);//Bob输入
-    platon::mpc::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
-    platon::mpc::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
-    foo.set_item1(ret1.reveal_int());//更新item1
-    foo.set_item2(ret2.reveal_int());//更新item2
-    foo.set_info(extra);
+Foo foo = in1;
+platon::mpc::Integer item1(in1.item1(), ALICE);//Alice输入item1
+platon::mpc::Integer item2(in1.item2(), ALICE);//Alice输入item2
+platon::mpc::Integer v2(in2, BOB);//Bob输入
+platon::mpc::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
+platon::mpc::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
+foo.set_item1(ret1.reveal_int());//更新item1
+foo.set_item2(ret2.reveal_int());//更新item2
+foo.set_info(extra);
 
-    return foo;
+return foo;
 }
 ```
 
 3. 调用隐私运算实例
 
-例如，Alice和Bob分别输入：{1000, 100}， 900进行 `foo_abs`  隐私计算
+> 调用过程以Alice和Bob分别输入：{1000, 100}， 900进行 `foo_abs`  隐私计算为例：
 
-Alice调用隐私运算代码如下：
-
+***Alice*** 调用隐私运算代码如下：
 ```cpp
 // 外部构建Alice对象
 Foo alice;
@@ -196,24 +212,33 @@ int in2 = 0;  //Bob输入对本地无意义
 Foo result = foo_abs(alice, in2, "abs");  //参数1的值只有Alice知道；参数2对于Alice无意义，依赖隐私计算对端的Bob
 ```
 
-Bob调用隐私运算如下：
-
+***Bob*** 调用隐私运算如下：
 ```cpp
-//Alice输入参数对本地Bob无意义
-Foo alice;  // 不用赋值
+//Alice输入参数对本地Bob无意义，所以不用赋值
+Foo alice;
 
 int in2 = 900;  //外部构建Bob输入
-Foo result = foo_abs(alice, in2, "abs");  //参数1的值只有Bob知道，参数1对于Bob无意义，依赖隐私计算对端的Alice， 
+Foo result = foo_abs(alice, in2, "abs");  //参数2的值只有Bob知道；参数1对于Bob无意义，依赖隐私计算对端的Alice， 
 ```
-可以发现Alice和Bob调用同样的代码：**Foo result = foo_abs(alice, in2, "abs")**， 仅仅输入不一样，并且都只使用自己的输入参与两方计算，另外一个无关输入可以任意（这里默认为0）。
+
+**可以发现**Alice和Bob调用同样的代码：**Foo result = foo_abs(alice, in2, "abs")**， 仅仅输入不一样，并且都只使用自己的输入参与两方计算，另外一个无关输入可以任意（这里默认为0），即可得到相同的结果。
 
 
 ## 隐私计算定制流程
 
-编写一个带自定义输入的隐私合约实例。并详细介绍隐私算法的编写、编译，隐私计算数据接入程序、隐私合约的发布、隐私计算的任务发起以及查询计算结果等。
+接下来讲逐步介绍如何编写一个带自定义输入的隐私合约实例。具体内容将包括：
+- 隐私合约编写环境搭建
+- 隐私计算编写和编译
+- 隐私计算数据接入程序
+- 隐私合约的发布
+- 隐私计算的任务发起
+- 查询计算结果。
 
-### 隐私算法编写
-隐私算法定义包含两部分：输入类型定义和算法实现。输入类型使用内置类型和自定义类型（均为GoogleProtobuf编码）；算法实现：自己定义实现的隐私计算函数，使用隐私计算对象作为MPC计算承载体。
+### 隐私计算编写和编译
+
+隐私计算定义包含两部分：(1) 输入类型定义 (2) 算法实现。
+输入类型使用内置类型和自定义类型（均为GoogleProtobuf编码）
+算法实现：自己定义实现的隐私计算函数，使用隐私计算对象作为MPC计算承载体。
 
 - **protobuf定义**：
 
