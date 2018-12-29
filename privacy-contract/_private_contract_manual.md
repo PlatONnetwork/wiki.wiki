@@ -184,17 +184,17 @@ Alice和Bob的输入值在隐私运算过程都不会泄露，最终获得计算
 */
 Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
 {
-Foo foo = in1;
-platon::mpc::Integer item1(in1.item1(), ALICE);//Alice输入item1
-platon::mpc::Integer item2(in1.item2(), ALICE);//Alice输入item2
-platon::mpc::Integer v2(in2, BOB);//Bob输入
-platon::mpc::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
-platon::mpc::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
-foo.set_item1(ret1.reveal_int());//更新item1
-foo.set_item2(ret2.reveal_int());//更新item2
-foo.set_info(extra);
+    Foo foo = in1;
+    platon::mpc::Integer item1(in1.item1(), ALICE);//Alice输入item1
+    platon::mpc::Integer item2(in1.item2(), ALICE);//Alice输入item2
+    platon::mpc::Integer v2(in2, BOB);//Bob输入
+    platon::mpc::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
+    platon::mpc::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
+    foo.set_item1(ret1.reveal_int());//更新item1
+    foo.set_item2(ret2.reveal_int());//更新item2
+    foo.set_info(extra);
 
-return foo;
+    return foo;
 }
 ```
 
