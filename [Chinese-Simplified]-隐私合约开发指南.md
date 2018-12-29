@@ -1,4 +1,4 @@
-# PlatON Secure Multi-Party Computation 
+# PlatON 安全多方计算
 
 ## PlatON MPC 简介
 
