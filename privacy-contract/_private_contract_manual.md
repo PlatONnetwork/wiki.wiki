@@ -23,7 +23,7 @@
 
 ## 隐私计算基础类型
 
-隐私合约支持8位、16位、32位、64位整型以及其他任意长度的整型计算，统一使用**隐私计算**运算类型（**platon::mpc::Integer**）来表示隐私数据，借助MPC计算协议进行多方安全计算。
+隐私合约支持8位、16位、32位、64位整型以及其他任意长度的整型计算，统一使用隐私计算运算类型—— **platon::mpc::Integer** ——来表示隐私数据，借助MPC计算协议进行多方安全计算。
 计算双方的角色要分别为Alice、Bob，支持的隐私计算的算术符包括单不限于：**加(+)，减(-)，乘(\*)，除(/)，按位与(&)，按位或(|)，异或运算(^)，取模(%)，移位** 等。
 
 下面以32位整型的隐私加法运算为例：
@@ -46,10 +46,10 @@ platon::mpc::Integer result = v1 + v2; //进行隐私加法运算
 ```cpp
 int plain_result = result.reveal_int();//Alice和Bob都获得计算结果579
 ```
-***注意*** : 
+**注意:** 
 
 1. 隐私计算运算类型变量运算要求Alice和Bob在同类型、同长度的条件下进行，否则计算报错。
-​
+
 2. 隐私计算运算类型变量运算要求计算双方，一个为Alice角色，另一个为Bob角色，否则计算无法进行。
 
 
@@ -118,7 +118,7 @@ namespace mpc {
 
 **隐私计算函数定义**：
 
-  能够参与隐私计算的函数，输入参数为2个以上，参数1对应为Alice，参数2对应为Bob，其他参数为附加参数。
+能够参与隐私计算的函数，输入参数为2个以上，参数1对应为Alice，参数2对应为Bob，其他参数为附加参数。
 
 **函数定义原型**：
 
@@ -134,32 +134,32 @@ in2: Bob的输入
 ```
 **注意**：
 1. 隐私计算函数声明的输入参数类型和返回类型要求:
-	- 基本类型: char, unsigned, int, short, long, char, float, double等 ;
-	- 字符串： std::string ;
-	- 用户自定义类型： Google Protocol Buffer定义的消息类型;
+   - 基本类型: char, unsigned, int, short, long, char, float, double等 ;
+   - 字符串： std::string ;
+   - 用户自定义类型： Google Protocol Buffer定义的消息类型;
 2. 隐私计算函数类型编码：
-	- 返回值全部使用Google Protocol Buffer编码，包括基本类型，string，用户自定义类型
-	- 输入参数全部使用使用Google Protocol Buffer编码，，包括基本类型，string，用户自定义类型 （使用java sdk外部可直接使用基本类型，无需显示打包为proto类型）
-	
+   - 返回值全部使用Google Protocol Buffer编码，包括基本类型，string，用户自定义类型
+   - 输入参数全部使用使用Google Protocol Buffer编码，，包括基本类型，string，用户自定义类型 （使用java sdk外部可直接使用基本类型，无需显示打包为proto类型）
+
 ## 函数实例
 下面定义一个隐私计算函数实例，并使用用户自定义类型作为参数。
 
 1. 定义用户自定类型Foo（使用Google Protobuf定义）
 
 ```protobuf
-
-    message Foo {
-        int32 item1;
-        int32 item2;
-        string info;
-    };
+message Foo {
+    int32 item1;
+    int32 item2;
+    string info;
+};
 ```
 
 2. 定义函数
 
-	这里定义函数实现进行了取绝对值运算，Alice和Bob的输入值在隐私运算过程都不会泄露，最终获得计算更新后的Foo对象。
+这里定义函数实现进行了取绝对值运算，Alice和Bob的输入值在隐私运算过程都不会泄露，最终获得计算更新后的Foo对象。
 
-	代码如下：
+**代码如下：**
+
 ```cpp
 /** 
 * 对Alice输入的Foo对象item1，item2字段分别和Bob输入值进行绝对值运算，计算结果返回计算后的Foo对象
@@ -181,34 +181,36 @@ Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
 ```
 
 3. 调用隐私运算实例
-例如，Alice和Bob分别输入：{1000, 100}， 900进行foo_abs 隐私计算
+
+例如，Alice和Bob分别输入：{1000, 100}， 900进行 `foo_abs`  隐私计算
 
 Alice调用隐私运算代码如下：
+
 ```cpp
- /** 
- 外部构建Alice对象
- alice.set_item1(1000);
- alice.set_item2(100);
- */
- Foo alice;
- int in2 = 0;//Bob输入对本地无意义
- Foo result = foo_abs(alice, in2, "abs");//参数1的值只有Alice知道，参数2对于Alice无意义，依赖隐私计算对端的Bob
+// 外部构建Alice对象
+Foo alice;
+alice.set_item1(1000);
+alice.set_item2(100);
+
+int in2 = 0;  //Bob输入对本地无意义
+Foo result = foo_abs(alice, in2, "abs");  //参数1的值只有Alice知道；参数2对于Alice无意义，依赖隐私计算对端的Bob
 ```
 
 Bob调用隐私运算如下：
-```cpp
 
+```cpp
 //Alice输入参数对本地Bob无意义
-Foo alice;
-int in2 = 900;//外部构建Bob输入
-Foo result = foo_abs(alice, in2, "abs");//参数1的值只有Bob知道，参数1对于Bob无意义，依赖隐私计算对端的Alice， 
+Foo alice;  // 不用赋值
+
+int in2 = 900;  //外部构建Bob输入
+Foo result = foo_abs(alice, in2, "abs");  //参数1的值只有Bob知道，参数1对于Bob无意义，依赖隐私计算对端的Alice， 
 ```
-可以发现Alice和Bob调用同样的代码：``Foo result = foo_abs(alice, in2)``， 仅仅输入不一样，并且都只使用自己的输入参与两方计算，另外一个无关输入可以任意（这里默认为0）。
+可以发现Alice和Bob调用同样的代码：**Foo result = foo_abs(alice, in2, "abs")**， 仅仅输入不一样，并且都只使用自己的输入参与两方计算，另外一个无关输入可以任意（这里默认为0）。
 
 
 ## 隐私计算定制流程
 
-编写一个带自定义输入的隐私合约实例，并详细介绍隐私算法的编写、编译，隐私计算数据接入程序、隐私合约的发布、隐私计算的任务发起以及查询计算结果等。
+编写一个带自定义输入的隐私合约实例。并详细介绍隐私算法的编写、编译，隐私计算数据接入程序、隐私合约的发布、隐私计算的任务发起以及查询计算结果等。
 
 ### 隐私算法编写
 隐私算法定义包含两部分：输入类型定义和算法实现。输入类型使用内置类型和自定义类型（均为GoogleProtobuf编码）；算法实现：自己定义实现的隐私计算函数，使用隐私计算对象作为MPC计算承载体。
