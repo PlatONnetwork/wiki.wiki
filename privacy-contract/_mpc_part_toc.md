@@ -11,7 +11,7 @@
 
 ### 如何生成
 
-`PlatON`整个工具链中提供了编译工具`plang` [PLANG工具使用手册](_plang_usage)，可根据编写的算法、合约模板及相关信息编译产生一个标准的 `Private Contract` 。 
+`PlatON`整个工具链中提供了编译工具[plang](_plang_usage)，可根据编写的算法、合约模板及相关信息编译产生一个标准的 `Private Contract` 。 
 
 ### 合约模板
 
