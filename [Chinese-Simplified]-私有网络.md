@@ -2,7 +2,7 @@
 
 设置前确保已经按照[PlatON安装指南]([Chinese-Simplified]%20安装指南)安装好PlatON。
 
-本文假设Ubuntu环境下工作目录为 `~/platon-node` ，Windows环境下工作目录为 `D:\platon-node`，请确保将***PlatON安装指南***中生成的`platon`程序已经拷贝到工作目录。注意后续均在工作目录下进行。
+本文假设Ubuntu环境下工作目录为 `~/platon-node` ，Windows环境下工作目录为 `D:\platon-node`，请确保将 ***PlatON安装指南*** 中生成的`platon`程序已经拷贝到工作目录。注意后续均在工作目录下进行。
 
 ## 单节点环境
 
