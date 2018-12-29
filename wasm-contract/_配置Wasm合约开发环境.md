@@ -54,6 +54,21 @@ pWASM开发工具包为一个压缩包`pWASM.gz`，下载完成后解压到工�
 
 3.使用脚本 `{pWASM}/script/autoproject.bat` 可以快速构建工程目录。命令如下：
 
+执行该脚本前有几点需要注意：
+
+* 首次执行时确保工作目录下不存在`build`目录，如果存在请删除。
+* 非首次执行或之前执行过程中存在意外中断，请删除`build`目录。
+* 脚本执行可通过参数实现对于希望重新构建而不生成新合约的场景。
+
+**执行脚本，重新构建，不生成新合约**
+
+```shell
+$ cd {pWASM}
+$ ./script/autoproject.bat . 
+```
+
+**执行脚本，生成新合约并构建**
+
 ```shell
 $ cd {pWASM}
 $ ./script/autoproject.bat . firstdemo 
