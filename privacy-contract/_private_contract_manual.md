@@ -46,6 +46,7 @@ platon::mpc::Integer result = v1 + v2; //进行隐私加法运算
 ```cpp
 int plain_result = result.reveal_int();//Alice和Bob都获得计算结果579
 ```
+
 **注意:** 
 
 1. 隐私计算运算类型变量运算要求Alice和Bob在同类型、同长度的条件下进行，否则计算报错。
@@ -55,7 +56,7 @@ int plain_result = result.reveal_int();//Alice和Bob都获得计算结果579
 
 ## 隐私计算对象
 
-当前隐私计算对象仅仅支持整型运算，即**platon::mpc::Integer**，作为隐私计算的实现对象，提供算术运算、绝对值、位运算等隐私安全计算。
+当前PlatON平台仅仅支持整型运算，即**platon::mpc::Integer**，作为隐私计算的实现对象。提供算术运算、绝对值、位运算等隐私安全计算接口。
 
 ### 接口
 
