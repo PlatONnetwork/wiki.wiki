@@ -1,7 +1,7 @@
 # plang编译器使用说明
 
 ## 简述
-plang编译器基于llvm和clang编译器，支持clang/gcc编译器的所有选项，并加入了一些合约选项。另外plang的使用依赖于clang，因此需要使clang和plang处于同一安装目录
+plang编译器基于llvm和clang编译器，支持clang/gcc编译器的所有选项，并加入了一些合约选项。另外plang的使用依赖于clang，因此需要clang和plang处于同一安装目录
 
 ## 用法
 ```bash
