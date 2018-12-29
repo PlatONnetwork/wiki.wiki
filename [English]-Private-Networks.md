@@ -143,7 +143,7 @@ Successfully wrote genesis state
 
 - Windows command line:
 ```
-D:\platon-node> platon.exe --identity "platon" --datadir .\data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin, Personal" --rpc --nodiscover --nodekey ".\data\platon\nodekey"
+D:\platon-node> platon.exe --identity "platon" --datadir .\data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin, personal" --rpc --nodiscover --nodekey ".\data\platon\nodekey"
 ```
 
 - Ubuntu command line:
