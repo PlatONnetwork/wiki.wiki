@@ -216,5 +216,5 @@ C:\Users\PlatON\src\github.com\PlatONnetwork\PlatON-Go> go install -v ./cmd/plat
 6. 将编译生成的`platon.exe`文件拷贝到`D:\platon-node`目录
 
 ```
-C:\Users\PlatON\src\github.com\PlatONnetwork\PlatON-Go> move %GOPATH%\bin\platon.exe D:\platon-node
+C:\Users\PlatON\src\github.com\PlatONnetwork\PlatON-Go> move %GOPATH%\bin\platon.exe D:\platon-node\
 ```
