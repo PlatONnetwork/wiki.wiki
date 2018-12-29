@@ -2,21 +2,21 @@
 
 ## 依赖组件
 
-- Google Protobuf库
+- Google Protobuf 库
 
   编译pb文件为对应编/解码头文件和源文件， 提供pb消息打包和解包能力。
 
-- clang编译器
+- clang 编译器
 
   clang编译器对c++语言编译，隐私合约使用c++编写，需要编译生成IR文件（编译中间文件）或字节码文件提供给`JIT虚拟机`执行。
 
-- plang编译器
+- plang 编译器
 
   plang是PlatON定制的编译器前端，它把隐私合约编译后输出算法IR(或字节码）、wasm智能合约、JAVA代理程序。
 
   plang编译器运行时依赖于clang，它需要与clang安装到同一个目录，一般将plang拷贝到clang所在的目录即可。
 
-- PlatON隐私计算组件库
+- PlatON 隐私计算组件库
 
   提供隐私计算相关的头文件等，已经内置到编译器中。
 
