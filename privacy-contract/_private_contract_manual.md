@@ -58,64 +58,58 @@ int plain_result = result.reveal_int();//Alice和Bob都获得计算结果579
 ### 接口
 
 ```cpp
-
-    namespace platon
+namespace platon {
+namespace mpc {
+    class Integer : public Swappable<Integer>, public Comparable<Integer>
     {
-        namespace mpc
-        {
-        
-        class Integer : 
-        public Swappable<Integer>, 
-        public Comparable<Integer>
-        {
             
         Integer(const int8_t& value, int party = PUBLIC);
-	    Integer(const int16_t& value, int party = PUBLIC);
+        Integer(const int16_t& value, int party = PUBLIC);
 
         Integer(const int32_t& value, int party = PUBLIC);
-		Integer(const int64_t& value, int party = PUBLIC);
+        Integer(const int64_t& value, int party = PUBLIC);
 
-		Integer(unsigned int length, const std::string& value, int party = PUBLIC);
-		Integer(unsigned int length,  const void * b);
+        Integer(unsigned int length, const std::string& value, int party = PUBLIC);
+        Integer(unsigned int length,  const void * b);
 
-		~Integer();
+        ~Integer();
 
-				//Comparable
-		Bit geq(const Integer & rhs) const;
-		Bit equal(const Integer & rhs) const;
+        //Comparable
+        Bit geq(const Integer & rhs) const;
+        Bit equal(const Integer & rhs) const;
 
-		//Swappable
-		Integer select(const Bit & sel, const Integer & rhs) const;
-		Integer operator^(const Integer& rhs) const;
+        //Swappable
+        Integer select(const Bit & sel, const Integer & rhs) const;
+        Integer operator^(const Integer& rhs) const;
 
-		int size() const;
+        int size() const;
 
-		Integer abs() const;
-		Integer& resize(int length, bool signed_extend = true);
-		Integer modExp(Integer p, Integer q);
-		Integer leading_zeros() const;
-		Integer hamming_weight() const;
+        Integer abs() const;
+        Integer& resize(int length, bool signed_extend = true);
+        Integer modExp(Integer p, Integer q);
+        Integer leading_zeros() const;
+        Integer hamming_weight() const;
 
-		Integer operator<<(int shamt)const;
-		Integer operator>>(int shamt)const;
-		Integer operator<<(const Integer& shamt)const;
-		Integer operator>>(const Integer& shamt)const;
+        Integer operator<<(int shamt)const;
+        Integer operator>>(int shamt)const;
+        Integer operator<<(const Integer& shamt)const;
+        Integer operator>>(const Integer& shamt)const;
 
-		Integer operator+(const Integer& rhs)const;
-		Integer operator-(const Integer& rhs)const;
-		Integer operator-()const;
-		Integer operator*(const Integer& rhs)const;
-		Integer operator/(const Integer& rhs)const;
-		Integer operator%(const Integer& rhs)const;
-		Integer operator&(const Integer& rhs)const;
-		Integer operator|(const Integer& rhs)const;
+        Integer operator+(const Integer& rhs)const;
+        Integer operator-(const Integer& rhs)const;
+        Integer operator-()const;
+        Integer operator*(const Integer& rhs)const;
+        Integer operator/(const Integer& rhs)const;
+        Integer operator%(const Integer& rhs)const;
+        Integer operator&(const Integer& rhs)const;
+        Integer operator|(const Integer& rhs)const;
 
-		Bit& operator[](int index);
-		const Bit & operator[](int index) const;
+        Bit& operator[](int index);
+        const Bit & operator[](int index) const;
+    };
+}
+}
 
-        };
-    }
- }
 ```
 
 ## 隐私计算函数定义
