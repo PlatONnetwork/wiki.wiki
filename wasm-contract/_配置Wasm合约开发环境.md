@@ -39,7 +39,7 @@ pWASM开发工具包为一个压缩包`pWASM.gz`，下载完成后解压到工�
 部分文件夹功能概述：
 * `external` 用于存放编译过程中需要的二进制包，主要包含`abi`与`bin`文件的生成工具链
 * `user` 能量合约范例，仅供参考。同时也用于存放脚本自动生成合约模板文件
-* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://pwasmdoc.platon.network/modules.html)
+* `platonlib` PlatON 专供的合约与区块链交互的库。具体参考：[Wasm合约内置库](https://pwasmdoc.platon.network/)
 
 
 ## 编写第一个Wasm合约
