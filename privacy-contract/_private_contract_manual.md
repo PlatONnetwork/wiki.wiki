@@ -141,8 +141,6 @@ in2: Bob的输入
 	- 返回值全部使用Google Protocol Buffer编码，包括基本类型，string，用户自定义类型
 	- 输入参数全部使用使用Google Protocol Buffer编码，，包括基本类型，string，用户自定义类型 （使用java sdk外部可直接使用基本类型，无需显示打包为proto类型）
 	
------------------
-
 ## 函数实例
 下面定义一个隐私计算函数实例，并使用用户自定义类型作为参数。
 
