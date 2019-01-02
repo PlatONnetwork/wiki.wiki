@@ -14,7 +14,7 @@
 **Development**
 - [Wasm Contract](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]-Wasm合约开发指南)
 - Verifiable Contract
-- [Privacy Contract](https://github.com/PlatONnetwork/wiki/wiki/[Chinese-Simplified]-隐私合约开发指南)
+- [Privacy Contract](https://github.com/PlatONnetwork/wiki/wiki/[English]%20PlatON%20Privacy%20Contract%20Guide)
 
 **Interact with PlatON**
 - [Javascript SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20JS%20SDK)
