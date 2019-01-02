@@ -6,7 +6,7 @@ This is the community maintained wiki covering all sorts of information on the h
 
 ## Getting started
 
-To get the basic concepts of PlatON visit [https://www.platon.network](https://www.platon.network/). For another introduction targeted for end users but also for developers and others, see [Introduction]([English]-Introduction). If you want to get a deeper understanding, start by reading the [whitepaper]([English]-White-paper). If you are interested in being a core developer, find a project that interests you, and start contributing to that (maybe pro-bono initially, until maintainers like you and decide to hire you). For PlatON research and protocol architecture, visit [Technologies]. If you are interested in developing smart contracts you can see [wasm contract]([English]-Wasm-Contract-Development-Guide), [privacy contract]([English]-PlatON-Privacy-Contract-Guide).
+To get the basic concepts of PlatON visit [https://www.platon.network](https://www.platon.network/). For another introduction targeted for end users but also for developers and others, see [Introduction]([English]-Introduction). If you want to get a deeper understanding, start by reading the [Whitepaper]([English]-Whitepaper). If you are interested in being a core developer, find a project that interests you, and start contributing to that (maybe pro-bono initially, until maintainers like you and decide to hire you). For PlatON research and protocol architecture, visit [Technologies]. If you are interested in developing smart contracts you can see [wasm contract]([English]-Wasm-Contract-Development-Guide), [privacy contract]([English]-PlatON-Privacy-Contract-Guide).
 
 For getting started guides, see here
 
