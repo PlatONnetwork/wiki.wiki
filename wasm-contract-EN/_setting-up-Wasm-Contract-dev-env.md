@@ -236,7 +236,7 @@ Profile field description:
 ### Deploying contracts
 
 1. You can either deploy the Wasm contracts to the [Test Network]([English]-Getting-Started#Connect-to-the-Baleyworld-testnet) ,
-or to our PlatON main network (not yet open). The only condition is that you already have an account in the network that holds a certain amount of Energon. If not, you can also build a [Private Network]([English]-Private-Network) for testing.
+or to our PlatON main network (not yet open). The only condition is that you already have an account in the network that holds a certain amount of Energon. If not, you can also build a [Private Network]([English]-Private-Networks) for testing.
 
 2. For instructions on how to connect to a PlatON node, see the [Quick Start]([English]-Getting-Started#Connecting-to-the-network) guide.
 
