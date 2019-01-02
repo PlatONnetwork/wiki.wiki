@@ -187,7 +187,7 @@ No compilation database found in /workspace/pWASM/hello or any parent directory
 json-compilation-database: Error while opening JSON database: No such file or directory 
 ```
 
-## <a name="deploy-and-test"></a>Testing and deploying contracts
+## <a name="deploy-and-test"></a>Deploying contracts and Testing
 
 ### Tool for testing and deploying
 
