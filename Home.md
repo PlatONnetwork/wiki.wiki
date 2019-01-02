@@ -31,5 +31,5 @@ PlatON Clients and Tools include:
 
 ## Don't get lost
 
-If you have any questions, check the [FAQs](FAQs).
+If you have any questions, check the [FAQs]([English]-FAQs).
 
