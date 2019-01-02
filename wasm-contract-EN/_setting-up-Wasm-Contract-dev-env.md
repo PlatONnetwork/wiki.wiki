@@ -42,7 +42,7 @@ What are the folders for?
 * `platonlib`: A PlatON library used by contracts to interact with the blockchain. For details please see [Wasm Contract Built-in Library](https://pwasmdoc.platon.network/)
 
 
-## ## <a name="write-contract"></a>Writing your first Wasm contract
+## <a name="write-contract"></a>Writing your first Wasm contract
 
 Below we will show how to create a "Hello World" contract. It demonstrates how to store and query smart contracts on-chain, and to return the result to the caller through events.
 
@@ -187,7 +187,7 @@ No compilation database found in /workspace/pWASM/hello or any parent directory
 json-compilation-database: Error while opening JSON database: No such file or directory 
 ```
 
-## Testing and deploying contracts
+## <a name="deploy-and-test"></a>Testing and deploying contracts
 
 ### Tool for testing and deploying
 
