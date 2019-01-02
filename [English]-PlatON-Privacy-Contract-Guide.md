@@ -10,7 +10,7 @@ The PlatON public chain encapsulates the basic data types for privacy computing 
 
 The current version only provides specifications for privacy contracts of two parties, three-party or more privacy contract guide will be released later.
 
-## <a "name"="developer-guide"></a>Dependent components
+## Dependent components
 
 ### PlatON Privacy Computing Component Library
 
