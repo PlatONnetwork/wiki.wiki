@@ -199,7 +199,7 @@ WARNING: The data being saved is truncated to 1024 characters.
 4. 获取platon源代码
 
 ```
-C:\Users\PlatON> mkdir %GOPATH%\src\github.com\PlatONnetwork\ %GOPATH%\bin
+C:\Users\PlatON> mkdir %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go %GOPATH%\bin
 C:\Users\PlatON> git clone https://github.com/PlatONnetwork/PlatON-Go.git
 C:\Users\PlatON> xcopy /S PlatON-Go %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go
 C:\Users\PlatON> cd %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go
