@@ -1,4 +1,4 @@
-- [Privacy Contract Developer Guide](#Privacy%20Contract%20Developer%20Guide)
+- [Privacy Contract Developer Guide](#developer-guide)
     - [Privacy Contract](#Privacy%20Contract)
     - [Dependent Components](#Dependent%20Components)
     - [Privacy Calculation Basic Type](#Privacy%20Calculation%20Basic%20Data%20Types)
@@ -19,7 +19,7 @@ The PlatON public chain encapsulates the basic data types for privacy computing 
 
 The current version only provides specifications for privacy contracts of two parties, three-party or more privacy contract guide will be released later.
 
-## Dependent components
+## <a "name"="developer-guide"></a>Dependent components
 
 ### PlatON Privacy Computing Component Library
 
