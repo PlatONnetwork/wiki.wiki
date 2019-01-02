@@ -1,12 +1,3 @@
-- [Privacy Contract Developer Guide](#developer-guide)
-    - [Privacy Contract](#Privacy%20Contract)
-    - [Dependent Components](#Dependent%20Components)
-    - [Privacy Calculation Basic Type](#Privacy%20Calculation%20Basic%20Data%20Types)
-    - [Privacy Calculation Object](#Privacy%20Calculation%20Object)
-    - [Privacy Calculation Function Definition](#Privacy%20Calculation%20Function%20Definition)
-    - [Privacy Calculation Customization Process](#Privacy%20Calculation%20Customization%20Process)
-    - [Function instance](#function%20instance)
-
 # Privacy Contract Developer Guide
 
 This document provides specifications for writing privacy contracts, including basic data structures, function definitions, custom algorithms, and instruction of compilation.
