@@ -10,12 +10,12 @@ To get the basic concepts of PlatON visit [https://www.platon.network](https://w
 
 For getting started guides, see here
 
-* [Step-by-Step Guide: Getting Started with PlatON]([English]getting-started)
-* [Step-by-Step Guide: Getting Started with PlatON Wallet]([English]Samurai-Wallet)
+* [Step-by-Step Guide: Getting Started with PlatON]([English]-getting-started)
+* [Step-by-Step Guide: Getting Started with PlatON Wallet]([English]-Samurai-Wallet)
 * [Create a Wasm Contract in PlatON]([English]-Wasm-Contract-Development-Guide)
 * [Create a Verifiable Contract in PlatON]
 * [Create a Privacy Contract in PlatON]([English]-PlatON-Privacy-Contract-Guide)
-* [How to create a private PlatON network Comments Feed]([English]private-networks)
+* [How to create a private PlatON network Comments Feed]([English]-private-networks)
 
 ## Downloads
 PlatON Clients and Tools include:
