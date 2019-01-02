@@ -233,10 +233,10 @@ Profile field description:
 
 ### Deploying contracts
 
-1. You can either deploy the Wasm contracts to the [Test Network]([English]-Quick Start#%e8%bf%9e%e6%8e%a5%e5%88%b0%e8%b4%9d%e8%8e%b1%e4%b8%96%e7%95%8c%e6%b5%8b%e8%af%95%e7%bd%91%e7%bb%9c),
+1. You can either deploy the Wasm contracts to the [Test Network]([English]-Quick Start#Connect to the Baleyworld testnet),
 or to our PlatON main network (not yet open). The only condition is that you already have an account in the network that holds a certain amount of Energon. If not, you can also build a [Private Network]([English]-Private Network) for testing.
 
-2. For instructions on how to connect to a PlatON node, see the [Quick Start]([English]-Quick Start#%e8%bf%9e%e6%8e%a5%e5%88%b0%e7%bd%91%E7%bb%9c) guide.
+2. For instructions on how to connect to a PlatON node, see the [Quick Start]([English]-Quick Start#Connecting to the network) guide.
 
 3. Make sure that the `personal` RPC interface is enabled when the node starts. Unlock an account holding Energon and enter the account password:
 
