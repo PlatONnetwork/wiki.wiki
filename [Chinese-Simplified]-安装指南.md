@@ -63,10 +63,10 @@ go version go1.11.4 linux/amd64
 Ubuntu环境支持以下三种安装方式。
 
 ### 官方二进制下载安装
-Ubuntu版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64)下载。下载后无需安装直接拷贝到`~/platon-node`目录即可使用。
+Ubuntu版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.2.0/platon-linux-amd64)下载。下载后无需安装直接拷贝到`~/platon-node`目录即可使用。
 
 ```
-$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64
+$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.2.0/platon-linux-amd64
 $ mv platon-linux-amd64 ~/platon-node/platon
 ```
 
