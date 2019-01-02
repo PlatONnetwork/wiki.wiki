@@ -49,7 +49,7 @@ MacOS is not supported for the time being
 
 Linux is not supported for the time being
 
-## Common problems
+## How to use Samurai
 
 ### Network
 
