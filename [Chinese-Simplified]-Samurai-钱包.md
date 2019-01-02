@@ -20,7 +20,7 @@ Samurai核心功能如下：
 
 ## 如何下载安装PlatON Samurai客户端
 
-Samurai目前仅适用于Windows 下载请点击[这里](https://github.com/PlatONnetwork/Samurai/releases)。未来Samurai还会支持在MacOS/Linux系统上运行，敬请期待。
+Samurai目前仅适用于Windows 下载请点击[这里](https://download.platon.network/Samurai-windows-amd64.exe)。未来Samurai还会支持在MacOS/Linux系统上运行，敬请期待。
 
 ### Windows安装
 

@@ -85,7 +85,7 @@
 compile "com.platon.client:core:x.x.x"
 ```
 ### Building contract Java wrapper
-1. Download SDK package from url: https://github.com/PlatONnetwork/client-sdk-java/releases
+1. Download SDK package from url: https://download.platon.network/client-sdk.zip
 2. Folder structures after uncompress
 ```
 .

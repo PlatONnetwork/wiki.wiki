@@ -9,7 +9,7 @@ Please note: the following operations are performed in the working directory.
 
 ## Single node environment
 
-1. **Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0).**
+1. **Download the public and private key pair generation tool `ethkey` for the corresponding platform [here](https://download.platon.network/ethkey-windows-amd64.exe).**
 
 - Modify the file name after downloading to `D:\platon-node` through the browser on Windows
 ```
@@ -18,7 +18,7 @@ D:\platon-node> move ethkey-windows-amd64.exe ethkey.exe
 
 - Ubuntu command line
 ```
-$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/ethkey-linux-amd64
+$ wget https://download.platon.network/ethkey-linux-amd64
 $ mv ethkey-linux-amd64 ethkey
 ```
 
@@ -69,7 +69,7 @@ Be sure to note the generated **Address**.
 
 4. **Generate the genesis configuration file.**
 
-Download `platon.json` from [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json) to the working directory. Change `your-node-pubkey` into the previously generated node ID to make the local common nodes participate in the consensus. Change `your-account-address` into the account generated in step 3. The contents of platon.json are as follows:
+Download `platon.json` from [here](https://download.platon.network/platon.json) to the working directory. Change `your-node-pubkey` into the previously generated node ID to make the local common nodes participate in the consensus. Change `your-account-address` into the account generated in step 3. The contents of platon.json are as follows:
 
 ```
 {

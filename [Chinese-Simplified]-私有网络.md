@@ -6,7 +6,7 @@
 
 ## 单节点环境
 
-1.从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/tag/Baleyworld_v0.1.0)下载对应平台的公私钥对生成工具`ethkey`到工作目录
+1.从[这里](https://download.platon.network/ethkey-windows-amd64.exe)下载对应平台的公私钥对生成工具`ethkey`到工作目录
 
 - Windows通过浏览器下载后修改文件名
 ```
@@ -15,7 +15,7 @@ D:\platon-node> move ethkey-windows-amd64.exe ethkey.exe
 
 - Ubuntu命令行
 ```
-$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/ethkey-linux-amd64
+$ wget https://download.platon.network/ethkey-linux-amd64
 $ mv ethkey-linux-amd64 ethkey
 ```
 
@@ -66,7 +66,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 
 4.生成创世块配置文件`platon.json`
 
-从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon.json)下载创世配置文件模板`platon.json`保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的 ***节点ID*** ，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。`platon.json`内容如下：
+从[这里](https://download.platon.network/platon.json)下载创世配置文件模板`platon.json`保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的 ***节点ID*** ，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。`platon.json`内容如下：
 ```
 {
     "config": {
@@ -248,7 +248,7 @@ PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d06
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
 3.若使用 `MPC` 功能还需增加如下步骤。若不需要或者已经配置过，则跳到第4步
-- 从[这里](https://github.com/downloads/)下载 `MPC` 依赖lib，解压缩放在节点服务器上。这里我们放在节点路径下：~/platon-node/mpclib
+- 从[这里](https://download.platon.network/mpclib.tar.gz)下载 `MPC` 依赖lib，解压缩放在节点服务器上。这里我们放在节点路径下：~/platon-node/mpclib
 
 - 使用root用户或者sudo权限打开profile文件
 ```

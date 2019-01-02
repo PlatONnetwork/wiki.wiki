@@ -16,7 +16,7 @@
 
 `ctool`：一个可用于快速进行合约发布、交易发送（合约调用）、查询的简易工具集。
 
-* [window版本](https://download.platon.network/ctool.exe)
+* [window版本](https://download.platon.network/ctool-windows-amd64.exe)
 
 > 暂时仅提供`windows`使用版本，更多版本持续开发中。
 

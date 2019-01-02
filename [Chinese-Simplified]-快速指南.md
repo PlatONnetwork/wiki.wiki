@@ -11,7 +11,7 @@ PlatON支持不同的Linux、Windows、Docker等运行环境，各平台安装�
 
 贝莱世界测试网络现已开放。想要链接到测试网络，可以通过下列方式：
 
-* 请下载 [Samurai 钱包](https://github.com/PlatONnetwork/Samurai/releases)客户端，并移步[这里]([Chinese-Simplified]-Samurai-钱包)根据提示安装后连接。
+* 请下载 [Samurai 钱包](https://download.platon.network/Samurai-windows-amd64.exe)客户端，并移步[这里]([Chinese-Simplified]-Samurai-钱包)根据提示安装后连接。
 * 使用交互式命令行工具 [了解更多](https://github.com/PlatONnetwork/wiki/wiki/_javascript-console)
 
 ### 搭建私有网络
