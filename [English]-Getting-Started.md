@@ -48,7 +48,7 @@ The output is the account address.
 > eth.accounts
 ["0x566c274db7ac6d38da2b075b4ae41f4a5c481d21", "0x3dea985c48e82ce4023263dbb380fc5ce9de95fd"]
 ```
-In this example, `0x566c274db7ac6d38da2b075b4ae41f4a5c481d21` is the coinbase account created when [creating private network]([English]private-networks) and has been pre-allocated in the genesis block.
+In this example, `0x566c274db7ac6d38da2b075b4ae41f4a5c481d21` is the coinbase account created when [creating private network]([English]-private-networks) and has been pre-allocated in the genesis block.
 
 ## unlocking account
 You need to unlock your account before sending a transaction.
