@@ -16,7 +16,7 @@ Yes, PlatON has developed under an open-source LGPL3.0 software license.
 
 ## How can I access an PlatON network?
 
-You can access an PlatON network with your private key. The Baleyworld TestNet will be available at the end of December 2018, and Trantor mainnet will go alive at the end of September 2019. Please note the networks are run by the community independently so please do research by yourself to find the network that you need. Please be mindful of applications requesting your private key - some of them may be scammers wishing to steal your key. Do thorough research before potentially giving out access to your account.
+You can access an PlatON network with your private key. The Baleyworld TestNet is now open, you can download the Samurai Wallet client and connect to TestNet. Please note the networks are run by the community independently so please do research by yourself to find the network that you need. Please be mindful of applications requesting your private key - some of them may be scammers wishing to steal your key. Do thorough research before potentially giving out access to your account.
 
 ## Can I launch a blockchain myself using the PlatON software?
 
