@@ -201,7 +201,7 @@ WARNING: The data being saved is truncated to 1024 characters.
 ```
 C:\Users\PlatON> mkdir %GOPATH%\src\github.com\PlatONnetwork\ %GOPATH%\bin
 C:\Users\PlatON> git clone https://github.com/PlatONnetwork/PlatON-Go.git
-C:\Users\PlatON> move PlatON-Go %GOPATH%\src\github.com\PlatONnetwork
+C:\Users\PlatON> xcopy /S PlatON-Go %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go
 C:\Users\PlatON> cd %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go
 ```
 
