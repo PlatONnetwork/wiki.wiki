@@ -117,7 +117,7 @@ namespace demo {
         public:
             void invokeNotify(const char *msg)
             { 
-                / / Set states variable
+                // Set states variable
                 platon::setState("NAME_KEY", std::string(msg));
                 // log output
                 platon::println("into invokeNotify...");
@@ -199,6 +199,7 @@ The PlatON platform provides a contract test tool called `ctool`:
 **ctool usage**:
 
 ```bash
+$ mv ctool-windows-amd64.exe ctool.exe
 $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--func funcInfo] --abi <abi_path> --code <wasm_path> [--config <config_path >]
 ```
 
