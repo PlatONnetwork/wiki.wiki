@@ -2,9 +2,9 @@
 > Quickstart: Installing and running PlatON nodes
 
 ## Installing PlatON
-PlatON supports various Linux flavors as well as Windows and Docker. For each platform installation instructions, please refer to [Installation Instructions]([English]installation-instructions).
+PlatON supports various Linux flavors as well as Windows and Docker. For each platform installation instructions, please refer to [Installation Instructions]([English]-installation-instructions).
 
-We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\platon-node` on Windows. Please ensure that the `platon` program generated in [Installation Instructions]([English]Installation-Instructions) is copied to the working directory. Note that the following operations are performed in the working directory.
+We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\platon-node` on Windows. Please ensure that the `platon` program generated in [Installation Instructions]([English]-Installation-Instructions) is copied to the working directory. Note that the following operations are performed in the working directory.
 
 ## Connecting to the network
 
@@ -13,7 +13,7 @@ We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\pl
 The Baleyworld TestNet is now open. To conduct a test, please download the [Samurai Wallet](https://github.com/PlatONnetwork/Samurai/releases) client and follow the [instructions here]([English]-Samurai-Wallet) to install and connect to TestNet.
 
 ### Building a private network
-If you are unable to connect to external networks, or if you want to test Platon locally, see [Creating private networks]([English]private-networks).
+If you are unable to connect to external networks, or if you want to test Platon locally, see [Creating private networks]([English]-private-networks).
 
 ### Connecting to nodes
 
