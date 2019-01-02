@@ -115,7 +115,7 @@ $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all
 ```
 
-**注意：** 若使用MPC功能，应使用 `make all-with-mpc` 命令编译
+**注意：若使用MPC功能，应使用 `make all-with-mpc` 命令编译**
 
 5. 将编译生成的`platon`文件拷贝到`~/platon-node`目录
 
