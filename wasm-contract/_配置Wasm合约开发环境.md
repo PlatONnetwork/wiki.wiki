@@ -199,6 +199,7 @@ PlatON 平台提供了合约测试工具`ctool` ：
 **ctool工具用法**：
 
 ```bash
+$ mv ctool-windows-amd64.exe ctool.exe
 $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--func funcInfo] --abi <abi_path> --code <wasm_path> [--config <config_path>]
 ```
 
