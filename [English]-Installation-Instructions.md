@@ -55,9 +55,9 @@ If the prompt is not empty, it means that golang was installed successfully.
 There are three installation methods on Ubuntu.
 
 ### Installing official binary 
-Ubuntu version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64). After downloading, you can copy it to `~/platon-node` directory and use it directly.
+Ubuntu version of PlatON have been pre-built and can be downloaded [here](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.2.0/platon-linux-amd64). After downloading, you can copy it to `~/platon-node` directory and use it directly.
 ```
-$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64
+$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.2.0/platon-linux-amd64
 $ mv platon-linux-amd64 ~/platon-node/platon
 ```
 
