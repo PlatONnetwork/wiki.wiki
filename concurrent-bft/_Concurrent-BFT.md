@@ -51,9 +51,9 @@
 验证通过后对区块`HASH`进行签名，并将签名广播给其他区块，当任意一个节点收到大于或等于15个签名后，
 该区块即为不可逆区块。
 
-![P1](./images/giskard_blockproduct_1.png)
+![P1](./concurrent-bft/images/giskard_blockproduct_1.png)
 
-![P1](./images/giskard_blockproduct_2.png)
+![P1](./concurrent-bft/images/giskard_blockproduct_2.png)
 
 ## 理论假设
 
@@ -132,7 +132,7 @@
 
 ## 流程图
 
-![Logic](./images/cbfg_logic.png)
+![Logic](./concurrent-bft/images/cbfg_logic.png)
 
 如图，`CBFT`实施过程大概步骤解释如下：     
 当某个节点处于一轮出块窗口期时，其可以连续性的出多个块。如图所示，假设窗口期节点连续性的出了区块N和N+1。
