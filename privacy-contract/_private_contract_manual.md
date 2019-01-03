@@ -14,29 +14,29 @@
 
 ## 隐私合约
 
-隐私合约是元智能合约Sophia的一种(注：参见白皮书)，使用C++语言进行开发，运行在PlatON公链节点的隐私合约虚机（MPC VM）里。隐私合约借助安全多方计算（MPC）的能力，实现了对计算方数据的隐私保护并提供安全的多方计算的服务。
+隐私合约是元智能合约Sophia的一种(注：参见白皮书)，使用C++语言进行开发，运行在[PlatON]公链节点的隐私合约虚机（MPC VM）里。隐私合约借助安全多方计算（MPC）的能力，实现了对计算方数据的隐私保护并提供安全的多方计算的服务。
 
-PlatON公链封装了隐私计算运算需要的基础数据类型，并提供这些数据类型的安全运算，用户可以使用这些数据类型，自由组合实现自己的隐私算法。PlatON公链设计并提供了隐私计算安全协议来传输数据和计算结果，参与方计算方在不泄露实际数据前提下，实现安全计算。
+[PlatON]公链封装了隐私计算运算需要的基础数据类型，并提供这些数据类型的安全运算，用户可以使用这些数据类型，自由组合实现自己的隐私算法。[PlatON]公链设计并提供了隐私计算安全协议来传输数据和计算结果，参与方计算方在不泄露实际数据前提下，实现安全计算。
 
 当前版本仅提供两方安全计算的隐私合约编写的规范，三方及多方隐私计算计算版本将陆续推出。
 
 ## 依赖组件
 
-- Google Protobuf
+- [Google Protobuf]
 
-  Google Protobuf即[protobuf]，可以将`.proto`文件编译成对应编/解码头文件和源文件， 提供pb消息打包和解包能力。
+  [Google Protobuf]即[protobuf]，可以将`.proto`文件编译成对应编/解码头文件和源文件， 提供pb消息打包和解包能力。
 
-- clang编译器
+- [clang]编译器
 
   [clang]编译器负责对c++程序编译。隐私合约使用c++编写，需要编译生成IR文件（编译中间文件）或字节码文件提供给`JIT虚拟机`执行。
 
-- plang 编译器
+- [plang]编译器
 
   [plang]是PlatON定制的编译器前端，它把隐私合约编译后输出算法IR(或字节码）、wasm智能合约、JAVA代理程序。
 
-  plang编译器运行时依赖于clang，它需要与clang安装到同一个目录，一般将plang拷贝到clang所在的目录即可。
+  [plang]编译器运行时依赖于clang，它需要与clang安装到同一个目录，一般将plang拷贝到clang所在的目录即可。
 
-- PlatON 隐私计算组件库
+- [PlatON] 隐私计算组件库
 
   当前使用[emp-tool]库，提供隐私计算相关的头文件和MPC计算对象。
 
@@ -98,11 +98,11 @@ namespace emp
 	Integer(int length, long long input, int party = PUBLIC);
 	Integer() :length(0),bits(nullptr){}
 
-    //Comparable
+	//Comparable
 	Bit geq(const Integer & rhs) const;
 	Bit equal(const Integer & rhs) const;
 
-    //Swappable
+	//Swappable
 	Integer select(const Bit & sel, const Integer & rhs) const;
 	Integer operator^(const Integer& rhs) const;
 	
@@ -243,7 +243,7 @@ Foo result = foo_abs(alice, in2, "abs");//参数2的值只有Bob知道，参数1
 - 类型定义：输入类型使用内置类型和自定义类型（均为Google Protobuf编码）
 - 算法实现：自己定义实现的隐私计算函数，使用隐私计算对象作为MPC计算承载体
 
-- **protobuf定义**：
+- **[protobuf]定义**：
 
 ```protobuf
 syntax = "proto3";
@@ -322,7 +322,7 @@ config.json配置为：
 隐私合约(wasm)： foo_contract.cpp
 JAVA数据接入代理代码： 当前java目录生产java sdk代理代码
 ```
-**[plang]**使用可以参考[plang编译器使用手册]。
+[plang]使用可以参考[plang编译器使用手册]。
 
 ### 百万富翁问题
 [百万富翁问题] 是姚期智于1982年提出的一个经典案例，即两位百万富翁期望不泄露自己财产隐私的条件下，知道对方是否比自己更有钱。使用基于[Platon]的隐私合约可以很容易解决百万富翁问题。如下：
@@ -347,8 +347,10 @@ int Millionaire(int32_t in1, int32_t in2, const std::string& category)
 [Google Protobuf]:https://developers.google.com/protocol-buffers/
 [protobuf]:https://developers.google.com/protocol-buffers/
 [PlatON]:https://github.com/PlatONnetwork/wiki/wiki
+[clang]:https://clang.llvm.org/
 [plang]:https://github.com/PlatONnetwork/private-contract-compiler/
 [百万富翁问题]:https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_Problem
 [web3j]:https://docs.web3j.io/
 [plang编译器使用手册]:https://github.com/PlatONnetwork/wiki/wiki/%5bChinese-Simplified%5d-plang%e7%bc%96%e8%af%91%e5%99%a8%e4%bd%bf%e7%94%a8%e6%89%8b%e5%86%8c
 [privacy contract sdk]:https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6SDK%E6%8C%87%E5%8D%97
+[emp-tool]:https://github.com/PlatONnetwork/emp-tool#emp-tool-
