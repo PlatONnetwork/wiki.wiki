@@ -24,28 +24,28 @@ PlatON公链封装了隐私计算运算需要的基础数据类型，并提供�
 
 当前版本仅提供两方安全计算的隐私合约编写规范，三方及多方的隐私计算版本将会陆续发布。
 
-* [深入理解隐私合约](_private_contract_manual)
+* [深入理解隐私合约](_%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e4%bd%bf%e7%94%a8%e6%89%8b%e5%86%8c)
 ## MPC任务智能合约 
 
 `MPC任务智能合约` 定义 `MPC` 计算规则，规定了计算的参与者的地址信息、算法信息、计算后的红利如何分配等。
 一个 `MPC任务智能合约` 定义的规则不可改变。例如：合约`CC`中定义了计算双方为 `A` 和 `B`，那么该合约只能用于 `A & B` 之间进行计算，其它计算方无法成功调用该合约开启隐私计算。
 
-* [深入理解MPC任务智能合约](_mpc_part_toc)
+* [深入理解MPC任务智能合约](_MPC任务智能合约)
 
 ## MPC SDK
 
 提供给应用程序用于接入MPC计算环节的软件开发工具包（JAVA SDK），便于快速进行应用程序对接，实现业务逻辑，并将MPC计算任务交互细节透明化，降低隐私应用程序开发门槛。
 
-* [MPC-SDK接入手册](_mpc_sdk_usage)
+* [MPC-SDK接入手册](_MPC-SDK%e6%8e%a5%e5%85%a5%e6%89%8b%e5%86%8c)
 
 ## Getting Start 
 
 如何快速的搭建一个MPC计算的开发和运行环境，请参考如下步骤：
 
 * [快速搭建2个MPC计算节点]([Chinese-Simplified]%20私有网络)
-* [启动测试程序与节点建立连接](_mpc_sdk_usage#%e6%ad%a5%e9%aa%a45-%e5%90%af%e5%8a%a8%e6%9c%8d%e5%8a%a1)
-* [编写算法创建Private Contract](_mpc_sdk_usage#%e6%ad%a5%e9%aa%a41-%e7%bc%96%e5%86%99%e7%ae%97%e6%b3%95)
-* [发起计算并查看结果](_mpc_sdk_usage#%e6%ad%a5%e9%aa%a46-%e5%8f%91%e8%b5%b7%e8%ae%a1%e7%ae%97)
+* [启动测试程序与节点建立连接](_MPC-SDK%e6%8e%a5%e5%85%a5%e6%89%8b%e5%86%8c#%e6%ad%a5%e9%aa%a45-%e5%90%af%e5%8a%a8%e6%9c%8d%e5%8a%a1)
+* [编写算法创建Private Contract](_MPC-SDK%e6%8e%a5%e5%85%a5%e6%89%8b%e5%86%8c#%e6%ad%a5%e9%aa%a41-%e7%bc%96%e5%86%99%e7%ae%97%e6%b3%95)
+* [发起计算并查看结果](_MPC-SDK%e6%8e%a5%e5%85%a5%e6%89%8b%e5%86%8c#%e6%ad%a5%e9%aa%a46-%e5%8f%91%e8%b5%b7%e8%ae%a1%e7%ae%97)
 
 ## Related Resources
 
