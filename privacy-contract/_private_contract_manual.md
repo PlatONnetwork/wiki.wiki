@@ -146,7 +146,7 @@ namespace emp
 **隐私计算函数定义原型**：
 
 ```cpp
-return_type function_name(declare_type in1, declare_type in2, ...)
+return_type function_name(declare_type in1, declare_type in2)
 ```
 **含义**：
 ```
@@ -191,7 +191,7 @@ message Foo {
 /**
 * 对Alice输入的Foo对象字段item1、item2分别和Bob的输入值in2进行绝对值运算，返回计算后的Foo对象
 */
-Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
+Foo foo_abs(const Foo& in1, int32_t in2)
 {
     Foo foo = in1;
     emp::Integer item1(in1.item1(), emp::ALICE);//Alice输入item1
@@ -201,7 +201,6 @@ Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
     emp::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
     foo.set_item1(ret1.reveal());//更新item1
     foo.set_item2(ret2.reveal());//更新item2
-    foo.set_info(extra);
 
     return foo;
 }
@@ -219,7 +218,7 @@ Alice调用隐私运算代码如下：
  */
  Foo alice;
  int in2 = 0;//Bob输入对本地无意义
- Foo result = foo_abs(alice, in2, "abs");//参数1的值只有Alice知道，参数2对于Alice无意义，依赖隐私计算对端的Bob
+ Foo result = foo_abs(alice, in2);//参数1的值只有Alice知道，参数2对于Alice无意义，依赖隐私计算对端的Bob
 ```
 
 Bob调用隐私运算如下：
@@ -228,7 +227,7 @@ Bob调用隐私运算如下：
 //Alice输入参数对本地Bob无意义
 Foo alice;
 int in2 = 900;//外部构建Bob输入
-Foo result = foo_abs(alice, in2, "abs");//参数2的值只有Bob知道，参数1对于Bob无意义，依赖隐私计算对端的Alice，
+Foo result = foo_abs(alice, in2);//参数2的值只有Bob知道，参数1对于Bob无意义，依赖隐私计算对端的Alice，
 ```
 可以发现Alice和Bob调用同样的代码：``Foo result = foo_abs(alice, in2)``， 仅仅输入不一样，并且都只使用自己的输入参与两方计算，另外一个无关输入可以任意（这里默认为0）。
 
@@ -276,7 +275,7 @@ message Foo {
     /**
     * 对Alice输入的Foo对象字段item1、item2分别和Bob的输入值进行绝对值运算，返回计算后的Foo对象
     */
-    Foo foo_abs(const Foo& in1, int32_t in2, const std::string& extra)
+    Foo foo_abs(const Foo& in1, int32_t in2)
     {
         Foo foo = in1;
         emp::Integer item1(in1.item1(), emp::ALICE);//Alice输入item1
@@ -286,8 +285,7 @@ message Foo {
         emp::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
         foo.set_item1(ret1.reveal());//更新item1
         foo.set_item2(ret2.reveal());//更新item2
-        foo.set_infO(extra);
-
+        
         return foo;
     }
 ```
@@ -332,7 +330,7 @@ JAVA数据接入代理代码： 当前java目录生产java sdk代理代码
 /**
 * 对Alice输入的32位整型，Bob输入32位整型，Alice减去BOB
 */
-int Millionaire(int32_t in1, int32_t in2, const std::string& category)
+int Millionaire(int32_t in1, int32_t in2)
 {
     emp::Integer item1(in1, emp::ALICE);//Alice输入item1
     emp::Integer item2(in2, emp::BOB);//Bob输入item2
