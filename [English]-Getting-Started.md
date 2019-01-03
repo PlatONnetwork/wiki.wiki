@@ -2,18 +2,18 @@
 > Quickstart: Installing and running PlatON nodes
 
 ## Installing PlatON
-PlatON supports various Linux flavors as well as Windows and Docker. For each platform installation instructions, please refer to [Installation Instructions]([English]installation-instructions).
+PlatON supports various Linux flavors as well as Windows and Docker. For each platform installation instructions, please refer to [Installation Instructions]([English]-installation-instructions).
 
-We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\platon-node` on Windows. Please ensure that the `platon` program generated in [Installation Instructions]([English]Installation-Instructions) is copied to the working directory. Note that the following operations are performed in the working directory.
+We assumes that the working directory is `~/platon-node` on Ubuntu and is `D:\platon-node` on Windows. Please ensure that the `platon` program generated in [Installation Instructions]([English]-Installation-Instructions) is copied to the working directory. Note that the following operations are performed in the working directory.
 
 ## Connecting to the network
 
 ### Connect to the Baleyworld testnet
 
-The Baleyworld TestNet is now open. To conduct a test, please download the [Samurai Wallet](https://github.com/PlatONnetwork/Samurai/releases) client and follow the [instructions here]([English]-Samurai-Wallet) to install and connect to TestNet.
+The Baleyworld TestNet is now open. To conduct a test, please download the [Samurai Wallet](https://download.platon.network/Samurai-windows-amd64.exe) client and follow the [instructions here]([English]-Samurai-Wallet) to install and connect to TestNet.
 
 ### Building a private network
-If you are unable to connect to external networks, or if you want to test Platon locally, see [Creating private networks]([English]private-networks).
+If you are unable to connect to external networks, or if you want to test Platon locally, see [Creating private networks]([English]-private-networks).
 
 ### Connecting to nodes
 
@@ -48,7 +48,7 @@ The output is the account address.
 > eth.accounts
 ["0x566c274db7ac6d38da2b075b4ae41f4a5c481d21", "0x3dea985c48e82ce4023263dbb380fc5ce9de95fd"]
 ```
-In this example, `0x566c274db7ac6d38da2b075b4ae41f4a5c481d21` is the coinbase account created when [creating private network]([English]private-networks) and has been pre-allocated in the genesis block.
+In this example, `0x566c274db7ac6d38da2b075b4ae41f4a5c481d21` is the coinbase account created when [creating private network]([English]-private-networks) and has been pre-allocated in the genesis block.
 
 ## unlocking account
 You need to unlock your account before sending a transaction.

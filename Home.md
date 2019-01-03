@@ -6,16 +6,16 @@ This is the community maintained wiki covering all sorts of information on the h
 
 ## Getting started
 
-To get the basic concepts of PlatON visit [https://www.platon.network](https://www.platon.network/). For another introduction targeted for end users but also for developers and others, see [Introduction]([English]Introduction). If you want to get a deeper understanding, start by reading the [[English]Whitepaper]. If you are interested in being a core developer, find a project that interests you, and start contributing to that (maybe pro-bono initially, until maintainers like you and decide to hire you). For PlatON research and protocol architecture, visit [Technologies]. If you are interested in developing smart contracts you can see [Development].
+To get the basic concepts of PlatON visit [https://www.platon.network](https://www.platon.network/). For another introduction targeted for end users but also for developers and others, see [Introduction]([English]-Introduction). If you want to get a deeper understanding, start by reading the [Whitepaper]([English]-Whitepaper). If you are interested in being a core developer, find a project that interests you, and start contributing to that (maybe pro-bono initially, until maintainers like you and decide to hire you). For PlatON research and protocol architecture, visit [Technologies]. If you are interested in developing smart contracts you can see [wasm contract]([English]-Wasm-Contract-Development-Guide), [privacy contract]([English]-PlatON-Privacy-Contract-Guide).
 
 For getting started guides, see here
 
-* [Step-by-Step Guide: Getting Started with PlatON]([English]getting-started)
-* [Step-by-Step Guide: Getting Started with PlatON Wallet]([English]Samurai-Wallet)
-* [Create a Wasm Contract in PlatON]([Chinese-Simplified]-Wasm合约开发指南)
+* [Step-by-Step Guide: Getting Started with PlatON]([English]-getting-started)
+* [Step-by-Step Guide: Getting Started with PlatON Wallet]([English]-Samurai-Wallet)
+* [Create a Wasm Contract in PlatON]([English]-Wasm-Contract-Development-Guide)
 * [Create a Verifiable Contract in PlatON]
-* [Create a Privacy Contract in PlatON]([Chinese-Simplified]-隐私合约开发指南)
-* [How to create a private PlatON network Comments Feed]([English]private-networks)
+* [Create a Privacy Contract in PlatON]([Chinese-Simplified]-%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97)
+* [How to create a private PlatON network Comments Feed]([English]-private-networks)
 
 ## Downloads
 PlatON Clients and Tools include:
@@ -31,5 +31,5 @@ PlatON Clients and Tools include:
 
 ## Don't get lost
 
-If you have any questions, check the [FAQs](FAQs).
+If you have any questions, check the [FAQs]([English]-FAQs).
 

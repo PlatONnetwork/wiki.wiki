@@ -63,10 +63,10 @@ go version go1.11.4 linux/amd64
 Ubuntu环境支持以下三种安装方式。
 
 ### 官方二进制下载安装
-Ubuntu版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64)下载。下载后无需安装直接拷贝到`~/platon-node`目录即可使用。
+Ubuntu版本的`platon`可从[这里](https://download.platon.network/platon-linux-amd64)下载。下载后无需安装直接拷贝到`~/platon-node`目录即可使用。
 
 ```
-$ wget https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-linux-amd64
+$ wget https://download.platon.network/platon-linux-amd64
 $ mv platon-linux-amd64 ~/platon-node/platon
 ```
 
@@ -151,7 +151,7 @@ go version go1.11.4 windows/amd64
 Window环境支持以下三种安装方式。
 
 ### 官方二进制下载安装
-Windows版本的`platon`可从[这里](https://github.com/PlatONnetwork/PlatON-Go/releases/download/Baleyworld_v0.1.0/platon-windows-amd64.exe)下载。下载后无需安装直接拷贝到`D:\platon-node`目录即可使用。
+Windows版本的`platon`可从[这里](https://download.platon.network/platon-windows-amd64.exe)下载。下载后无需安装直接拷贝到`D:\platon-node`目录即可使用。
 
 ```
 C:\Users\PlatON> move platon-windows-amd64.exe D:\platon-node\platon.exe
@@ -199,9 +199,9 @@ WARNING: The data being saved is truncated to 1024 characters.
 4. 获取platon源代码
 
 ```
-C:\Users\PlatON> mkdir %GOPATH%\src\github.com\PlatONnetwork\ %GOPATH%\bin
+C:\Users\PlatON> mkdir %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go %GOPATH%\bin
 C:\Users\PlatON> git clone https://github.com/PlatONnetwork/PlatON-Go.git
-C:\Users\PlatON> move PlatON-Go %GOPATH%\src\github.com\PlatONnetwork
+C:\Users\PlatON> xcopy /S PlatON-Go %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go
 C:\Users\PlatON> cd %GOPATH%\src\github.com\PlatONnetwork\PlatON-Go
 ```
 

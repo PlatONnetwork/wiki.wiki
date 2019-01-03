@@ -193,12 +193,13 @@ json-compilation-database: Error while opening JSON database: No such file or di
 
 PlatON 平台提供了合约测试工具`ctool` ：
 
-- Windows版本 [点击下载](https://download.platon.network/ctool.exe)
+- Windows版本 [点击下载](https://download.platon.network/ctool-windows-amd64.exe)
 - Linux版本 点击下载
 
 **ctool工具用法**：
 
 ```bash
+$ mv ctool-windows-amd64.exe ctool.exe
 $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--func funcInfo] --abi <abi_path> --code <wasm_path> [--config <config_path>]
 ```
 

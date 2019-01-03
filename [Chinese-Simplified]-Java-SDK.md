@@ -49,7 +49,7 @@
 compile "com.platon.client:core:x.x.x"
 ```
 ### 合约骨架生成工具
-1. 安装包下载 https://github.com/PlatONnetwork/client-sdk-java/releases
+1. 安装包下载 https://download.platon.network/client-sdk.zip
 2. 解压后说明
 ```
 .

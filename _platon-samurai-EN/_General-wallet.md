@@ -80,7 +80,7 @@ In order to experience the function of the latest version, you need:
 
 ![Image text](./_platon-samurai-EN/image/Keystore_address.png)
 
-2.Click [here](https://github.com/PlatONnetwork/Samurai/releases) to download the latest installer and reinstall it.
+2.Click [here](https://download.platon.network/Samurai-windows-amd64.exe) to download the latest installer and reinstall it.
 
 3.After Installation, re-create your wallet and re-apply for the test Energon through [test Energon application channel](https://developer.platon.network/#/).
 
