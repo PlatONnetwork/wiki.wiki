@@ -25,7 +25,7 @@
 
 **Technologies**
 - Webassebly on PlatON
-- Concurrent BFT
+- [Concurrent BFT](https://github.com/PlatONnetwork/wiki/wiki/_Concurrent-BFT)
 - Probability POS
 - Secure Multi-Party Computation
 - Verifiable Computation
