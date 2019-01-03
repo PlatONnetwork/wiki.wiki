@@ -1,23 +1,23 @@
 # PlatON Secure Multi-Party Computation 
 
-## MPC-Task Contract 
+## MPC任务智能合约 
 
 ### <span id="contract_write">合约详细说明</span>
 
-`Private Contract` 固定了计算的相关数据，当合约被发布后，该规则就实实在在的存储在了`PlatON`网络的各个节点。
+`Privacy Contract` 固定了计算的相关数据，当合约被发布后，该规则就实实在在的存储在了`PlatON`网络的各个节点。
 任何时候如果已定义好的参与者如果需要开启一次计算，则只需要调用合约中对应的算法 [MPC算法介绍](#)，
 调用时需要提供质押资产（此次交易质押多少`E`,`VALUE`指定）调用后合约会返回本次计算的`taskId`。
 同时，在合约内部会记录当前产生的任务信息，并将调用者提供的`ATP`质押到合约账户中。
 
 ### 如何生成
 
-`PlatON`整个工具链中提供了编译工具[plang](_plang_usage)，可根据编写的算法、合约模板及相关信息编译产生一个标准的 `Private Contract` 。 
+`PlatON`整个工具链中提供了编译工具[plang](_plang_usage)，可根据编写的算法、合约模板及相关信息编译产生一个标准的 `Privacy Contract` 。 
 
 ### 合约模板
 
 合约语法规则请参考资料：[Wasm合约开发指南]([Chinese-Simplified]-Wasm合约开发指南)
 
-`Private Contract` 范例：[点击查看](privacy-contract/mpcc.cpp)
+`Privacy Contract` 范例：[点击查看](privacy-contract/mpcc.cpp)
 
 ```c++
 namespace mpc {
@@ -169,7 +169,7 @@ PLATON_ABI(mpc::MPC, get_url_by_id);
 
 ### 全局变量说明
 
-上述合约模板中已经有了部分说明，不过此处将进行更为详细的介绍。在 `Private Contract` 中，使用宏定义进行静态变量的替换。
+上述合约模板中已经有了部分说明，不过此处将进行更为详细的介绍。在 `Privacy Contract` 中，使用宏定义进行静态变量的替换。
 
 #### IR_VALUE
 
