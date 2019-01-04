@@ -1,1044 +1,694 @@
-# SDK使用手册
+# MPC SDK接入手册
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Contents**
+
+- [MPC SDK接入手册](#MPC-SDK%e6%8e%a5%e5%85%a5%e6%89%8b%e5%86%8c)
+  - [引言](#%E5%BC%95%E8%A8%80)
+  - [背景](#%E8%83%8C%E6%99%AF)
+  - [名词解释](#%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A)
+  - [环境要求](#%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82)
+  - [基本流程](#%E5%9F%BA%E6%9C%AC%E6%B5%81%E7%A8%8B)
+  - [隐私合约应用开发](#%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91)
+    - [姚氏百万富翁经典案例](#%E5%A7%9A%E6%B0%8F%E7%99%BE%E4%B8%87%E5%AF%8C%E7%BF%81%E7%BB%8F%E5%85%B8%E6%A1%88%E4%BE%8B)
+    - [快速开始](#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
+      - [创建工作区](#%E5%88%9B%E5%BB%BA%E5%B7%A5%E4%BD%9C%E5%8C%BA)
+      - [编译](#%E7%BC%96%E8%AF%91)
+      - [发布WASM合约](#%E5%8F%91%E5%B8%83wasm%E5%90%88%E7%BA%A6)
+      - [配置数据接入](#%E9%85%8D%E7%BD%AE%E6%95%B0%E6%8D%AE%E6%8E%A5%E5%85%A5)
+      - [发起计算](#%E5%8F%91%E8%B5%B7%E8%AE%A1%E7%AE%97)
+      - [查询结果](#%E6%9F%A5%E8%AF%A2%E7%BB%93%E6%9E%9C)
+  - [编程指南](#%E7%BC%96%E7%A8%8B%E6%8C%87%E5%8D%97)
+    - [数据提供方](#%E6%95%B0%E6%8D%AE%E6%8F%90%E4%BE%9B%E6%96%B9)
+    - [计算发起方](#%E8%AE%A1%E7%AE%97%E5%8F%91%E8%B5%B7%E6%96%B9)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 
-## 概述
+## 引言
 
-这里主要是SDK的使用手册，包括MPC算法的编写、编译，数据提供方与计算发起方的编程。附带一个测试人员使用的工具，以及一些周边工具的说明或使用。
+本系列文档为 `MPC` SDK接入指导文档。
 
-## 基本概念
+* 读者对象
+	- 主要针对PlatON隐私计算算法开发人员，旨在手把手教你学会怎么开发PlatON隐私合约并在网络中执行。
+* 涵盖内容
+	- 1.隐私合约的编写、编译。    
+	- 2.数据提供方与计算发起方如何接入SDK编写应用程序。  
+	- 3.SDK使用说明
 
-**MPC VM虚拟机**：MPC算法执行器，主要提供计算任务的执行环境，以组件(.so)的方式接入PlatON节点。
+## 背景
 
-**数据提供方**：计算过程中提供计算数据。
+PlatON平台作为下一代Trustless安全数据计算架构，为实现私密计算提供了基础设施。在PlatON这个平台上，
+MPC计算虚拟机`MPC VM`作为 PlatON 计算架构中作为关键组件，提供了MPC计算任务的动态执行环境。
 
-**计算发起方**：有计算需求并主动触发了MPC计算。
+## 名词解释 
 
-**MPC**
+* 计算节点：带有MPC计算功能的Platon节点。
+* 计算方-Alice：通常将Alice用来表示参与计算的某一方。
+* 计算方-Bob：通常将Bob用来表示参与计算的另一方。
+* 数据提供方：提供数据的客户端，目前只有两方，Alice方和Bob方。
+* 计算发起方：发起计算请求的一方，可以是数据提供方，也可以是数据提供方之外的第三方。
+* 带宽：网络资源，由于mpc计算会涉及到大量的网络IO，对带宽要求比较高。
 
-* 隐私合约使用C++语言开发，plang进行编译，运行在PlatON节点上。 
-* 隐私合约提供MPC运算基础类型，并提供这些类型的安全运算，用户可以使用这些数据类型，自由组合实现自己的算法。 
-* 隐私合约使用MPC安全计算协议传输数据、计算结果，参与方计算方在不泄露实际数据前提下，实现安全计算。当前版本为两方计算MPC合约编写规范，三方及多方MPC计算版本不久将推出。
+## 环境要求
 
-**SDK**
+* 操作系统：ubuntu16.4
+* 依赖工具包：
+	- [plang 编译器](https://github.com/PlatONnetwork/privacy-contract-compiler)
+	- [JDK 1.8+](#)
+	- [Maven 3.3.9+](#)
+	- [Google Protobuf 3.5.2](#)
+	
+* 节点要求
+	- 部署MPC计算环境，要求计算节点数量至少为`2`个。节点部署可参考[PlatON私有网络多节点搭建](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D-%E7%A7%81%E6%9C%89%E7%BD%91%E7%BB%9C)
 
-* Java版本，开发工具IntelliJ IDEA，构建工具MAVEN，JDK版本1.8或以上。
-* 测试工具提供了两个可执行Jar包，用于模拟两方计算，分别是代表Alice和Bob。
+## 隐私合约应用开发
 
-**plang**
+MPC算法编写需要读者对`C++`语言，`Google Protocol Buffer`协议有一定的了解。
 
-编译MPC算法所使用的编译器，基于clang。
+现阶段MPC算法中支持常见的`C++`基本类型和自定义结构体。更多请参考：[隐私合约编写指南](#)
 
-## 基本流程
+* 基本类型：`bool` `int8_t` `int16_t` `int32_t` `int64_t` `float` `double` `std::string`。
+* 自定义结构体(Message)：自定义结构体使用`Google ProtoBuf`协议进行定义。
 
-[点击这里](./privacy-contract/images/platon-vm-structure.png)查看图片
+### 姚氏百万富翁经典案例
 
-```dot
-digraph a{
-    label="PlatON vm structure"
-    
-    calc[label="calculating-initiator"]
-    node1[label="Node 1"]
-    node2[label="Node 2"]
-    node3[label="Node 3"]
-    node4[label="Node 4"]
-    vm2[label="vm"]
-    vm3[label="vm"]
+案例场景：假设两个百万富翁分别是`Alice`和`Bob`, 想比较一下谁更富有，但是他们都不想暴露自己的具体金额 也不想让第三方知道。
 
-    node1 -> node2 -> node1 -> node3 -> node4 -> node3 -> node1
-    calc -> node1[label="client start calculation, to any PlatON node"]
+基于上述案例，对应的隐私合约实现方式如下：
 
-    subgraph cluster1 {
-        label="data-provider Alice"
-        node2 -> vm2[label="1. start calculation"]
-    }
+* `YaoMillionairesProblem.cpp`
 
-    subgraph cluster2 {
-        label="data-provider Bob"
-        node3 -> vm3[label="1. start calculation"]
-        vm3 -> node3[label="3. send result transaction" color=blue]
-    }
-    vm2 -> vm3 -> vm2[label="2. mpc communication" color=green]
-}
-```
-
-[点击这里](./privacy-contract/images/mpc-vm-node-structure.png)查看图片
-```dot
-digraph a{
-    label="mpc vm node structure"
-    
-    platon[label="PlatON-node" color=blue]
-    platonsdk[label="mpc-vm-platon-sdk"]
-    service[label="mpc-vm-service"]
-    core[label="mpc-vm-core"]
-    datasdk[label="mpc-vm-sdk"]
-
-    platon -> platonsdk[label="CGO,.so"]
-    platonsdk -> service
-    service -> core -> jit
-    service -> platon[label="JSON-RPC"]
-    datasdk -> service[label="ICE,callback"]
-    service -> datasdk
-}
-```
-
-## 快速开始
-
-**请务必仔细阅读这一部分的内容。**
-
-### 步骤0 环境准备
-
-- mpc-vm相关动态库(这些库在部署节点的时候需要)：
-
-private-contract-vm生成
-```
-libmpc_vm_core.so
-libmpc_vm_platonsdk.so
-libmpc_vm_service.so
-
-libprotobuf-lite.so
-libprotobuf.so
-```
-
-llvm-jit生成
-```
-libmpc-jit.so.6
-```
-
-第三方依赖(这些依赖在编译private-contract-vm工程时有说明)
-```
-libGlacier2++11.so.36
-libIce++11.so.36
-libIceUtil++11.so.36
-
-libjsonrpccpp-client.so.1
-libjsonrpccpp-common.so.1
-libjsonrpccpp-server.so.1
-
-libhiredis.so.0.14
-libmicrohttpd.so.12
-```
-
-- plang编译器
-
-private-contract-compiler生成
-```
-plang
-```
-
-- 节点
-
-要有两个或以上的PlatON节点，其中两个分别是数据提供方Alice与Bob。计算发起方可以是Alice或Bob或任意的第三方。可以在同一机器上部署，也可以有不同的机器上部署，前者以端口区分即可，后者端口可以相同。
-
-- java相关
-
-jdk1.8或以上。
-
-maven 3.3.9或以上。
-
-- 带宽
-
-带宽是资源，由于mpc计算会涉及到大量的网络IO，对带宽要求比较高。
-
-- 其他
-
-
-### 步骤1 编写算法
-
-现在我们以`姚氏百万富翁问题`的例子来说明。
-
-> 两个百万富翁想比较一下谁更富有，但是，1，都不想暴露自己的具体金额；2，都不想让第三方知道。
-
-假设两个百万富翁分别是Alice和Bob。
-
-函数声明可以是这样的，输入是Alice的金额与Bob的金额，如果Alice大于等于Bob，则返回true。
-```cpp
-bool YaoMillionairesProblem(int money1, int money2);
-```
-
-函数声明也可是这样的，输入是Alice的金额与Bob的金额，返回Alice与Bob金额的差额。注意，在这种情况下，1，可以知道两个富翁的金额之差；2，如果知道任何一方的金额，则可以推断出另一方的金额。
-```cpp
-int YaoMillionairesProblem(int money1, int money2);
-```
-
-在实现函数之前，需要先了解一下内部使用的[Integer](./privacy-contract/include/platon_integer.h)对象，它提供基本的算术运算、绝对值、位运算等MPC安全计算。其实，就是一个C++类，重载了基本运算符。在进行计算之前，先构造一个Integer对象，然后再参考运算。
-
-就例子而言，比较两个富翁金额的大小，可以这么写：
-```cpp
-platon::mpc::Integer alice_money(money1, ALICE); // 构造Alice Integer对象
-platon::mpc::Integer bob_money(money2, BOB); // 构造Bob Integer对象
-
-platon::mpc::Integer result = alice_money - bob_money; // 两者相减
-```
-
-但是，上面得到的结果是Integer类型，此时还需要调用reveal_int()：
-```cpp
-int ret = result.reveal_int(); // 得到结果
-```
-
-根据前面两种函数声明的返回值类型，返回结果
-```cpp
-return ret; // Return ret, Alice - Bob
-```
-或者
-```cpp
-return ret >=0; // Return true, if Alice >= Bob
-```
-
-
-完整[函数实现](./privacy-contract/quickstart/YaoMillionairesProblem.cpp)如下：
-```cpp
+```c++
 #include <iostream>
-
-#include "platon_integer.h"
+#include "integer.h"    
 
 /*
-Yao's millionaires' problem, show who is richer.
-Return true, if Alice >= Bob.
-*/
+ * Yao's millionaires' problem, show who is richer.
+ * Return true, if Alice >= Bob.
+ */
 bool YaoMillionairesProblem(int money1, int money2) {
     std::cout << __FUNCTION__ << " Alice: " << money1 << " Bob: " << money2 << std::endl;
-
-    platon::mpc::Integer alice_money(money1, ALICE);
-    platon::mpc::Integer bob_money(money2, BOB);
-
-    int ret = (alice_money - bob_money).reveal_int();
+	// 设置Alice金额
+    emp::Integer alice_money(money1, emp::ALICE);
+	// 设置Bob金额
+    emp::Integer bob_money(money2, emp::BOB);
+	
+	// 执行比较大小，获取比较结果
+    int ret = (alice_money - bob_money).reveal();
     std::cout << __FUNCTION__ << " result(=Alice-Bob): " << ret << std::endl;
 
     return ret >= 0;
-}
+} 
 ```
 
-### 步骤2 编译算法
+### 快速开始 
 
-在编译之前，准备所需要的头文件在`include/`，配置文件、源码文件在`quickstart/`，其中[YaoMillionairesProblem.cpp](./privacy-contract/quickstart/YaoMillionairesProblem.cpp)是我们编写的MPC算法；[config.json](./privacy-contract/quickstart/config.json)是配置文件，里面提供了两个参与方的基本信息，包括钱包地址，通信URL，调用费用，分润规则等。
+#### 创建工作区
 
-config.json样例如下，请根据具体情况修改：
-```json
-{
-  "invitor": "0x60ceca9c1290ee56b98d4e160ef0453f7c40d219",
-  "parties": [
-    "0x60ceca9c1290ee56b98d4e160ef0453f7c40d219",
-    "0x3771c08952f96e70af27324de11bb380ec388ec3"
-  ],
-  "method-price": {
-    "foo_abs": 200
-  },
-  "profit-rules": {
-    "0x60ceca9c1290ee56b98d4e160ef0453f7c40d219": 1,
-    "0x3771c08952f96e70af27324de11bb380ec388ec3": 2
-  },
-  "urls": {
-    "0x60ceca9c1290ee56b98d4e160ef0453f7c40d219": "DirectNodeServer:default -h 10.10.8.155 -p 10001",
-    "0x3771c08952f96e70af27324de11bb380ec388ec3": "DirectNodeServer:default -h 10.10.8.155 -p 10002"
-  }
-}
-```
+编写算法需要下载算法库的头文件，[点击下载](https://github.com/PlatONnetwork/emp-tool/tree/master/include)
 
-其中：
-```
-invitor 指定邀请方，是parties之一。
-parties 指定参与方，目前只能有两方。
-urls    指定对应方的通信URL。其中，DirectNodeServer固定，只需要修改ip与port即可。
-```
+- 工作区目录
 
-接下来，使用plang编译器进行编译。
-```bash
-./plang YaoMillionairesProblem.cpp -config config.json -I../include
-```
-
-终端输出如下：
-```
-digest:
- * IR NAME: MPCYaoMillionairesProblem
- * IR HASH: 410bcb121d3904ad63dd6b94c6424f27
- * <p>
- * IR FUNC HASH(MD5)                 IR FUNC NAME
- * 0588f14217b11e0f77e50d03a88ba866  YaoMillionairesProblem
-```
-
-文件输出如下(存放在`quickstart-gencode/`):
-```
+```conf
 .
+├── include                                             # 头文件
+│   └── integer.h
+├── plang                                               # plang编译器
+├── config.json                                         # 配置文件
+└── YaoMillionairesProblem.cpp                          # 隐私合约
+```
+
+* `YaoMillionairesProblem.cpp` 此处拷入上述案例中的代码
+* `plang` 工具是可执行程序，用于编译算法
+* `config.json` 配置了两个参与方的基本信息，配置如下：
+
+```json 
+{
+	"invitor": "0x60ceca9c1290ee56b98d4e160ef0453f7c40d219",
+	"parties": [
+		"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219",
+		"0x3771c08952f96e70af27324de11bb380ec388ec3"
+	],
+	"method-price": {
+		"YaoMillionairesProblem": 200000
+	},
+	"profit-rules": {
+		"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219": 1,
+		"0x3771c08952f96e70af27324de11bb380ec388ec3": 2
+	},
+	"urls": {
+		"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219": "DirectNodeServer:default -h 10.10.8.155 -p 10001",
+		"0x3771c08952f96e70af27324de11bb380ec388ec3": "DirectNodeServer:default -h 10.10.8.155 -p 10002"
+	}
+}
+```
+
+配置文件说明：
+
+* `invitor`      指定邀请方的钱包地址，是parties之一
+* `parties`      指定计算参与方的钱包地址，目前只能有两方
+* `method-price `   指定方法价格，为每个算法进行定价，示例中将算法`YaoMillionairesProblem`定价为 **200000**
+* `profit-rules`   指定计算结束后的分配规则，暂时按计算人数等比例分配
+* `urls`         指定计算参与方的通信地址。其中，DirectNodeServer固定，只需要修改ip与port即可，（ip和端口的要求）
+
+#### 编译
+
+```shell
+$ ./plang ./YaoMillionairesProblem.cpp -config ./config.json -I ./include  
+```
+关于plang编译器的更多使用方式请参考[Plang Compiler](https://github.com/PlatONnetwork/privacy-contract-compiler/blob/master/README.md)
+
+终端输出：
+
+	digest:
+	 * IR NAME: MPCYaoMillionairesProblem
+	 * IR HASH: 410bcb121d3904ad63dd6b94c6424f27
+	 * <p>
+	 * IR FUNC HASH(MD5)                 IR FUNC NAME
+	 * 0588f14217b11e0f77e50d03a88ba866  YaoMillionairesProblem
+
+文件输出如下:
+```
 ├── code
-│   └── java
-│       ├── MPCYaoMillionairesProblem.java              # 给数据提供方使用
-│       ├── MPCYaoMillionairesProblem-README.TXT
-│       ├── ProxyYaoMillionairesProblem.java            # 给计算发起方使用
-│       └── ProxyYaoMillionairesProblem-README.TXT
-├── mpcc.cpp                                            # 给发布合约使用
+│   └── java
+│       ├── MPCYaoMillionairesProblem.java              # 给数据提供方使用
+│       ├── MPCYaoMillionairesProblem-README.TXT
+│       ├── ProxyYaoMillionairesProblem.java            # 给计算发起方使用
+│       └── ProxyYaoMillionairesProblem-README.TXT
+├── mpcc.cpp                                            # 生成WASM合约
 └── YaoMillionairesProblem.cpp.bc                       # 生成的ir二进制
 ```
 
-注意：
-如果你实质性地修改了算法，生成的`IR HASH`是不会相同的，对应生成的java代码的接口类名称也会相应改变。（这里的实质性修改是指导致算法的二进制内容不同。）
+注意：配置文件或隐私合约内容的更新，都需要重新编译。
 
+#### 发布WASM合约
 
-### 步骤3 发布合约
+在上一步中编译后获得文件`mpcc.cpp`，该文件是由隐私合约编译后生成的`WASM`合约，该合约需要经过
+编译后并发布到区块链上。具体参考：[WASM合约使用手册](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D-Wasm%E5%90%88%E7%BA%A6%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)
 
-用上一步生成的mpcc.cpp文件，编译生成.wasm文件，使用cli工具进行合约发布。
+假定合约发布后的合约地址为：
 
-具体参考[合约发布与调用](_配置Wasm合约开发环境#%e5%90%88%e7%ba%a6%e5%8f%91%e5%b8%83%e5%8f%8a%e6%b5%8b%e8%af%95)。
+	0x43355c787c50b647c425f594b441d4bd75198888
 
-假设发布合约后生成的合约地址是：
-```
-0x43355c787c50b647c425f594b441d4bd75198888
-```
+#### 配置数据接入
 
-### 步骤4 数据输入
+此环节将会向读者描述如何构建数据接入应用程序，一个代表Alice, 一个代表Bob。以下步骤将以最简方式演示
+如何接入MPC-SDK，并最终打包为可执行的`Jar`程序。
 
-此步需要编程，目前只提供java版本的SDK，所以需要一定的java编程基础。
+此步需要动手完成部分编码以便对输入的获取方式进行定义，目前只提供java版本的SDK，读者需具备一定的java编程基础。
 
-1. maven工程，在pom.xml中加入`mpc-data-sdk`。
+* 创建普通的Java Maven工程，修改`pom.xml`,添加maven仓库地址
+
 ```xml
-    <dependency>
-        <groupId>net.platon.mpc</groupId>
-        <artifactId>mpc-data-sdk</artifactId>
-        <version>1.0-SNAPSHOT</version>
-    </dependency>
+    <repositories>
+        <repository>
+            <id>juzixmaven</id>
+            <name>juzix maven</name>
+            <url>http://sdk.juzix.net/content/groups/public/</url>
+        </repository>
+    </repositories>
 ```
 
-2. 编写代码。将第2步生成的供数据提供方使用的java代码放入工程，并实现inputImpl方法(在[MPCYaoMillionairesProblem.java](./privacy-contract/samples/MPCYaoMillionairesProblem.java)中)。`不要修改包名!!!`。
+* 引入`mpc-data-sdk`依赖
+
+```xml
+<dependency>
+	<groupId>net.platon.mpc</groupId>
+	<artifactId>mpc-data-sdk</artifactId>
+	<version>1.0</version>
+</dependency>
+```
+
+* 编写代码
+
+将`Plang`编译之后生成java代码中`MPCYaoMillionairesProblem.java`放入`net.platon.vm.mpc`包下，
+并实现`inputImpl`方法。`不要修改包名！！！`。`ProxyYaoMillionairesProblem.java`在发起计算时需要使用。
+
+Alice方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01`中的方法即可，如下：
 ```java
+/**
+ * YaoMillionairesProblem(int,int)
+ */
+final class MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_01 {
+    public byte[] inputImpl(final InputRequestPara para) {
+        int ret_value = 0;
+        // TODO: assemble data
 
-    /**
-     * YaoMillionairesProblem(int,int)
-     */
-    final class MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_01 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            int ret_value = 0;
-            // TODO: assemble data
-
-            ret_value = 1000000; // Alice 1 million
-            
-            return Data.Int32(ret_value);
-        }
+        ret_value = 1000000; // Alice 1 million
+		
+        return Data.Int32(ret_value);
     }
+}
+```
 
-    /**
-     * YaoMillionairesProblem(int,int)
-     */
-    final class MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_02 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_02 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            int ret_value = 0;
-            // TODO: assemble data
+Bob方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_02`中的方法即可，如下：
+```java
+/**
+ * YaoMillionairesProblem(int,int)
+ */
+final class MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_02 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_02 {
+    public byte[] inputImpl(final InputRequestPara para) {
+        int ret_value = 0;
+        // TODO: assemble data
 
-            ret_value = 2000000; // Bob 2 million
+        ret_value = 2000000; // Bob 2 million
 
-            return Data.Int32(ret_value);
-        }
+        return Data.Int32(ret_value);
     }
+}
 ```
 
-Alice方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01`中的方法即可。
+类名格式说明
 
-Bob方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_02`中的方法即可。
+> 文件名与方法名恰好一样并且都还不短，所以不要纠结类名重复或太长，不要修改方法名！。
 
-```
-关于类名的说明，对于`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01`：
-    MPCYaoMillionairesProblem MPC+文件名。
-    YaoMillionairesProblem 方法名。
-    int_int 两个输入参数的类型。
-    01 输入角色。
-    这里只是文件名与方法名恰好一样并且都还不短，所以不要纠结类名重复或太长...
-```
+`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01` 
 
-```
-关于方法类名的说明，对于`mpc_f_0588f14217b11e0f77e50d03a88ba866_01`：
-    mpc_f 前缀。
-    0588f14217b11e0f77e50d03a88ba866 方法YaoMillionairesProblem的MD5值。
-    01 输入角色。
-    这里使用MD5是为了以后使用函数重载考虑的。
-```
-完整项目，Alice方参考[samples/mpc-data-sdk-client1](./privacy-contract/samples/MPCYaoMillionairesProblem.java)，Bob方参考[samples/mpc-data-sdk-client2](./privacy-contract/samples/MPCYaoMillionairesProblem.java)。
+	- MPCYaoMillionairesProblem        MPC+文件名
+	- YaoMillionairesProblem           方法名
+	- int_int                          两个输入参数的类型
+	- 01                               输入角色,Alice为01,Bob为02
 
-### 步骤5 启动服务
+`mpc_f_0588f14217b11e0f77e50d03a88ba866_01`
 
-***说明：一般地，数据提供方也是公链节点的一部分，数据提供方客户端连接的也是本地节点。***
+	- mpc_f                             前缀
+	- 0588f14217b11e0f77e50d03a88ba866  方法YaoMillionairesProblem的MD5值,这里使用MD5是为了以后使用函数重载考虑的
+	- 01                                输入角色
 
-1. 启动PlatON节点。
+**注意：数据提供方务必实现代理类中的`InputImpl`方法，否则计算时拿到的数据都是相关类型的默认值。**
 
-***配置：***
+* 定义程序入口
 
-- 在与`platon`同级目录下，需要有`config/mpcc.cpp.abi.json`文件，这是默认路径。
-
-***运行：***
-
-```bash
-> ./platon arg1 arg2 arg3 ...
+新增应用主类用来编写程序入口，该入口主要用于启动应用程序，接受参数并启动服务：
+```java
+public class Client {
+    public static void main(String[] args) {
+        ConfigInfo cfgInfo = new ConfigInfo(args);
+        // you can set cfgInfo.xxx here to overwrite args from command
+        AppClient app = new AppClient(cfgInfo);
+        app.start(args);
+    }
+}
 ```
 
-运行 ./platon --help 可以获取帮助信息。
-其中 --mpc.ice 是ice服务端的配置文件路径，若不设置或文件路径不正确，则使用默认值(`tasksession:default -h 0.0.0.0 8201`)。
+说明：启动需要一下3个参数，该参数可以通过args传入，也可以在`main`函数通过硬编码指定。
 
-2. 启动数据服务。
-
-***配置：***
+参数说明：
 
 | 参数       | 说明        | 可空 |
-| ---------- | ----------- | ---- |
+| :---------- | :----------- | :---- |
 | walletPath | 钱包路径    | 否   |
 | walletPass | 钱包密码    | 否   |
 | iceCfgFile | ICE配置文件 | 否   |
 
+* 配置文件准备
 
-***运行：***
+Alice方的配置cfg.client1.config如下：
+```
+TaskCallback.Proxy=tasksession:default -h 192.168.18.31 -p 10001
+Callback.Client.Endpoints=default -h 10.10.8.163
+```
 
-启动上一步编写的客户端即可。
+Bob方的配置cfg.client2.config如下：
+```
+TaskCallback.Proxy=tasksession:default -h 192.168.18.31 -p 10002
+Callback.Client.Endpoints=default -h 10.10.8.163
+```
+
+其中`TaskCallback.Proxy`的端口地址为分别启动两个PlatON节点时参数`--mpc.ice`配置中的MPC服务地址和端口，
+如果启动节点的时候没有指定`--mpc.ice`的配置，则默认端口是`8201`；
+`Callback.Client.Endpoints`为Client所在的服务器地址。
+
+* 打包及运行
+
+可以将该maven项目打成可执行的jar包运行，也可直接执行main函数，我们以jar包的形式运行,命令入下：
 
 Alice方：
 ```bash
-> cd /path/to/samples
-> java -jar mpc-data-sdk-client1/target/mpc-data-sdk-client1-1.0-SNAPSHOT.jar --walletPath=./config/60ceca9c1290ee56b98d4e160ef0453f7c40d219 --walletPass=11111111 --iceCfgFile=./config/cfg.client1.linux.config
+$ java -jar mpc-data-sdk-client1-1.0-SNAPSHOT.jar --walletPath=./config/60ceca9c1290ee56b98d4e160ef0453f7c40d219 --walletPass=11111111 --iceCfgFile=./config/cfg.client1.linux.config
 ```
 
 Bob方：
 ```bash
-> cd /path/to/samples
-> java -jar mpc-data-sdk-client2/target/mpc-data-sdk-client2-1.0-SNAPSHOT.jar --walletPath=./config/3771c08952f96e70af27324de11bb380ec388ec3 --walletPass=11111111 --iceCfgFile=./config/cfg.client2.linux.config
+$ java -jar mpc-data-sdk-client2-1.0-SNAPSHOT.jar --walletPath=./config/3771c08952f96e70af27324de11bb380ec388ec3 --walletPass=11111111 --iceCfgFile=./config/cfg.client2.linux.config
 ```
 
-相关日志会输出到logs/。
+上述命令会在启动会与MPC计算节点进行连接，需要注意的是Alice必须与Alice计算节点相连，Bob与Bob计算节点
+相连，当连接只有当各自的连接都成功，才能进行下一步操作。
 
-***注意：1和2两个启动没有先后顺序。但是，如果数据方还没有启动，就已经有计算任务了，会直接被丢弃。***
+连接成功之后在各自节点日志中能看到一下信息：
+```
+[mpc_task_session_impl.cpp:15:registTransactionCallback] ##  user_address:0x60ceca9c1290ee56b98d4e160ef0453f7c40d219, registTransactionCallback
+[mpc_task_session_impl.cpp:26:registerIR]    ## ir_hash:0x60ceca9c1290ee56b98d4e160ef0453f7c40d219, registerIR
+```
 
+```
+[mpc_task_session_impl.cpp:15:registTransactionCallback]##  user_address:0x3771c08952f96e70af27324de11bb380ec388ec3, registTransactionCallback 
+[mpc_task_session_impl.cpp:26:registerIR]	## ir_hash:0x3771c08952f96e70af27324de11bb380ec388ec3, registerIR 
+```
 
+**注意：Alice方和Bob方的启动没有先后顺序。**
 
-### 步骤6 发起计算
+#### 发起计算
 
-这一步可以由任意可以发起交易的节点进行。
+此步骤描述了如何构建一个MPC计算发起工具程序以及该程序如何使用。继续此步骤前请确保：
 
-至少需要钱包路径，钱包密码，合约地址(发布合约后)，要调用的方法(参考上面编写的算法)。
+* 已正常运行两个MPC计算节点；
+* 数据提供程序已与各计算节点相连成功；
+* 准备好计算参与方的钱包及密码；
+* 已获得`WASM`合约在链上的合约地址；
 
-此步需要编程，目前只提供java版本的SDK，所以需要一定的java编程基础。
+读者可以选择自己创建项目进行代码跟踪调试，或者选择官方提供的[工具包](#)直接进行测试。
+下面分别进行说明。
 
-注意：
+**创建工程**
 
-这个示例工程建议在IDE中运行，这样更方便调试。
+这里我们使用IDE进行调试
 
-1. maven工程，在pom.xml中加入`mpc-proxy-sdk`。
+- 新建maven工程，在pom.xml中加入`mpc-proxy-sdk`依赖。
 ```xml
-    <dependency>
-        <groupId>net.platon.mpc</groupId>
-        <artifactId>mpc-proxy-sdk</artifactId>
-        <version>1.0-SNAPSHOT</version>
-    </dependency>
+<dependency>
+    <groupId>net.platon.mpc</groupId>
+    <artifactId>mpc-proxy-sdk</artifactId>
+    <version>1.0</version>
+</dependency>
 ```
 
-2. 编写代码。将第2步生成的计算发起方使用的java代码放入工程。
+- 添加maven仓库地址
+```xml
+<repositories>
+    <repository>
+        <id>alimaven</id>
+        <name>aliyun maven</name>
+        <url>http://sdk.juzix.net/content/groups/public/</url>
+    </repository>
+</repositories>
+```
+
+**编写代码**
+
+将`Plang`编译之后生成java代码中`ProxyYaoMillionairesProblem.java`放入`platon.mpc.proxy`包下，`不要修改包名！！！`，并创建程序入口，main函数实现如下：
+
 ```java
 public static void main(String[] args) {
     /*
-    * 0. you should provide follow arguments
+    * 0. 需要提供以下参数
     */
-    String walletPath = System.getProperty("user.dir") + "/samples/config/60ceca9c1290ee56b98d4e160ef0453f7c40d219";
+    //计算发起方钱包文件
+    String walletPath = "config/60ceca9c1290ee56b98d4e160ef0453f7c40d219";
+    //钱包密码
     String walletPass = "11111111";
+    //对应节点的RPC端口地址
     String url = "http://1.1.1.1:11111";
+    //发布的对应WASM合约地址
     String contractAddress = "0x43355c787c50b647c425f594b441d4bd75198888";
 
     /*
-    * 1. new a proxy client, and set contract address, there are 4 different Constructors
+    * 1. 新建一个客户端
     */
     ProxyYaoMillionairesProblem client = new ProxyYaoMillionairesProblem(url, walletPath, walletPass);
     client.setContractAddress(contractAddress);
 
     /*
-    * 2. start calc, by pass a method
+    * 2. 发起计算，并获取计算交易hash,如果失败会重试3次
     */
     String transactionHash = client.startCalc(ProxyYaoMillionairesProblem.Method.boolean_YaoMillionairesProblem_int_int, 3);
 
+}
+```
+
+**发起计算**
+
+启动main函数，就可以发起计算了，此时在控制台中会输出发起计算的交易hash:
+```
+transaction hash: 0xa7423e579c6a6bbbc57d6201c6bef3f09944bad78c7036f0108fa27daef5ff6c
+```
+
+计算过程需要出20个块后才有日志输出和结果，计算成功后，在两方节点日志中会分别出现以下信息：
+```
+===================================================
+        taskId: 54396487fef9eb7e3a098755ed88e187866e6d2032aba55592a1ba2e0ab7b4e8
+        pubkey: a363d1243646b6eabf1d4851f646b523f5707d053caab95022f1682605aca0537ee0c5c14b4dfa76dcbce264b7e68d59de79a42b7cda059e9d358336a9ab8d80
+        irhash: e12d98408141b5fc94d84830465db225
+        method: YaoMillionairesProblem
+        extras: 
+        txaddr: 0x60Ceca9c1290EE56b98d4E160EF0453F7C40d219
+        iraddr: 0x43355C787c50b647C425f594b441D4BD751951C1
+       invitor: yes
+          role: ALICE
+        irpath: data/ir//e12d98408141b5fc94d84830465db225.data
+   method_hash: 0588f14217b11e0f77e50d03a88ba866
+     transhash: 
+        status: PROCESS_OK
+        errmsg: OK
+===================================================
+```
+```
+===================================================
+         taskId: 54396487fef9eb7e3a098755ed88e187866e6d2032aba55592a1ba2e0ab7b4e8    
+         pubkey: a363d1243646b6eabf1d4851f646b523f5707d053caab95022f1682605aca0537ee0c5c14b4dfa76dcbce264b7e68d59de79a42b7cda059e9d358336a9ab8d80
+         irhash: e12d98408141b5fc94d84830465db225
+         method: YaoMillionairesProblem
+         extras: 
+         txaddr: 0x60Ceca9c1290EE56b98d4E160EF0453F7C40d219  
+         iraddr: 0x43355C787c50b647C425f594b441D4BD751951C1  
+        invitor: no
+           role: BOB
+         irpath: data/ir//e12d98408141b5fc94d84830465db225.data
+    method_hash: 0588f14217b11e0f77e50d03a88ba866
+      transhash: 0x675cf6dfaea7901f5116b1b6458af3a351b0b41962ebb27544f7dbe2d6a7fd80
+         status: PROCESS_OK
+         errmsg: OK
+ ===================================================
+
+```
+**注意：只有在两方均出现`PROCESS_OK`才算计算成功。**
+
+#### 查询结果
+
+- 方式一：程序获取，可通过sdk中提供的方法获取，实现如下：
+```java
+public static void main(String[] args) {
     /*
-    * 3. get result
+    * 0. 需要提供以下参数
     */
-    {
-        // by transaction hash returned by StartCalc, default timeout is 80s
-        String cipher = client.getResultByTransactionHash(transactionHash, 180);
+    //计算发起方钱包文件
+    String walletPath = "config/60ceca9c1290ee56b98d4e160ef0453f7c40d219";
+    //钱包密码
+    String walletPass = "11111111";
+    //对应节点的RPC端口地址
+    String url = "http://1.1.1.1:11111";
+    //发布的对应WASM合约地址
+    String contractAddress = "0x43355c787c50b647c425f594b441d4bd75198888";
+
+    /*
+    *  新建一个客户端
+    */
+    ProxyYaoMillionairesProblem client = new ProxyYaoMillionairesProblem(url, walletPath, walletPass);
+    client.setContractAddress(contractAddress);
+
+   /*
+    * 通过发起计算交易hash,查询结果，超时1s
+   */
+   String cipher = client.getResultByTransactionHash(transactionHash, 1000);
         if (cipher != null) {
             boolean b = client.getBool(cipher);
             logger.info("Client1 result : {} richer", b ? "alice" : "bob");
         } else {
             logger.info("try later!");
         }
-    }
+   }
 }
 ```
 
-更多细节与描述参考完整工程[mpc-proxy-sdk-quickstart](./privacy-contract/quickstart/Client.java)。
+**注意：通过交易hash返回的结果cipher是密文，在getBool(cipher)中会将密文解密，然后转换为相应类型。注意只能由上一步中的计算发起方解密，获取明文，其他方只能获取密文，如果是密文，则会转换失败。**
 
-***说明，多个ProxyXXXXX.java是可以在同一个工程下一起进行编程的，文件名及类名冲突请自行解决。***
-
-对于quickstart，到这一步就结束了。
-
-### 步骤7 查询结果
-
-之所以写这一步，是因为上一步骤(3. get result)是可以独立出来的，具体描述参考下文。
-
-这一步可以由任意可以发起查询的节点进行，但是只有计算发起方才能拿到结果的明文，其他节点只能拿到密文。
-
-
-
-## 算法简介
-
-此处只是简单说明一下MPC算法的[编写](#%E7%BC%96%E5%86%99)、[编译](#%E7%BC%96%E8%AF%91)、[测试](#%E6%B5%8B%E8%AF%95)，具体内容[参考这里](#)。
-
-
-
-### 编写
-
-MPC算法基于C++、Google Protocol Buffer协议，故需要具备一定的相关知识。
-
-分两步。
-
-1. 编写proto文件。
-
-如果只进行基本类型(函数与返回值)的操作 `(C++: bool int8_t int16_t int32_t int64_t float double std::string)` ，请忽略此步。参考`快速开始`部分的[步骤1 编写算法](#%E6%AD%A5%E9%AA%A41-%E7%BC%96%E5%86%99%E7%AE%97%E6%B3%95)。
-
-否则，复杂的结构体需要编写相关message的定义。关于如何编写protocol buffer 3文件，请查阅相关文档。
-
-**特别说明**
-
-- 请注意protobuf的版本，为[v3.6.1](https://github.com/protocolbuffers/protobuf/tree/v3.6.1)。
-
-- 在编写proto文件时，请指定protocol buffer版本如下：
+查询交易回执如下：
 ```
-syntax = "proto3";
+{
+  blockHash: "0x7b59c274d6e4e67cbee9e92e754ada44e6ff88fe4de632680758a3d6eb9eecc0",
+  blockNumber: 4977,
+  contractAddress: null,
+  cumulativeGasUsed: 112767,
+  from: "0x60ceca9c1290ee56b98d4e160ef0453f7c40d219",
+  gasUsed: 112767,
+  logs: [{
+      address: "0xb136a7190dd23c57c1d8f07011174af3bbe3cfe2",
+      blockHash: "0x7b59c274d6e4e67cbee9e92e754ada44e6ff88fe4de632680758a3d6eb9eecc0",
+      blockNumber: 4977,
+      data: "0xf84301b84064396361306232363866376163336339323732313565666234636335653038393339336631376631663336363765656666313664396536653836313866353137",
+      logIndex: 0,
+      removed: false,
+      topics: ["0x9938524d0b7638d8cb06ef86cc46ae3074007aea703ce237efe1470b6bdb5f31"],
+      transactionHash: "0xa7423e579c6a6bbbc57d6201c6bef3f09944bad78c7036f0108fa27daef5ff6c",
+      transactionIndex: 0
+  }],
+  logsBloom: "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000",
+  status: "0x1",
+  to: "0xb136a7190dd23c57c1d8f07011174af3bbe3cfe2",
+  transactionHash: "0xa7423e579c6a6bbbc57d6201c6bef3f09944bad78c7036f0108fa27daef5ff6c",
+  transactionIndex: 0
+}
 ```
+**注意说明：在获取的结果回执中，如果logs中为空，则说明任务执行失败！**
 
-- 推荐指定下面两项：
-```
-package yourpackage;
-option java_package = "your.organization.groupid";
-```
-
-***注意：如果你的proto文件名为XXX.proto，而里面定义了一个XXX的message，在用protoc编译生成java文件时，文件名会命名为XXXOuterClass.java。请不要惊讶！***
+更多细节与描述参考完整工程[mpc-proxy-sdk](https://github.com/PlatONnetwork/privacy-contract-sdk/blob/master/README.md)。
 
 
-2. 编写算法。
+## 编程指南
 
-使用C++。
+### 数据提供方
 
-入门，请参考`快速开始`部分的[步骤1 编写算法](#%E6%AD%A5%E9%AA%A41-%E7%BC%96%E5%86%99%E7%AE%97%E6%B3%95)。
+* MPC回调接口：
 
-深入，请参考下面的样例。
-
-#### 样例
-
-一些样例如下([编译参考这里](#%E6%A0%B7%E4%BE%8B))：
-
-- 一个简单样例。[Simple.cpp](./privacy-contract/samples/Simple.cpp)。
-- 两个带有proto的简单样例。[SimpleProto1.cpp](./privacy-contract/samples/SimpleProto1.cpp), [SimpleProto1.proto](./privacy-contract/samples/SimpleProto1.proto), [SimpleProto2.cpp](./privacy-contract/samples/SimpleProto2.cpp), [SimpleProto2.proto](./privacy-contract/samples/SimpleProto2.proto)。
-- 一个带有多个proto多个算法的样例。[Foo.cpp](./privacy-contract/samples/Foo.cpp), [Bar.cpp](./privacy-contract/samples/Bar.cpp), [Foo.proto](./privacy-contract/samples/Foo.proto), [Bar.proto](./privacy-contract/samples/Bar.proto)。
-- 一个综合样例。[Samples.cpp](./privacy-contract/samples/Samples.cpp), [Samples.proto](./privacy-contract/samples/Samples.proto)。***注意：以下所有关于`数据提供方`与`计算发起方`的说明，都是基于这两个样例，阅读那两部分之前请首先大致浏览一下。***
-
-
-
-### 编译
-
-使用plang进行编译。
-
-相关依赖头文件在`include`文件夹，编译时，请包含这个路径，使用`-I/path/to/include`。
-
-***注意 1：plang是跨平台的，但由于不同平台生成的符号不一样，目前plang与jit的良好配合只能在linux平台正常工作。***
-
-#### 样例
-
-下面是关于算法样例的编译。
-相关文件结构如下：
-```
-.
-├─include
-│      bit.h
-│      block.h
-│      comparable.h
-│      io_channel.h
-│      platon_core_conf.h
-│      platon_integer.h
-│      swappable.h
-│
-├─samples
-│      Bar.cpp
-│      Bar.proto
-│      Foo.cpp
-│      Foo.proto
-│      Samples.cpp
-│      Samples.proto
-│      Simple.cpp
-│      SimpleProto1.cpp
-│      SimpleProto1.proto
-│      SimpleProto2.cpp
-│      SimpleProto2.proto
-```
-
-以下操作都在`samples`目录下。
-
-- 一个简单样例
-
-```bash
-> ./plang -config config.json Simple.cpp -I../include
-```
-
-- 两个带有proto的简单样例
-
-```bash
-# 先编译proto生成.cc与.java。
-> rm -rf code
-> mkdir code
-> protoc --java_out=./code SimpleProto1.proto
-> protoc --cpp_out=./code SimpleProto1.proto
-
-# 再编译生成mpcc.cpp
-> ./plang -config config.json SimpleProto1.cpp -protobuf-cc code/SimpleProto1.pb.cc -protobuf-java code/com/abc/simpleproto1/SimpleProto1.java -I./code -I../include
-```
-
-***注意 2：如果编译过程中遇到找不到protobuf相关的头文件时，请自行包含进来，注意版本号为[3.6.1](https://github.com/protocolbuffers/protobuf/tree/v3.6.1/src)。编译时，使用`-I/path/to/protobuf/include/`，或者将protobuf加入到系统环境变量。***
-
-*SimpleProto2与SimpleProto1的编译是一样的，这里不列出。*
-
-- 一个带有多个proto多个算法的样例
-
-```bash
-# 先编译proto生成.cc与.java。
-> rm -rf code
-> mkdir code
-> protoc --java_out=./code Foo.proto Bar.proto
-> protoc --cpp_out=./code Foo.proto Bar.proto
-
-# 再编译生成mpcc.cpp
-> ./plang -config config.json Foo.cpp Bar.cpp -protobuf-cc code/Foo.pb.cc -protobuf-cc code/Bar.pb.cc -protobuf-java code/com/abc/multiproto/FooOuterClass.java -protobuf-java code/com/abc/multiproto/BarOuterClass.java -I./code -I../include -o multiproto.bc
-```
-
-***注意 3：一个-protobuf-cc对应一个.cc文件，一个-protobuf-java对应一个.java文件。***
-
-- 一个综合样例
-
-与SimpleProto1的编译是一样的。
-```bash
-# 先编译proto生成.cc与.java。
-> rm -rf code
-> mkdir code
-> protoc --java_out=./code Samples.proto
-> protoc --cpp_out=./code Samples.proto
-
-# 再编译生成mpcc.cpp
-> ./plang -config config.json Samples.cpp -protobuf-cc code/Samples.pb.cc -protobuf-java code/com/abc/sample/Samples.java -I./code -I../include
-```
-
-更多编译选项，请执行`--help`。
-```
-> ./plang --help
-OVERVIEW: PlatON C++ compiler
-
-USAGE: plang [clang args] [options] <inputs>
-
-OPTIONS:
-  -config <file>        Set config file path
-  --help                Display available options
-  -java-code <directoy> Write java code to directoy
-  -mpcc <file>          Write mpcc to <file>
-  -o <file>             Write output to <file>
-  -protobuf-cc <file>   Set protobuf *.cc file path
-  -protobuf-java <file> Set protobuf *.java file path
-  -S                    Write output as LLVM assembly
-```
-
-
-### 测试
-
-**(内部使用)**
-
-具体参考下面的数据提供方和计算发起方相关内容。
-
-下面是一些测试用例。
-
-- 基本类型。[TestBasicType.cpp](./privacy-contract/test/TestBasicType.cpp)
-- 结构类型。[TestProto.cpp](./privacy-contract/test/TestProto.cpp), [TestProto.proto](./privacy-contract/test/TestProto.proto)
-- 性能测试。[TestPerf.cpp](./privacy-contract/test/TestPerf.cpp)
-
-
-## 数据提供方
-
-初步使用，参考[步骤4 数据输入](#%E6%AD%A5%E9%AA%A44-%E6%95%B0%E6%8D%AE%E8%BE%93%E5%85%A5)。
-
-### 启动参数
-
-| 参数       | 说明        | 可空 |
-| ---------- | ----------- | ---- |
-| walletPath | 钱包路径    | 否   |
-| walletPass | 钱包密码    | 否   |
-| iceCfgFile | ICE配置文件 | 否   |
-
-说明：服务端ice默认参数`tasksession:default -h 0.0.0.0 8201`。
-
-启动示例：
-
-```bash
-java -jar client.jar --walletPath=/path/to/wallet --walletPass=password --iceCfgFile=./config/cfg.client.config
-```
-
-### 启动流程
-
-- 获取钱包地址。
-- 连接服务端。
-- 设置回调监听。
-- 注册到服务端。
-- 开启ping线程。
-
-
-程序运行的过程中出现任何连接异常，都会进行重新连接。
-
-
-### 编程指南
-
-***说明1：因为不同的MPC算法的`函数方法`、`函数参数类型`是不尽相同的，在[编译MPC算法](#%E7%BC%96%E8%AF%91)时会生成不同的代理类。***
-
-
-接口：
 ```java
-public class InputRequestPara {
-    public String customer = ""; // tx address
-    public String task_id = ""; // task id
-    public String ir_hash = "";// ir hash
-    public String method = ""; // method
-    public String[] peers = null; // participants
-}
 public interface MpcCallbackInterface {
-    public byte[] input(final InputRequestPara para); // data input
-    public void error(final InputRequestPara para, ErrorCode error); // error notify
-    public void result(final InputRequestPara para, final byte[] data); // result notify
+    public byte[] input(final InputRequestPara para);                    // data input
+    public void error(final InputRequestPara para, ErrorCode error);     // error notify
+    public void result(final InputRequestPara para, final byte[] data);  // result notify
 }
 ```
-
-`MpcCallbackInterface 数据输入，错误通知，结果通知。`
-
-数据提供方务必实现代理类中的`InputImpl`方法，否则计算时拿到的数据都是相关类型的默认值。
-
-在实现`InputImpl`时，您可以去数据库或文件或云上等等取数据，然后，直接通过`ret_value`给基础类型赋值，或者通过`builder.set_XXX`给message结构体进行赋值。
-
-`InputRequestPara 服务端请求时传入的参数。`
-
-在实现InputImpl方法之前，可以在 `MpcCallbackBase_xxxxxxx`做一些通用处理，如保存相关数据。`SDK不做任何存储相关的处理。`
-
-
-Bob方得到计算结果的明文后，会回调`result`方法。
-如果出现错误，会回调`error`方法。
-
-
-#### 示例1
-```java
-    /**
-     * YaoMillionairesProblem(int,int)
-     */
-    final class MPCSamples_YaoMillionairesProblem_int_int_01 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_01 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            int ret_value = 0;
-            // TODO: assemble data
-
-            ret_value = 1000000; // Alice has 1 million
-
-            return Data.Int32(ret_value);
+在用`plang`生成的客户端代码中会生成该接口的实现类，如下：
+```
+abstract class MpcCallbackBase_fbbf2d8c40e87f406991b1d40bdd94dd implements MpcCallbackInterface {
+        public abstract byte[] inputImpl(final InputRequestPara para);
+        
+        public byte[] input(final InputRequestPara para) {
+            // TODO: do what you want to do, before call inputImpl
+            return inputImpl(para);
         }
-    }
 
-    /**
-     * YaoMillionairesProblem(int,int)
-     */
-    final class MPCSamples_YaoMillionairesProblem_int_int_02 extends mpc_f_0588f14217b11e0f77e50d03a88ba866_02 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            int ret_value = 0;
-            // TODO: assemble data
+        public void error(final InputRequestPara para, ErrorCode error) {
+            // TODO: do what you want to do
 
-            ret_value = 2000000; // Bob has 2 million
-
-            return Data.Int32(ret_value);
         }
-    }
+
+        public void result(final InputRequestPara para, final byte[] data) {
+            // TODO: do what you want to do
+        }
+ }
+```
+方法使用说明：
+```
+input:  通过inputImpl方法传入数据参与计算的数据，可以直接通过ret_value给基础类型赋值，或者通过builder.set_XXX给 message 结构体进行赋值；
+error:  计算过程出现的错误会通过该接口返回，用户可以在这里对错误信息进行处理；
+result：目前在计算参与Bob方能够通过该接口获得计算结果，其中`data`是明文的16进制串;
 ```
 
-#### 示例2
-```java
-    /**
-     * EuclideanDistance(Point,Point)
-     */
-    final class MPCSamples_EuclideanDistance_Point_Point_01 extends mpc_f_5ab2b5492eebb9fffe14c94278372bff_01 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            com.abc.sample.Samples.Point.Builder builder = com.abc.sample.Samples.Point.newBuilder();
-            // TODO: assemble data
-
-            builder.setX(10).setY(20); // Alice's position is (10,20)
-
-            return builder.build().toByteArray();
-        }
-    }
-
-    /**
-     * EuclideanDistance(Point,Point)
-     */
-    final class MPCSamples_EuclideanDistance_Point_Point_02 extends mpc_f_5ab2b5492eebb9fffe14c94278372bff_02 {
-        public byte[] inputImpl(final InputRequestPara para) {
-            com.abc.sample.Samples.Point.Builder builder = com.abc.sample.Samples.Point.newBuilder();
-            // TODO: assemble data
-
-            builder.setX(5).setY(15); // Bob's position is (5,15)
-
-            return builder.build().toByteArray();
-        }
-    }
 ```
-更多示例，参考[MPCSamples.java](./privacy-contract/samples/MPCSamples.java)。
+更多示例，参考[MPCSamples.java](../../samples/mpc-data-sdk-client/src/main/java/net/platon/vm/mpc/MPCSamples.java)。
+```
 
+### 计算发起方
 
-## 计算发起方
+说明：以下涉及的方法均在由`plang`编译获得代理类`ProxyXXX.java`中使用。
 
-初步使用，参考[步骤6 发起计算](#%E6%AD%A5%E9%AA%A46-%E5%8F%91%E8%B5%B7%E8%AE%A1%E7%AE%97)。
+**1.发起计算**
 
-### 编程指南
-
-
-有一些编程示例，源码文件中有详细的注释，请参考[Client1.java](./privacy-contract/java/Client1.java), [Client2.java](./privacy-contract/java/Client2.java), [Client3.java](./privacy-contract/java/Client3.java)。
-
-还有一个样例的命令行工具，参考下面章节。
-
-
-### 编程API
-
-1. 发起计算
 ```java
 public String startCalc(Method method)
 public String startCalc(Method method, int retry)
 ```
-    method 要调用的方法，每一个算法中的方法都不相同。Method定义在生成的代理类中。
-    返回交易哈希。
-    根据哈希，可以获取任务ID，获取交易回执，获取结果密文等。
-    如果返回null，您可以选择重发或者放弃。默认retry为0。
+函数功能：
+ * 通过该方法发起计算，并返回交易hash，根据该交易hash，可以获取计算任务ID、交易回执、结果密文等。
 
-2. 获取任务ID
+参数说明：
+
+* `method` 发起计算调用的方法，Method定义在生成的代理类中；
+* `retry` 重发次数，如果返回为null,会从发交易，直到返回的不为空，或者达到重发次数；默认retry为0;
+* 返回交易hash；
+
+**2.获取任务ID**
+
 ```java
 public String getTaskId(String transactionHash)
 public String getTaskId(String transactionHash, long timeout)
 ```
+函数功能：
+ * 根据交易hash，获取计算任务Id,后续可以通过任务Id查询结果。
 
-    transactionHash startCalc返回的交易哈希。
-    timeout 最小0，最大180s。
-    返回任务ID。
+参数说明：
+* `transactionHash` 发起计算方法`startCalc`返回的交易哈希；
+* `timeout` 超时时间，最小0，最大180s；
+* 返回值为任务ID；
 
-3. 获取交易回执
+**3.获取交易回执**
+
 ```java
-public TransactionReceipt getTransactionReceipt(String transactionHash)
+public TransactionReceipt getTransactionReceipt(String transactionHash);
+```
+函数功能：
+ * 根据交易hash，获取交易回执。
+
+参数说明：
+* `transactionHash` 发起计算方法`startCalc`返回的交易哈希；
+* 返回交易回执。
+
+**注意：如果计算成功，返回的交易回执中logs参数不为空，否则表示计算失败，如下：**
+
+```
+logs: [{
+      address: "0xb136a7190dd23c57c1d8f07011174af3bbe3cfe2",
+      blockHash: "0x7b59c274d6e4e67cbee9e92e754ada44e6ff88fe4de632680758a3d6eb9eecc0",
+      blockNumber: 4977,
+      data: "0xf84301b84064396361306232363866376163336339323732313565666234636335653038393339336631376631663336363765656666313664396536653836313866353137",
+      logIndex: 0,
+      removed: false,
+      topics: ["0x9938524d0b7638d8cb06ef86cc46ae3074007aea703ce237efe1470b6bdb5f31"],
+      transactionHash: "0x9bbf80f7d976e422472bd3cb3b96eb9fc71116c581da31da5102928db3fe4db3",
+      transactionIndex: 0
+  }],
 ```
 
-    transactionHash startCalc返回的交易哈希。
-    返回交易回执。
-
-4. 获取结果密文
+**4.获取结果密文**
 ```java
 public String getResultByTransactionHash(String transactionHash)
 public String getResultByTransactionHash(String transactionHash, long timeout)
 public String getResultByTaskId(String taskId)
 public String getResultByTaskId(String taskId, long timeout)
 ```
+函数功能：
+ * 根据交易hash或者任务ID，查询计算结果，结果是用计算发起方的公钥加密(ECIES)后的密文。
 
-    transactionHash startCalc返回的交易哈希。
-    taskId getTaskId返回的任务ID。
-    timeout 最小0，最大180s。
-    返回的是结果公钥加密(ECIES)后的密文。
+参数说明：
+* `transactionHash` 发起计算方法`startCalc`返回的交易哈希；
+* `taskId` `getTaskId`返回的任务ID。
+* `timeout` 超时时间，最小0，最大180s。
+* 返回计算结果密文
 
-5. 获取结果明文
+
+**5.获取结果明文**
 ```java
 public int getInt32(String cipher)
 public long getInt64(String cipher)
 // getUInt32 getUInt64 getBool getFloat getDouble getString ... 
 public com.abc.sample.Samples.Foo getFoo(String cipher)
-public com.abc.sample.Samples.Bar getBar(String cipher)
 // ...
 ```
+函数功能：
+* 该类接口将获取到的密文进行解密之后转换为相应的基本类型，或者自定义的`protobuf`结构体。其中基本类型的的转换在`mpc-proxy-sdk`中已经进行封装，而自定义的`protobuf`结构体的转换在`plang`编译获得的java文件中生成，可以直接使用。
+  
 
-    cipher 密文字符串。
-    返回结果明文并解析到基本类型或message结构体。
+参数说明：
+* `cipher` 密文字符串。
+* 返回基本类型或结构体。
 
-6. 其他
+**注意：由于该方法中需要将密文解析为明文，需要计算发起方才能通过该方法获取明文，非计算发起方调用此方法会因无法解密而报错！**
+
+**6.其他**
 ```java
 public static void showMethodMap()
 ```
+函数功能：     
+* 显示函数方法名，函数原型，函数枚举。
 
-    显示函数方法名，函数原型，函数枚举。
 
 ```java
 public String getPlainText(String cipher)
 ```
-
-    传入密文，获取结果明文(16进制字符串)。这个在知道私钥和密文的情况下即可使用。
-
-
-***说明1：如果是`非计算发起方`查询结果，除非有`计算发起方`的私钥，否则拿到的只是加密后的结果。***
-
-***说明2：因为不同的MPC算法的`函数方法`、`函数返回类型`是不尽相同的，在[编译MPC算法](#%E7%BC%96%E8%AF%91)时会生成不同的代理类，其中基本类型的解密包含在SDK中。***
+函数功能：     
+* 传入密文，获取结果明文(16进制字符串)。这个在知道私钥和密文的情况下即可使用。
 
 
-### 样例工具
-
-***再次说明，这个工具是基于samples/Samples的。供开发测试人员使用。如果你的MPC算法不是Samples，请参考[编程指南](#%E7%BC%96%E7%A8%8B%E6%8C%87%E5%8D%97-1)自行编写相关代码。***
-
-[源码在这里](./privacy-contract/java/Client.java)。
-
-执行`java -jar xxxxxx-tool.jar --help`会显示帮助信息，使用时参考之即可。文档可能未及时更新，请以程序的输出为准，示例如下：
-```
-==== Method Map Beg ====
-CompareAge    CompareAge(int,int)    boolean_CompareAge_int_int
-YaoMillionairesProblem    YaoMillionairesProblem(int,int)    boolean_YaoMillionairesProblem_int_int
-EuclideanDistance    EuclideanDistance(Foo,Foo)    int_EuclideanDistance_Point_Point
-==== Method Map End ====
-
-===================== Usage =====================
--h             --help: Show this help
-
--s           --sample: Is run mpc sample
-
--w       --walletPath: Wallet path
--p       --walletPass: Wallet password
--c              --url: The url connect to PlatON node
-
--a  --contractAddress: MPC contract address
--n        --threadNum: Thread number, default 1, for performance test
--i              --api: MPC client api
-                       =startCalc(method)
-                       =startCalc2(method)
-                       =getTaskId(transactionHash)
-                       =getResultByTaskId(taskId)
-                       =getResultByTransactionHash(transactionHash)
-                       =getPlainText(cipher)
--m           --method: MPC method
-```
-
-***补充说明***
-
-选项walletPath/walletPass/api必须，这时可以做一些简单的查询类工作。
-交易或者查询指定合约地址时，url/contractAddress/method必须。
-不要混用任务ID与交易哈希。
-
---api
-​    
-    此选项除了 getPlainText 外，其余都需要 contractAddress；startCalc/startCalc2只有在交易时才有效，其中startCalc立即返回，startCalc2会等待结果或超时(180s)返回。
-
---method
-
-    获取结果时，请别忘记它。
-    当与getResult*一起使用时，除非是计算发起方调用，否则只能拿到密文，并且Invalid MAC异常。
-
-
-#### 示例
-
-
-以下操作都在`工程private-contract-sdk/samples`目录下。结构如下。
-```
-private-contract-sdk/samples
-├── config
-│   └── 60ceca9c1290ee56b98d4e160ef0453f7c40d219
-└── mpc-proxy-sdk-tool
-    ├── dependency-reduced-pom.xml
-    ├── logs
-    ├── mpc-proxy-sdk-tool.iml
-    ├── pom.xml
-    ├── src
-    └── target
-```
-
-使用前准备工程，
-1. 编译
-```bash
-> cd mpc-proxy-sdk-tool
-> mvn package
-> cd ..
-```
-2. 钱包路径
-
-假设钱包路径为`config/60ceca9c1290ee56b98d4e160ef0453f7c40d219`里，密码为`11111111`。
-
-3. 节点json-rpc url
-
-假设url为`http://1.1.1.1:11111`。
-
-4. 合约地址
-
-假设合约地址为`0x1546f7e1ab94c797d62c07e2108aa14557bd7575`。
-
-5. 要调用的方法
-
-假设为`TestAdd`。
-
-6. 使用
-
-> 为了方便，下面
-> 1. 用 tool.jar 代替 mpc-proxy-sdk-tool/target/mpc-proxy-sdk-tool-1.0-SNAPSHOT.jar。
-> 
-> 2. 用 /path/to/wallet 代替 ./config/60ceca9c1290ee56b98d4e160ef0453f7c40d219。
-
-
-- 知道密文，获取明文
-```bash
-java -jar tool.jar --walletPath=/path/to/wallet --walletPass=11111111 --api="getPlainText(04d07c28c90bbb24505f985d66b08aea71b23d75489f84a9c2a81d7d10b2981564beb65c11337698f3236bf8947078399d0377bdf7c8de619a827d56a97c98edde350efd6e172a82c08307a6b80a7c163b62e03f8aa7d37a4a2fb5521af4c242b590d70afe5314edf53fb92d500a526abad8d8a5b1)"
-```
-
-- 发起交易，立即返回
-```bash
-java -jar tool.jar --walletPath=/path/to/wallet --walletPass=11111111 --url=http://1.1.1.1:11111 --contractAddress=0x1546f7e1ab94c797d62c07e2108aa14557bd7575 --api="startCalc(TestAdd)"
-```
-
-- 发起交易，等待结果
-```bash
-参考上一条，使用startCalc2。
-```
-
-- 手动获取任务ID
-```bash
-java -jar tool.jar --walletPath=/path/to/wallet --walletPass=11111111 --url=http://1.1.1.1:11111 --contractAddress=0x1546f7e1ab94c797d62c07e2108aa14557bd7575 --api="getTaskId(0xb899e31b583270e6e05e76d21ef1b302b3a4040f0d45a1fdef0fb07256d9e7a1)"
-```
-
-- 手动获取结果，通过交易哈希
-```bash
-java -jar tool.jar --walletPath=/path/to/wallet --walletPass=11111111 --url=http://1.1.1.1:11111 --contractAddress=0x1546f7e1ab94c797d62c07e2108aa14557bd7575 --api="getResultByTransactionHash(0xb899e31b583270e6e05e76d21ef1b302b3a4040f0d45a1fdef0fb07256d9e7a1)" --method=TestAdd
-```
-
-- 手动获取结果，通过任务ID
-```bash
-java -jar tool.jar --walletPath=/path/to/wallet --walletPass=11111111 --url=http://1.1.1.1:11111 --contractAddress=0x1546f7e1ab94c797d62c07e2108aa14557bd7575 --api="getResultByTaskId(f0e72bd3fd194e10d62348ba886c8241ee8b4f1b748f688a5d0649a4e337028c)" --method=TestAdd
-```
-
-## 附注
-
-一些暂时或无法归类、或者补充说明、或者解释说明、或者一些TODO-LIST放在这里。
-
-
-1. 任意数据提供方可以随时启动或停止
-2. SDK的启动顺序与vm的启动顺序无关
-3. 只有Bob才会发签名交易，将结果上链
-4. 在数据提供方(客户端)还没有连接到vm之前，发起的计算任务将直接丢弃
-
-
-**在使用或测试时，定位问题时，在搜索日志文件时，有以下关键词需要注意一下：**
-
-| keyword      | description                                               |
-| ------------ | --------------------------------------------------------- |
-| CGO INIT     | 节点初始化vm                                              |
-| CGO CALC     | 节点调用vm，准备要开始计算了                              |
-| init step    | mpc engine 初始化步骤                                     |
-| process step | mpc 准备计算到计算完成的处理步骤                          |
-| TASK BEG     | 任务准备好始计算了                                        |
-| TASK END     | 任务计算完成，如果Bob方中的status为PROCESS_OK则说明成功了 |
-
-
-在`TASK END`中，返回下列关于任务(TASK)的status，则说明在某一过程中失败了：
-
-| status                   | description           | Alice/Bob |
-| ------------------------ | --------------------- | --------- |
-| PROCESS_INIT             | -                     | ALL       |
-| PROCESS_FAILED           | -                     | ALL       |
-| PROCESS_SET_CALLBACK     | 设置回调              | ALL       |
-| PROCESS_GET_INPUT        | 获取输入数据          | ALL       |
-| PROCESS_RUN_FUNCTION     | 调用MPC算法           | ALL       |
-| PROCESS_NOTIFY_RESULT    | 结果通知给数据方(Bob) | Bob       |
-| PROCESS_ENCRYPT          | ECIES加密             | Bob       |
-| PROCESS_SIGN_TRANSACTION | 数据方(Bob)签名       | Bob       |
-| PROCESS_SEND_TRANSACTION | 发送签名交易          | Bob       |
-| PROCESS_OK               | 成功                  | ALL       |
-
-
-``只有Alice方和Bob方的status都是PROCESS_OK才是成功的。``
