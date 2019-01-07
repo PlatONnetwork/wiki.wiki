@@ -68,7 +68,7 @@ Todo.
 The Ubuntu build environment needs to meet the following requirements:
 - System version: `Ubuntu 16.04.1 above`
 - git：`2.19.1 above`
-- Compiler: `gcc(4.8.0+)`
+- Compiler: `gcc(4.9.2+)`
 - go language development kit: `go(1.7+)`
 
 The PlatON compilation and installation process is as follows:
