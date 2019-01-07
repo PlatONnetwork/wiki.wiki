@@ -23,7 +23,7 @@ This document is mainly an introduction to Wasm contract development guide under
 * [Write your first Wasm contract](_setting-up-Wasm-Contract-dev-env#write-contract)
 * [Deploying contracts and Testing](_setting-up-Wasm-Contract-dev-env#deploy-and-test)
 
-Common issues
+## Common issues
 
 **Unable to deploy contract**
 
