@@ -361,7 +361,7 @@ $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 
 | :------------ | :------------ |
 | --mpc       | （必选）开启mpc计算功能 |
 | --mpc.actor | （可选）mpc计算指定钱包地址，与隐私合约参与方地址保持一致（可通过rpc接口eth_setActor(Address)进行设置） |
-| --mpc.ice   | （可选）mpc节点初始化ice配置。配置文件为 {mpc-ice-config-file} |
+| --mpc.ice   | （可选）mpc节点初始化ice配置。配置文件为 ./{mpc-ice-config-file} |
 
 2.若节点启动时，启用 `--mpc.ice` 选项，则需要预先在节点工作目录下配置 `{mpc-ice-config-file}` 文件，用以配置 `MPC通信端口`；否则不需要配置，保持默认端口即可。文件配置如下
 
