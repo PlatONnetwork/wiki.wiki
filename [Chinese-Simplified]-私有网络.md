@@ -352,7 +352,7 @@ $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 
 
 1.增加如下参数选项以显式声明开启MPC计算功能
 ```
---mpc --mpc.ice ./cfg.server1.config --mpc.actor 0xa7e6d8a00ba33ea732b2c924e1edc4e4b753e9ca
+--mpc --mpc.ice ./{mpc-ice-config-file} --mpc.actor 0xa7e6d8a00ba33ea732b2c924e1edc4e4b753e9ca
 ```
 
 选项说明：
@@ -360,15 +360,28 @@ $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 
 | 选项 | 描述 |
 | :------------ | :------------ |
 | --mpc       | （必选）开启mpc计算功能 |
-| --mpc.actor | （可选）mpc计算指定钱包地址，与合约参与指定地址保持一致（可通过rpc接口eth_setActor(Address)进行设置） |
-| --mpc.ice   | （可选）mpc节点初始化ice配置（不指定则mpc计算默认启动8201端口）|
+| --mpc.actor | （可选）mpc计算指定钱包地址，与隐私合约参与方地址保持一致（可通过rpc接口eth_setActor(Address)进行设置） |
+| --mpc.ice   | （可选）mpc节点初始化ice配置。配置文件为 {mpc-ice-config-file} |
 
-2.若启用 `--mpc.ice` 选项，则需预先在节点工作工作目录下配置 `cfg.server1.config` 文件。
+2.若节点启动时，启用 `--mpc.ice` 选项，则需要预先在节点工作目录下配置 `{mpc-ice-config-file}` 文件，用以配置 `MPC通信端口`；否则不需要配置，保持默认端口即可。文件配置如下
+
 ```
 MpcNode.Server.Endpoints=default -p 8201
 ```
 
-3.-p 后面的8201端口可自行修改，但不可与系统其他端口重复。
+**注意**：
+
+** `-p` 后面的端口默认8201，可自行修改但不可与系统其他端口重复。**
+
+3.这里因为两个节点部署在同一台机器上，所以指定两个端口用以区分。
+
+```
+$ touch cfg.server0.config
+$ echo "MpcNode.Server.Endpoints=default -p 10001" > cfg.server0.config
+
+$ touch cfg.server1.config
+$ echo "MpcNode.Server.Endpoints=default -p 10002" > cfg.server1.config
+```
 
 4.查看日志./log/platon_mpc_xxx.log(xxx为当前节点进程号)如打印如下：
 ```
