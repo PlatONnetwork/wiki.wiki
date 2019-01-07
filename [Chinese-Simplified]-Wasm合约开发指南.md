@@ -5,7 +5,7 @@
 
 PlatON 本质上是一个去中心化拓扑结构下的 `Serverless` 架构分布式服务平台。Wasm合约则是部署于其上的 FaaS (Functions as a Service) 应用。用户只需要提交合约代码到 PlatON 平台，就可以对外发布服务，且只需为执行代码过程中消耗的资源支付能量。
 
-Wasm合约采用`c++`语法进行合约的编写，为了更好与PlatON平台的进行整合，同时提供了丰富的类库 —— [Wasm合约内置库](https://pwasmdoc.platon.network/)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
+Wasm合约采用`c++`语法进行合约的编写，为了更好与PlatON平台的进行整合，同时提供了丰富的类库 —— [Wasm合约内置库](https://pwasmdoc.platon.network/modules.html)。结合二者可以让我们更容易的编写出高性能、功能强大的智能合约。
 
 ### PlatON 虚拟机
 
