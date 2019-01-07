@@ -88,7 +88,7 @@ PlatON编译安装过程如下：
 $ gcc --version
 ```
 
-如果gcc版本低于4.8.0，需要升级gcc。
+如果gcc版本低于4.9.2，需要升级gcc。
 
 ```
 $ sudo apt-get update
