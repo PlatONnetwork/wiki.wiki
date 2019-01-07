@@ -345,9 +345,9 @@ $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 
 
 像单节点一样，为使程序在Linux平台上后台不挂起运行，可按如下方式来启动节点：
 ```bash
-$ nohup ./platon ... --datadir ./data0 ... --nodekey "./data0/platon/nodekey" > node0.log 2>&1 &
+$ nohup ./platon ... --nodekey "./data0/platon/nodekey" > node0.log 2>&1 &
 
-$ nohup ./platon ... --datadir ./data1 ... --nodekey "./data1/platon/nodekey" > node1.log 2>&1 &
+$ nohup ./platon ... --nodekey "./data1/platon/nodekey" > node1.log 2>&1 &
 ```
 每次 nohup 执行后同样需按下回车键。
 
