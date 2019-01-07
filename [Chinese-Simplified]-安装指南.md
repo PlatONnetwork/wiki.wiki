@@ -77,7 +77,7 @@ $ mv platon-linux-amd64 ~/platon-node/platon
 Ubuntu编译环境需要符合以下条件：
 - 系统版本：`Ubuntu 16.04.1 以上`
 - git：`2.19.1以上`
-- 编译器：`gcc(4.8.0+)`
+- 编译器：`gcc(4.9.2+)`
 - go语言开发包：`go(1.7+)`
 
 PlatON编译安装过程如下：
