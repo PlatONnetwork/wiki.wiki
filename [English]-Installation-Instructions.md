@@ -77,7 +77,7 @@ The PlatON compilation and installation process is as follows:
 ```
 $ gcc --version
 ```
-If the gcc version is lower than 4.8.0, you need to upgrade it:
+If the gcc version is lower than 4.9.2, you need to upgrade it:
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade gcc
