@@ -165,13 +165,13 @@ $ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 -
 8.后台不挂起运行
 一般情况下，platon 进程一直在前台进行，这样我们就不能进行其他操作了，并且如果中途退出该终端，程序将退出。
 
-Windows不支持后台运行。
-
 Ubuntu下以nohup方式启动程序：
 ```
 $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data/platon/nodekey" &
 ```
 当shell中提示nohup成功后再按下一次回车，确保不会因为误关闭终端引起的进程退出。
+
+**Windows不支持后台运行。**
 
 ## PlatON 集群环境
 `PlatON集群`是有多节点参与的网络环境，这里我们假设你已经可以构建一个PlatON单节点。并且，我们将构建的是两个节点组成的网络。更多的节点在操作流程上类似。
@@ -340,6 +340,16 @@ $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 
 ```
 
 8.当两个节点都提示共识成功，区块插入到链，则集群环境启动成功。
+
+9.不挂起运行
+
+像单节点一样，为使程序在Linux平台上后台不挂起运行，可按如下方式来启动节点：
+```bash
+$ nohup ./platon ... --datadir ./data0 ... --nodekey "./data0/platon/nodekey" > node0.log 2>&1 &
+
+$ nohup ./platon ... --datadir ./data1 ... --nodekey "./data1/platon/nodekey" > node1.log 2>&1 &
+```
+每次 nohup 执行后同样需按下回车键。
 
 ## 为节点启用MPC功能
 
