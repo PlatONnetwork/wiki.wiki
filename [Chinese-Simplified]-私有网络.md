@@ -256,7 +256,7 @@ $vi /etc/profile
 
 - 添加环境变量
 ```bash
-export LD_LIBRARY_PATH=$PATH:/home/XXXX/platon-node/mpclib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
 ```
 其中，`XXXX` 在本机为 platon 用户。开发者需改为自己登录的用户。
 
