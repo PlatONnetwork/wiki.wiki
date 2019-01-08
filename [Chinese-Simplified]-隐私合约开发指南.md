@@ -581,7 +581,7 @@ public static void main(String[] args) {
 更多细节与描述参考完整工程[mpc-proxy-sdk](https://github.com/PlatONnetwork/privacy-contract-sdk/blob/master/README.md)。
 
 ## 深入理解隐私合约编程
-了解更多隐私合约开发细节，请参考：[隐私合约编程指南](privacy-contract/_MPC-Dev-Guide)
+了解更多隐私合约开发细节，请参考：[隐私合约编程指南](_MPC-Dev-Guide)
 
 -----------------------
 [百万富翁问题]:https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_Problem
