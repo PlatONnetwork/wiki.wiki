@@ -309,22 +309,22 @@ $ ./plang foo_sample.cpp -mpcc foo_contract.cpp -java-code ./ -config ./config.j
 
 ```bash
 {
-     "invitor":"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219",
-     "parties":["0x60ceca9c1290ee56b98d4e160ef0453f7c40d219", "0x3771c08952f96e70af27324de11bb380ec388ec3"],
+     "invitor":"0x9a568e649c3a9d43b7f565ff2c835a24934ba447",
+     "parties":["0x9a568e649c3a9d43b7f565ff2c835a24934ba447", "0xce3a4aa58432065c4c5fae85106aee4aef77a115"],
      "method-price":{"foo_abs":200},
-     "profit-rules":{"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219":1, "0x3771c08952f96e70af27324de11bb380ec388ec3":2},
-     "urls":{"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219":"DirectNodeServer:default -h 10.10.8.155 -p 10001",
-             "0x3771c08952f96e70af27324de11bb380ec388ec3":"DirectNodeServer:default -h 10.10.8.155 -p 10002"}
+     "profit-rules":{"0x9a568e649c3a9d43b7f565ff2c835a24934ba447":1, "0xce3a4aa58432065c4c5fae85106aee4aef77a115":2},
+     "urls":{"0x9a568e649c3a9d43b7f565ff2c835a24934ba447":"DirectNodeServer:default -h 127.0.0.1 -p 10001",
+             "0xce3a4aa58432065c4c5fae85106aee4aef77a115":"DirectNodeServer:default -h 127.0.0.1 -p 10002"}
 }
 ```
 
 配置文件字段简述：
 
-- `invitor` ：计算发起方地址
-- `parties`：计算参与方地址列表
-- `method-price`：每个合约函数的价格
+- `invitor` ：计算发起方地址，parties 之一
+- `parties`：计算参与方地址列表，目前只支持两方参与
+- `method-price`：为每个合约函数定价
 - `profit-rules`：利润分配比例
-- `urls`：参与方RPC服务地址信息。其值为json对象，值的key为计算参与方地址，值的value为设定RPC服务地址信息的字符串。其中`-h` 和 `-p` 分别为节点地址和RPC服务端口。
+- `urls`：计算参与方MPC服务地址信息。其值为json对象，值的key为计算参与方地址；值的value为字符串，用来设置MPC服务地址信息，其中 `DirectNodeServer` 固定，`-h` 和 `-p` 分别为节点地址和MPC服务端口。MPC端口在[这里](%5bChinese-Simplified%5d-%e7%a7%81%e6%9c%89%e7%bd%91%e7%bb%9c#为节点启用MPC功能)设定。
 
 **提示**：
 
