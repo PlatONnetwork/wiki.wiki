@@ -2,12 +2,6 @@
     - [简介](#%E7%AE%80%E4%BB%8B)
     - [架构](#%E6%9E%B6%E6%9E%84)
     - [组件介绍](#%E7%BB%84%E4%BB%B6%E4%BB%8B%E7%BB%8D)
-        - [Privacy App](#privacy-app)
-        - [PlatON](#platon)
-        - [Privacy Contract](#privacy-contract)
-        - [MPC VM](#mpc-vm)
-        - [Privacy Data Service](#privacy-data-service)
-        - [Data Source](#data-source)
     - [快速开始](#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
         - [百万富翁问题](#%E7%99%BE%E4%B8%87%E5%AF%8C%E7%BF%81%E9%97%AE%E9%A2%98)
         - [准备工作环境](#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C%E7%8E%AF%E5%A2%83)
@@ -23,10 +17,11 @@
         - [隐私应用客户端实现](#%E9%9A%90%E7%A7%81%E5%BA%94%E7%94%A8%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%AE%9E%E7%8E%B0)
     - [深入理解隐私合约编程](#%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e7%bc%96%e7%a8%8b)
 -----------------
-# PlatON 隐私合约开发
+#  PlatON 隐私合约开发
+
 ## 简介
 
-[PlatON](%5bChinese-Simplified%5d+%e5%bf%ab%e9%80%9f%e6%8c%87%e5%8d%97) 平台作为下一代`Trustless`安全数据计算架构，为实现隐私计算提供了基础设施，**MPC**（安全多方计算）为隐私计算提供安全执行的协议实现。PlatON公链网络和外部计算网络组合成一个数据为中心的复合网络，为用户提供安全计算服务，实现数据的价值的流动。在 `PlatON`平台上，**MPC计算虚拟机**（`MPC VM`）作为 PlatON 计算架构中关键组件，其使用**隐私合约**进行`MPC`计算，并提供了稳定的运行时服务。
+[PlatON](%5bChinese-Simplified%5d+%e5%bf%ab%e9%80%9f%e6%8c%87%e5%8d%97) 平台作为下一代`Trustless`安全数据计算架构，为实现隐私计算提供了基础设施，安全多方计算(`MPC`) 为隐私计算提供安全执行的协议实现。PlatON公链网络和外部计算网络组合成一个数据为中心的复合网络，为用户提供安全计算服务，实现数据的价值的流动。在 `PlatON`平台上，**MPC计算虚拟机**(`MPC VM`) 作为 PlatON 计算架构中关键组件，其使用**隐私合约**进行`MPC`计算，并提供了稳定的运行时服务。
 
 ## 架构
 
@@ -36,50 +31,61 @@
 
 参照上图架构，下面分别介绍组件
 
-### Privacy App
-隐私应用客户端，需要基于隐私客户端SDK进行开发，提供给外部用户发起隐私计算、查询计算结果等
+- Privacy App
 
-### PlatON
-PlatON区块链客户端节点（如：A和B），提供区块链核心功能及隐私合约虚拟机(**MPC VM**)
+  隐私应用客户端，需要基于隐私客户端SDK进行开发，提供给外部用户发起隐私计算、查询计算结果等
 
-### Privacy Contract
-**隐私合约** 是PlatON上一种特殊的安全多方计算（MPC）合约，使用`C++`语言进行开发，运行在`PlatON`公链节点的 MPC计算虚拟机（`MPC VM`）里。隐私合约借助PlatON平台安全多方计算（MPC）的能力，实现了对计算方数据的隐私保护，并提供了安全多方计算服务。进一步了解，请参考：[深入理解隐私合约编程](#%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e7%bc%96%e7%a8%8b)
+- PlatON
 
-### MPC VM
-MPC计算虚拟机，提供隐私合约运行时环境，并在底层执行MPC计算对象，实现MPC算法，其依托于PlatON节点服务提供的计算任务服务
+  PlatON区块链客户端节点，提供区块链核心功能及隐私合约虚拟机(**MPC VM**)
 
-### Privacy Data Service
-隐私数据服务，基于隐私数据SDK，数据提供方需要实现数据输入服务和相关交易服务，该服务与`MPC VM`关联起来，参与MPC计算。进一步了解，请参考：[深入理解隐私合约编程](#%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e7%bc%96%e7%a8%8b)
+- Privacy Contract
 
-### Data Source
-数据源，为隐私数据服务提供原始数据流（如数据库，文件，网络流等），是隐私数据的来源
+  隐私合约，其是PlatON上一种特殊的安全多方计算(MPC) 合约，使用`C++`语言进行开发，运行在`PlatON`公链节点的 MPC计算虚拟机(`MPC VM`) 里。隐私合约借助PlatON平台安全多方计算(MPC) 的能力，实现了对计算方数据的隐私保护，并提供了安全多方计算服务。进一步了解，请参考：[深入理解隐私合约编程](#%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e7%bc%96%e7%a8%8b)
+
+- MPC VM
+
+  MPC计算虚拟机，提供隐私合约运行时环境，并在底层执行MPC计算对象，实现MPC算法，其依托于PlatON节点服务提供的计算任务服务
+
+- Privacy Data Service
+
+  隐私数据服务，基于隐私数据SDK，数据提供方需要实现数据输入服务和相关交易服务，该服务与`MPC VM`关联起来，参与MPC计算。进一步了解，请参考：[深入理解隐私合约编程](#%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e7%bc%96%e7%a8%8b)
+
+- Data Source
+
+  数据源，为隐私数据服务提供原始数据流（如数据库，文件，网络流等），是隐私数据的来源
 
 
 ## 快速开始 
 现在使用MPC领域的经典案例[百万富翁问题]快速开始...
 
-### [百万富翁问题]
+### 百万富翁问题
 
 **案例表述**：两个百万富翁`Alice`和`Bob`想知道他们两个谁更富有，但他们都不想让对方知道自己财富的任何信息。
+
 **解决方案**：使用`MPC`计算，两个富翁可以在不知道对方具体财产的情况下，与对方进行比较，并计算出谁最大（最富有）。
 
-基于PlatON[隐私合约]()，可以很方便地使用MPC解决百万富翁问题，现在我们快速开始了...
+基于PlatON隐私合约，可以很方便地使用MPC解决百万富翁问题，现在我们快速开始了...
 
 ### 准备工作环境
 **以Ubuntu16.04操作系统为例搭建开发环境**
 
 隐私合约工程的构建依赖以下几个组件：
-- PlatON节点
-  `PlatON`区块链系节点客户端，提供区块链的核心功能，这里需要开启MPC能力
+1. PlatON节点
 
-- protobuf
-  [protobuf]提供`proto`格式消息打包和解包能力
+`PlatON`区块链节点客户端，提供区块链的核心功能，这里需要开启MPC能力
 
-- plang编译器
-  `plang` 是`PlatON`定制的编译器前端，用来隐私合约编译后输出WASM智能合约、JAVA代理程序
+2. protobuf
 
-- emp-tool库
-  使用`emp-tool`提供核心的MPC计算对象，实现MPC计算
+[protobuf] 提供 `.proto` 格式消息打包和解包能力
+
+3. plang编译器
+
+`plang` 是`PlatON`定制的编译器前端，用来隐私合约编译后输出WASM智能合约、JAVA代理程序
+
+4. emp-tool库
+
+使用`emp-tool`提供核心的MPC计算对象，实现MPC计算
 
 #### 安装PlatON节点
 
@@ -88,7 +94,7 @@ MPC计算虚拟机，提供隐私合约运行时环境，并在底层执行MPC�
 #### 安装emp-tool
 克隆emp-tool仓库：
 ```bash
-git clone https://github.com/PlatONnetwork/emp-tool.git
+$ git clone https://github.com/PlatONnetwork/emp-tool.git
 ```
 emp-tool/include目录包含所需头文件：
 ```bash
@@ -112,13 +118,13 @@ include/
 克隆protobuf仓库，MPC库要求`protobuffer`使用`v3.5.2`版本，编译、安装如下:
 ```bash
 # 下载v3.5.2代码
-git clone https://github.com/protocolbuffers/protobuf.git --recursive
-cd protobuf
-git checkout v3.5.2
+$ git clone https://github.com/protocolbuffers/protobuf.git --recursive
+$ cd protobuf
+$ git checkout v3.5.2
 # 编译安装
-mkdir -p build
-cd build && cmake ..
-sudo make && make install
+$ mkdir -p build
+$ cd build && cmake ..
+$ sudo make && make install
 ```
 
 ### 隐私合约
@@ -151,8 +157,6 @@ bool YaoMillionairesProblem(int money1, int money2) {
 } 
 ```
 保存为文件`YaoMillionairesProblem.cpp`
-
-
 
 #### 隐私合约编译
 
