@@ -15,15 +15,15 @@ $ mkdir -p ~/platon-node
 
 The Ubuntu runtime environment needs to meet the following requirements:
 - System version: `Ubuntu 16.04.1 above`
-- go language development kit: `go(1.7+)`
+- go language development kit: `go(1.11+)`
 
 1. First check if the go language development kit is installed.
 ```
 $ go version
 ```
 If the prompt is empty, it means that golang is not installed. If so, install it with the following steps.
-If golang is already installed and the version is 1.7 and above, skip the following steps.
-If golang version is lower than 1.7, you need to execute `whereis go` to find the installation directory and delete it before installing.
+If golang is already installed and the version is 1.11 and above, skip the following steps.
+If golang version is lower than 1.11, you need to execute `whereis go` to find the installation directory and delete it before installing.
 
 2. Download golang package
 ```
@@ -48,7 +48,7 @@ $ source ~/.bash_profile
 6. Verify that `golang` was installed successfully:
 ```
 $ go version
-Go version go1.11.4 linux/amd64
+Go version go1.11.1 linux/amd64
 ```
 If the prompt is not empty, it means that golang was installed successfully. 
 
@@ -69,7 +69,7 @@ The Ubuntu build environment needs to meet the following requirements:
 - System version: `Ubuntu 16.04.1 above`
 - git：`2.19.1 above`
 - Compiler: `gcc(4.9.2+)`
-- go language development kit: `go(1.7+)`
+- go language development kit: `go(1.11+)`
 
 The PlatON compilation and installation process is as follows:
 
@@ -108,7 +108,7 @@ C:\Users\PlatON> mkdir D:\platon-node
 ```
 
 The Windows runtime environment needs to meet the following requirements:
-- go language development kit: `go(1.7+)`
+- go language development kit: `go(1.11+)`
 - mingw: `mingw(V6.0.0)`
 
 Open the command prompt with administrator privileges. Install golang and mingw using Chocolatey. If you don't have Chocolatey, you can follow the instructions on [Chocolatey](https://chocolatey.org).
@@ -117,10 +117,10 @@ Open the command prompt with administrator privileges. Install golang and mingw 
 C:\Users\PlatON> choco install golang
 C:\Users\PlatON> choco install mingw
 ```
-Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. After installation, please make sure that the installed version of Go is 1.7 (or higher).
+Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. After installation, please make sure that the installed version of Go is 1.11 (or higher).
 ```
 C:\Users\PlatON> go version
-go version go1.11.4 windows/amd64
+go version go1.11.1 windows/amd64
 ```
 
 There are three installation methods on Windows.
@@ -137,12 +137,12 @@ Todo.
 ### Installing from source
 The Windows build environment needs to meet the following requirements:
 - git:`2.19.1`
-- go language development kit: `go(1.11.1+)`
+- go language development kit: `go(1.11+)`
 - mingw: `mingw(V6.0.0)`
 
 The compilation process is as follows:
 
-1. We use the Chocolatey package manager to install the required build tools. If you don't have Chocolatey, follow the instructions on [Chocolatey] (https://chocolatey.org).
+1. We use the Chocolatey package manager to install the required build tools. If you don't have Chocolatey, follow the instructions on [Chocolatey](https://chocolatey.org).
 
 2. Open a command prompt with administrator privileges and install git:
 ```
