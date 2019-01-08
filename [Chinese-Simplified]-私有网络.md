@@ -413,8 +413,8 @@ $ echo "MpcNode.Server.Endpoints=default -p 10002" > cfg.server1.config
 
 5.启动节点
 ```
-$ nohup ./platon ... --nodekey "./data0/platon/nodekey" --mpc --mpc.ice ./{mpc-ice-config-file} --mpc.actor 0x9a568e649c3a9d43b7f565ff2c835a24934ba447 >> node0.log 2>&1 &
-$ nohup ./platon ... --nodekey "./data1/platon/nodekey" --mpc --mpc.ice ./{mpc-ice-config-file} --mpc.actor 0xce3a4aa58432065c4c5fae85106aee4aef77a115 >> node1.log 2>&1 &
+$ nohup ./platon ... --nodekey "./data0/platon/nodekey" --mpc --mpc.ice ./cfg.server0.config --mpc.actor 0x9a568e649c3a9d43b7f565ff2c835a24934ba447 >> node0.log 2>&1 &
+$ nohup ./platon ... --nodekey "./data1/platon/nodekey" --mpc --mpc.ice ./cfg.server1.config --mpc.actor 0xce3a4aa58432065c4c5fae85106aee4aef77a115 >> node1.log 2>&1 &
 ```
 
 6.查看日志./log/platon_mpc_xxx.log(xxx为当前节点进程号)如打印如下：
