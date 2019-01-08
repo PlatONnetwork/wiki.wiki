@@ -377,7 +377,7 @@ $ vi /etc/profile
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
 ```
 
-2.增加如下参数选项以显式声明开启MPC计算功能
+2.MPC计算服务通信使用单独的端口，默认为8201。若在一台机器上启用多个计算节点，需启用 `--mpc.ice` 选项，以显式声明的方式开启MPC计算功能
 ```
 --mpc --mpc.ice ./{mpc-ice-config-file} --mpc.actor 0xa7e6d8a00ba33ea732b2c924e1edc4e4b753e9ca
 ```
@@ -387,10 +387,11 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
 | 选项 | 描述 |
 | :------------ | :------------ |
 | --mpc       | （必选）开启mpc计算功能 |
-| --mpc.actor | （可选）mpc计算指定钱包地址，与隐私合约参与方地址保持一致（可通过rpc接口eth_setActor(Address)进行设置） |
 | --mpc.ice   | （可选）mpc节点初始化ice配置。配置文件为 ./{mpc-ice-config-file} |
+| --mpc.actor | （可选）mpc计算指定钱包地址，与隐私合约参与方地址保持一致（可通过rpc接口eth_setActor(Address)进行设置） |
 
-3.若节点启动时，启用 `--mpc.ice` 选项，则需要预先在节点工作目录下配置 `{mpc-ice-config-file}` 文件，用以配置 `MPC通信端口`；否则不需要配置，保持默认端口即可。文件配置如下
+
+3.配置文件设置。若节点启动时启用 `--mpc.ice` 选项，则需要预先在节点工作目录下配置 `{mpc-ice-config-file}` 文件，用以配置 `MPC通信端口`，保持默认端口即可。文件配置如下
 
 ```
 MpcNode.Server.Endpoints=default -p 8201
@@ -410,7 +411,13 @@ $ touch cfg.server1.config
 $ echo "MpcNode.Server.Endpoints=default -p 10002" > cfg.server1.config
 ```
 
-5.查看日志./log/platon_mpc_xxx.log(xxx为当前节点进程号)如打印如下：
+5.启动节点
+```
+$ nohup ./platon ... --nodekey "./data0/platon/nodekey" --mpc --mpc.ice ./{mpc-ice-config-file} --mpc.actor 0x9a568e649c3a9d43b7f565ff2c835a24934ba447 >> node0.log 2>&1 &
+$ nohup ./platon ... --nodekey "./data1/platon/nodekey" --mpc --mpc.ice ./{mpc-ice-config-file} --mpc.actor 0xce3a4aa58432065c4c5fae85106aee4aef77a115 >> node1.log 2>&1 &
+```
+
+6.查看日志./log/platon_mpc_xxx.log(xxx为当前节点进程号)如打印如下：
 ```
 MPC ENGINE INIT SUCCESS
 ```
