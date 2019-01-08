@@ -1,24 +1,3 @@
-- [PlatON 隐私合约开发](#platon-%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6%E5%BC%80%E5%8F%91)
-    - [简介](#%E7%AE%80%E4%BB%8B)
-    - [架构](#%E6%9E%B6%E6%9E%84)
-    - [组件介绍](#%E7%BB%84%E4%BB%B6%E4%BB%8B%E7%BB%8D)
-    - [快速开始](#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
-        - [百万富翁问题](#%E7%99%BE%E4%B8%87%E5%AF%8C%E7%BF%81%E9%97%AE%E9%A2%98)
-        - [准备工作环境](#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C%E7%8E%AF%E5%A2%83)
-            - [安装PlatON节点](#%E5%AE%89%E8%A3%85platon%E8%8A%82%E7%82%B9)
-            - [安装emp-tool](#%e5%ae%89%e8%a3%85emp-tool)
-            - [安装plang编译器](#%E5%AE%89%E8%A3%85plang%E7%BC%96%E8%AF%91%E5%99%A8)
-            - [安装protobuf](#%E5%AE%89%E8%A3%85protobuf)
-        - [隐私合约](#%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6)
-            - [隐私合约实现](#%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6%E5%AE%9E%E7%8E%B0)
-            - [隐私合约编译](#%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6%E7%BC%96%E8%AF%91)
-            - [隐私合约发布](#%E9%9A%90%E7%A7%81%E5%90%88%E7%BA%A6%E5%8F%91%E5%B8%83)
-        - [隐私数据服务实现](#%E9%9A%90%E7%A7%81%E6%95%B0%E6%8D%AE%E6%9C%8D%E5%8A%A1%E5%AE%9E%E7%8E%B0)
-        - [隐私应用客户端实现](#%E9%9A%90%E7%A7%81%E5%BA%94%E7%94%A8%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%AE%9E%E7%8E%B0)
-    - [深入理解隐私合约编程](#%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e7%bc%96%e7%a8%8b)
------------------
-#  PlatON 隐私合约开发
-
 ## 简介
 
 [PlatON](%5bChinese-Simplified%5d+%e5%bf%ab%e9%80%9f%e6%8c%87%e5%8d%97) 平台作为下一代`Trustless`安全数据计算架构，为实现隐私计算提供了基础设施，安全多方计算(`MPC`) 为隐私计算提供安全执行的协议实现。PlatON公链网络和外部计算网络组合成一个数据为中心的复合网络，为用户提供安全计算服务，实现数据的价值的流动。在 `PlatON`平台上，**MPC计算虚拟机**(`MPC VM`) 作为 PlatON 计算架构中关键组件，其使用**隐私合约**进行`MPC`计算，并提供了稳定的运行时服务。
@@ -27,76 +6,83 @@
 
 <img src="privacy-contract/images/mpc_structure.png" width = "1000" />  
 
-## 组件介绍
-
-参照上图架构，下面分别介绍组件
-
-- Privacy App
-
-  隐私应用客户端，需要基于隐私客户端SDK进行开发，提供给外部用户发起隐私计算、查询计算结果等
+### 架构图说明：
 
 - PlatON
 
-  PlatON区块链节点，提供区块链核心功能及隐私合约虚拟机(**MPC VM**)
+  带有MPC功能的PlatON区块链节点。
 
 - Privacy Contract
 
-  隐私合约，其是PlatON上一种特殊的安全多方计算(MPC) 合约，使用`C++`语言进行开发，运行在`PlatON`公链节点的 MPC计算虚拟机(`MPC VM`) 里。隐私合约借助PlatON平台安全多方计算(MPC) 的能力，实现了对计算方数据的隐私保护，并提供了安全多方计算服务。进一步了解，请参考：[深入理解隐私合约编程](#%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e7%bc%96%e7%a8%8b)
+隐私合约，是一种特殊的安全多方计算（`MPC`）合约，使用`C++`语言进行开发，运行在`PlatON`节点的 `MPC`执行虚拟机里。隐私合约借助`PlatON`节点提供的`MPC`能力，实现了对计算方数据的隐私保护。
 
 - MPC VM
 
-  MPC计算虚拟机，提供隐私合约运行时环境，并在底层执行MPC计算对象，实现MPC算法，其依托于PlatON节点服务提供的计算任务服务
+   `MPC`执行虚拟机里，提供隐私合约运行时环境，并在底层执行MPC计算对象，实现MPC算法，其依托于PlatON节点服务提供的计算服务。
 
 - Privacy Data Service
 
-  隐私数据服务，基于隐私数据SDK，数据提供方需要实现数据输入服务和相关交易服务，该服务与`MPC VM`关联起来，参与MPC计算。进一步了解，请参考：[深入理解隐私合约编程](#%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e7%bc%96%e7%a8%8b)
+    隐私数据服务，基于隐私数据SDK开发，作为数据提供方，向计算节点提供数据。该服务与`MPC VM`关联起来，参与MPC计算。快速进入[隐私数据服务](#%E9%9A%90%E7%A7%81%E6%95%B0%E6%8D%AE%E6%9C%8D%E5%8A%A1%E5%AE%9E%E7%8E%B0)实现
+
+- Privacy App
+
+  隐私应用客户端，需要基于隐私客户端SDK进行开发，作为计算发起方，向节点发起计算，查询计算结果等。
 
 - Data Source
 
-  数据源，为隐私数据服务提供原始数据流（如数据库，文件，网络流等），是隐私数据的来源
-
+  数据源，为隐私数据服务提供原始数据流（如数据库，文件，网络流等），是隐私数据的来源。
 
 ## 快速开始 
-现在使用MPC领域的经典案例[百万富翁问题]快速开始...
+
+现在使用MPC领域的经典案例 [姚氏百万富翁问题](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_Problem) 开始隐私合约开发介绍。
 
 ### 百万富翁问题
 
-**案例表述**：两个百万富翁`Alice`和`Bob`想知道他们两个谁更富有，但他们都不想让对方知道自己财富的任何信息。
+**案例表述**：
 
-**解决方案**：使用`MPC`计算，两个富翁可以在不知道对方具体财产的情况下，与对方进行比较，并计算出谁最大（最富有）。
+两个百万富翁`Alice`和`Bob`想知道他们两个谁更富有，但他们都不想让对方知道自己财富的任何信息。
 
-基于PlatON隐私合约，可以很方便地使用MPC解决百万富翁问题，现在我们快速开始了...
+**解决方案**：
 
-### 准备工作环境
-**以Ubuntu16.04操作系统为例搭建开发环境**
+使用`MPC`计算，两个富翁可以在不知道对方具体财产的情况下，与对方进行比较，并计算出谁最富有。
 
-隐私合约工程的构建依赖以下几个组件：
-1. PlatON 集群环境
+### 搭建构建环境
 
-隐私合约运行依赖于`PlatON`网络集群环境，提供区块链的核心功能，这时需要节点启用 MPC 计算功能。
+隐私合约工程的构建依赖以下几个组件，下面以Ubuntu16.04操作系统为例搭建构建环境：
 
-2. protobuf
+- PlatON 集群环境
 
-[protobuf] 提供 `.proto` 格式消息打包和解包能力
+   隐私合约运行依赖于`PlatON` 网络[集群环境](%5bChinese-Simplified%5d-%e7%a7%81%e6%9c%89%e7%bd%91%e7%bb%9c#PlatON+%e9%9b%86%e7%be%a4%e7%8e%af%e5%a2%83)，提供区块链的核心功能，这时节点需要[启用 MPC 计算功能](%5bChinese-Simplified%5d-%e7%a7%81%e6%9c%89%e7%bd%91%e7%bb%9c#%e4%b8%ba%e8%8a%82%e7%82%b9%e5%90%af%e7%94%a8MPC%e5%8a%9f%e8%83%bd)。
 
-3. plang编译器
+- protobuf 3.5.2
 
-`plang` 是`PlatON`定制的编译器前端，用来隐私合约编译后输出WASM智能合约、JAVA代理程序
+    在隐私合约中用[protobuf](https://github.com/protocolbuffers/protobuf) 来实现自定义结构体，并提供pb消息打包和解包能力。当前 protobuf 需为 `3.5.2` 版本，安装步骤如下：
 
-4. emp-tool库
+```bash
+# 下载v3.5.2代码
+$ git clone https://github.com/protocolbuffers/protobuf.git --recursive
+$ cd protobuf
+$ git checkout v3.5.2
+# 编译安装
+$ mkdir -p build
+$ cd build && cmake ..
+$ sudo make && make install
+```
 
-使用`emp-tool`提供核心的MPC计算对象，实现MPC计算
+- plang 编译器
 
-#### 安装PlatON节点
+   `plang` 是`PlatON`定制的编译器，用来编译隐私合约生成 `Wasm智能合约` 源代码文件、JAVA代理程序。安装plang 请参考开源工程 [privacy-contract-compiler](https://github.com/PlatONnetwork/privacy-contract-compiler)
 
-`PlatON`节点安装和开启MPC参考：[PlatON MPC计算节点搭建]([Chinese-Simplified]-私有网络#%e4%b8%ba%e8%8a%82%e7%82%b9%e5%90%af%e7%94%a8MPC%e5%8a%9f%e8%83%bd)
+- emp-tool 库
 
-#### 安装emp-tool
-克隆emp-tool仓库：
+   使用 `emp-tool` 提供核心的MPC计算对象，下载解压到合约开发目录。
+
 ```bash
 $ git clone https://github.com/PlatONnetwork/emp-tool.git
 ```
-emp-tool/include目录包含所需头文件：
+
+   emp-tool/include目录包含所需头文件：
+
 ```bash
 include/
 ├── batcher.h
@@ -111,46 +97,30 @@ include/
 └── swappable.h
 ```
 
-#### 安装plang编译器
-隐私合约需要使用plang编译成WASM智能合约，安装参考：[plang编译器安装](https://github.com/PlatONnetwork/private-contract-compiler/)
+### 隐私合约实现
 
-#### 安装protobuf
-克隆protobuf仓库，MPC库要求`protobuffer`使用`v3.5.2`版本，编译、安装如下:
-```bash
-# 下载v3.5.2代码
-$ git clone https://github.com/protocolbuffers/protobuf.git --recursive
-$ cd protobuf
-$ git checkout v3.5.2
-# 编译安装
-$ mkdir -p build
-$ cd build && cmake ..
-$ sudo make && make install
-```
-
-### 隐私合约
-
-隐私合约使用C++语言，编写一个YaoMillionairesProblem函数，带两个参数，第一个参数代表Alice参与方，第二个参数代表Bob参与方，使用`emp::Integer`隐私计算对象数据保护和计算保护。
-
-#### 隐私合约实现
-百万富翁问题算法实现代码如下：
+编写一个隐私合约函数 `YaoMillionairesProblem` 解决姚氏百万富翁问题。代码实现如下：
 
 ```c++
 #include <iostream>
-#include "integer.h"/* 使用emp-tool库头文件 */
+#include "integer.h" // 使用emp-tool库头文件
 
 /*
  * Yao's millionaires' problem, show who is richer.
- * Return true, if Alice >= Bob.
+ * @param money1, Alice参与方
+ * @param money2, Bob参与方
+ * @return true if Alice >= Bob else false.
  */
 bool YaoMillionairesProblem(int money1, int money2) {
-    std::cout << __FUNCTION__ << " Alice: " << money1 << " Bob: " << money2 << std::endl;
-	// 设置Alice金额
-    emp::Integer alice_money(money1, emp::ALICE);
-	// 设置Bob金额
-    emp::Integer bob_money(money2, emp::BOB);
+    std::cout << __FUNCTION__ 
+        << " Alice: " << money1 
+        << " Bob: " << money2 
+        << std::endl;
 	
-	// 执行比较大小，获取比较结果
-    int ret = (alice_money - bob_money).reveal();
+    emp::Integer alice_money(money1, emp::ALICE);  // 设置Alice金额
+    emp::Integer bob_money(money2, emp::BOB);  // 设置Bob金额
+
+    int ret = (alice_money - bob_money).reveal();  // 执行比较大小，获取比较结果
     std::cout << __FUNCTION__ << " result(=Alice-Bob): " << ret << std::endl;
 
     return ret >= 0;
@@ -158,17 +128,17 @@ bool YaoMillionairesProblem(int money1, int money2) {
 ```
 保存为文件`YaoMillionairesProblem.cpp`
 
-#### 隐私合约编译
+### 隐私合约编译
 
 编译隐私合约前， 拷贝emp-tool/include，plang到工作目录，查看工作区目录树类似如下：
 
 ```bash
 .
-├── include                                             # 头文件
+├── include                                   # 头文件
 │   └── integer.h
-├── plang                                               # plang编译器
-├── config.json                                         # 配置文件
-└── YaoMillionairesProblem.cpp                          # 隐私合约
+├── plang                                     # plang编译器
+├── config.json                               # 配置文件
+└── YaoMillionairesProblem.cpp                # 隐私合约
 ```
 
 * `YaoMillionairesProblem.cpp` 此处拷入上述案例中的代码
@@ -234,13 +204,15 @@ $ ./plang ./YaoMillionairesProblem.cpp -config ./config.json -I ./include
 
 `plang`编译器详细使用，参考： [plang编译器使用手册](https://github.com/PlatONnetwork/wiki/wiki/_plang%e7%bc%96%e8%af%91%e5%99%a8%e4%bd%bf%e7%94%a8%e6%89%8b%e5%86%8c)
 
-#### 隐私合约发布
+### 隐私合约发布
 
 上一步编译获得的文件`mpcc.cpp`为`WASM`合约，需要经过进一步编译并发布到区块链上。
 具体请参考：[WASM合约使用手册](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D-Wasm%E5%90%88%E7%BA%A6%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)
 
 假定合约发布后的合约地址为：
 > 0x43355c787c50b647c425f594b441d4bd75198888
+
+更多隐私合约开发细节，请参考：[深入理解隐私合约](_MPC-Dev-Guide)
 
 ### 隐私数据服务实现
 
@@ -584,9 +556,3 @@ public static void main(String[] args) {
 
 更多细节与描述参考完整工程[mpc-proxy-sdk](https://github.com/PlatONnetwork/privacy-contract-sdk/blob/master/README.md)。
 
-## 深入理解隐私合约编程
-了解更多隐私合约开发细节，请参考：[隐私合约编程指南](_MPC-Dev-Guide)
-
------------------------
-[百万富翁问题]:https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_Problem
-[protobuf]:https://github.com/protocolbuffers/protobuf
