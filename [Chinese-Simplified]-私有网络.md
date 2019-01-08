@@ -182,6 +182,7 @@ $ nohup ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0
 - 节点必须知道对方的存在
 - ipc端口要么禁止，要么唯一
 
+
 1.在platon-node目录下创建目录data0和data1，作为两个节点的数据目录。分别生成两个节点的coinbase账户。
 - Windows命令行：
 ```
@@ -246,21 +247,7 @@ PublicKey :  1b22ffc514b806c752b3f145aa644173469e2b425b4847c9ce7c318451a1a249d06
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3.若使用 `MPC` 功能还需增加如下步骤。若不需要或者已经配置过，则跳到第4步
-- 从[这里](https://download.platon.network/mpclib.tar.gz)下载 `MPC` 依赖lib，解压缩放在节点服务器上。这里我们放在节点路径下：~/platon-node/mpclib
-
-- 使用root用户或者sudo权限打开profile文件
-```
-$vi /etc/profile
-```
-
-- 添加环境变量
-```bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
-```
-其中，`XXXX` 在本机为 platon 用户。开发者需改为自己登录的用户。
-
-4.修改创世块配置文件`platon.json`。
+3.修改创世块配置文件`platon.json`。
 
 将两个节点的节点信息加入 **initialNodes** 数组中，因为我们生成的是两个节点组成的集群环境，所以数组长度为2。
 需要修改`platon.json`文件：
@@ -288,7 +275,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
 ……
 ```
 
-5.分别生成两个节点的nodekey文件，文件内容为节点私钥节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下。注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
+4.分别生成两个节点的nodekey文件，文件内容为节点私钥节点0的nodekey文件放在platon-node/data0/platon目录下，节点1的nodekey文件放在platon-node/data1/platon目录下。注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
 
 - Windows命令行：
 ```
@@ -312,7 +299,7 @@ $ echo "9baaf2b3e0dadae0e265de63c70421364fb4415022cd3885c4bbeec0539a5320" > ./da
 $ cat ./data1/platon/nodekey
 ```
 
-6.为节点0初始化创世块信息，拉起节点0
+5.为节点0初始化创世块信息，拉起节点0
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data0 init platon.json
@@ -325,7 +312,7 @@ $ ./platon --datadir ./data0 init platon.json
 $ ./platon --identity "platon" --datadir ./data0 --port 16789 --rpcaddr 0.0.0.0 --rpcport 6789 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data0/platon/nodekey"
 ```
 
-7.为节点1初始化创世块信息，拉起节点1
+6.为节点1初始化创世块信息，拉起节点1
 - Windows命令行：
 ```
 D:\platon-node> platon.exe --datadir .\data1 init platon.json
@@ -339,9 +326,9 @@ $ ./platon --datadir ./data1 init platon.json
 $ ./platon --identity "platon" --datadir ./data1 --port 16790 --rpcaddr 0.0.0.0 --rpcport 6790 --rpcapi "db,eth,net,web3,admin,personal" --rpc --nodiscover --nodekey "./data1/platon/nodekey"
 ```
 
-8.当两个节点都提示共识成功，区块插入到链，则集群环境启动成功。
+7.当两个节点都提示共识成功，区块插入到链，则集群环境启动成功。
 
-9.不挂起运行
+8.不挂起运行
 
 像单节点一样，为使程序在Linux平台上后台不挂起运行，可按如下方式来启动节点：
 ```bash
@@ -353,14 +340,44 @@ $ nohup ./platon ... --nodekey "./data1/platon/nodekey" >> node1.log 2>&1 &
 
 ## 为节点启用MPC功能
 
-如需要使用MPC计算功能，首先请确保编译出的是 `包含了MPC` 的执行程序，并且下载配置了依赖包。
+MPC 计算功能是PlatON 平台支持的安全多方计算功能，为实现隐私计算提供基础设施。更多MPC相关请[参考这里](%5bChinese-Simplified%5d-%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97)。**MPC计算功能仅能在集群环境下启用，并且当前只支持 Ubuntu 系统。**
 
-**重要提示：**
-**MPC计算功能仅能在集群环境下启用，并且当前只支持 Linux 环境。**
+如需要使用MPC计算功能，首先务必确保是用[源码编译安装](#)带 `MPC` 功能的 `platon` 二进制可执行程序。并且下载配置了 [mpclib](https://download.platon.network/mpclib.tar.gz) 依赖库文件。
 
 在启动节点时还需要如下操作：
 
-1.增加如下参数选项以显式声明开启MPC计算功能
+1.检查依赖库
+
+```bash
+$ env | grep LD_LIBRARY_PATH
+LD_LIBRARY_PATH=/home/platon/platon-node/mpclib
+```
+
+若没有配置需按以下步骤配置:
+
+- 下载 MPC 计算依赖库 [mpclib](https://download.platon.network/mpclib.tar.gz) 到启动节点的服务器，保存文件在节点路径 `~/platon-node/` 下，解压文件。
+
+```bash
+$ pwd
+/home/platon/platon-node
+$ tar -xzvf mpclib.tar.gz
+```
+
+- 解压后，在`~/platon-node/` 路径下出现 mpclib 文件夹。
+
+- 使用root用户或者sudo权限打开profile文件
+
+```bash
+$ vi /etc/profile
+```
+
+- 添加环境变量，其中，`XXXX` 在本机为 platon 用户。开发者需改为自己登录的用户。
+
+```bash
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
+```
+
+2.增加如下参数选项以显式声明开启MPC计算功能
 ```
 --mpc --mpc.ice ./{mpc-ice-config-file} --mpc.actor 0xa7e6d8a00ba33ea732b2c924e1edc4e4b753e9ca
 ```
@@ -373,7 +390,7 @@ $ nohup ./platon ... --nodekey "./data1/platon/nodekey" >> node1.log 2>&1 &
 | --mpc.actor | （可选）mpc计算指定钱包地址，与隐私合约参与方地址保持一致（可通过rpc接口eth_setActor(Address)进行设置） |
 | --mpc.ice   | （可选）mpc节点初始化ice配置。配置文件为 ./{mpc-ice-config-file} |
 
-2.若节点启动时，启用 `--mpc.ice` 选项，则需要预先在节点工作目录下配置 `{mpc-ice-config-file}` 文件，用以配置 `MPC通信端口`；否则不需要配置，保持默认端口即可。文件配置如下
+3.若节点启动时，启用 `--mpc.ice` 选项，则需要预先在节点工作目录下配置 `{mpc-ice-config-file}` 文件，用以配置 `MPC通信端口`；否则不需要配置，保持默认端口即可。文件配置如下
 
 ```
 MpcNode.Server.Endpoints=default -p 8201
@@ -383,7 +400,7 @@ MpcNode.Server.Endpoints=default -p 8201
 
 **`-p` 后面的端口默认8201，可自行修改但不可与系统其他端口重复。**
 
-3.这里因为两个节点部署在同一台机器上，所以指定两个端口用以区分。
+4.这里因为两个节点部署在同一台机器上，所以指定两个端口用以区分。
 
 ```
 $ touch cfg.server0.config
@@ -393,7 +410,7 @@ $ touch cfg.server1.config
 $ echo "MpcNode.Server.Endpoints=default -p 10002" > cfg.server1.config
 ```
 
-4.查看日志./log/platon_mpc_xxx.log(xxx为当前节点进程号)如打印如下：
+5.查看日志./log/platon_mpc_xxx.log(xxx为当前节点进程号)如打印如下：
 ```
 MPC ENGINE INIT SUCCESS
 ```
