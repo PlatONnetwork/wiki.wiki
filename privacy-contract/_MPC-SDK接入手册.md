@@ -20,6 +20,7 @@
       - [发起计算](#%E5%8F%91%E8%B5%B7%E8%AE%A1%E7%AE%97)
       - [查询结果](#%E6%9F%A5%E8%AF%A2%E7%BB%93%E6%9E%9C)
   - [编程指南](#%E7%BC%96%E7%A8%8B%E6%8C%87%E5%8D%97)
+    - []
     - [数据提供方](#%E6%95%B0%E6%8D%AE%E6%8F%90%E4%BE%9B%E6%96%B9)
     - [计算发起方](#%E8%AE%A1%E7%AE%97%E5%8F%91%E8%B5%B7%E6%96%B9)
 
@@ -194,7 +195,7 @@ $ ./plang ./YaoMillionairesProblem.cpp -config ./config.json -I ./include
 
 #### 配置数据接入
 
-此环节将会向读者描述如何构建数据接入应用程序，一个代表Alice, 一个代表Bob。以下步骤将以最简方式演示
+此环节将会向读者描述如何构建隐私数据服务接入，一个代表Alice, 一个代表Bob。以下步骤将以最简方式演示
 如何接入MPC-SDK，并最终打包为可执行的`Jar`程序。
 
 此步需要动手完成部分编码以便对输入的获取方式进行定义，目前只提供java版本的SDK，读者需具备一定的java编程基础。
@@ -538,6 +539,257 @@ public static void main(String[] args) {
 
 
 ## 编程指南
+### 深入理解隐私合约
+##  隐私计算基础类型
+
+隐私合约支持8位、16位、32位、64位整型以及其他任意长度的整型计算，统一使用**隐私计算**运算类型**emp::Integer**来表示隐私数据，借助MPC计算协议进行多方安全计算。
+计算双方的角色要分别为Alice、Bob，支持的隐私计算的算术运算符包括：**+, -, *, /, |, &, ^, %，移位** 等。
+
+
+下面以32位整型的隐私加法运算为例：
+
+1. 声明32位有符号整型**隐私计算变量**
+
+```cpp
+emp::Integer v1(123, emp::ALICE);//声明Alice 隐私计算变量
+emp::Integer v2(456, emp::BOB);//声明Bob 隐私计算变量
+```
+
+2.  隐私加法运算
+
+```cpp
+emp::Integer result = v1 + v2; //进行隐私加法运算
+```
+
+3.  解密获取结果值
+
+```cpp
+int plain_result = result.reveal();//Alice和Bob都获得计算结果579
+```
+***注意*** :
+​    1. 隐私计算运算类型变量运算要求Alice和Bob在同类型、同长度的条件下进行，否则计算报错。
+​    2. 隐私计算运算类型变量运算要求计算双方，一个为Alice角色，另一个为Bob角色，否则计算无法进行。
+
+## 隐私计算对象
+
+当前隐私计算对象仅仅支持整型运算，即**emp::Integer**，作为隐私计算的实现对象。提供算术运算、绝对值、位运算等基础隐私计算。
+
+### 接口
+
+```cpp
+namespace emp 
+{
+    class Integer : public Swappable<Integer>, public Comparable<Integer>
+    {
+	Integer(Integer&& in);
+	Integer(const Integer& in);
+	Integer& operator= (Integer rhs);
+
+	Integer(int len, const void * b);
+	~Integer();
+
+	Integer(const int8_t& value, int party = PUBLIC);
+	Integer(const int16_t& value, int party = PUBLIC);
+	Integer(const int32_t& value, int party = PUBLIC);
+	Integer(const int64_t& value, int party = PUBLIC);
+
+	Integer(int length, const string& str, int party = PUBLIC);
+	Integer(int length, long long input, int party = PUBLIC);
+	Integer() :length(0),bits(nullptr){}
+
+	//Comparable
+	Bit geq(const Integer & rhs) const;
+	Bit equal(const Integer & rhs) const;
+
+	//Swappable
+	Integer select(const Bit & sel, const Integer & rhs) const;
+	Integer operator^(const Integer& rhs) const;
+	
+	string reveal_string(int party = PUBLIC) const;
+	int64_t reveal(int party = PUBLIC) const;
+	uint64_t reveal_uint(int party = PUBLIC) const;
+
+	Integer abs() const;
+	Integer& resize(int length, bool signed_extend = true);
+	Integer modExp(Integer p, Integer q);
+	Integer leading_zeros() const;
+	Integer hamming_weight() const;
+
+	Integer operator<<(int shamt)const;
+	Integer operator>>(int shamt)const;
+	Integer operator<<(const Integer& shamt)const;
+	Integer operator>>(const Integer& shamt)const;
+
+	Integer operator+(const Integer& rhs)const;
+	Integer operator-(const Integer& rhs)const;
+	Integer operator-()const;
+	Integer operator*(const Integer& rhs)const;
+	Integer operator/(const Integer& rhs)const;
+	Integer operator%(const Integer& rhs)const;
+	Integer operator&(const Integer& rhs)const;
+	Integer operator|(const Integer& rhs)const;
+
+	int size() const;
+	Bit& operator[](int index);
+	const Bit & operator[](int index) const;
+    };
+}//emp
+```
+
+## 隐私计算函数
+
+**隐私计算函数定义**：
+
+能够参与隐私计算的函数，输入参数为2个以上，参数1对应为Alice的输入，参数2对应为Bob的输入，其他参数为附加参数。
+
+**隐私计算函数定义原型**：
+
+```cpp
+return_type function_name(declare_type in1, declare_type in2)
+```
+**含义**：
+```
+return_type:   返回类型
+declare_type: C++基本类型或Google Protobuf定义的类型
+in1: Alice的输入
+in2: Bob的输入
+```
+**注意**：
+1. 隐私计算函数声明的输入参数类型和返回类型要求:
+   - 基本类型：char, unsigned, int, short, long, char, float, double等 ;
+   - 字符串： std::string ;
+   - 用户自定义类型：[protobuf](#依赖组件) 定义的消息类型;
+2. 隐私计算函数类型编码：
+   - 返回值全部使用 [protobuf](#依赖组件) 编码，包括基本类型，string，用户自定义类型
+   - 输入参数全部使用使用 [protobuf](#依赖组件) 编码，包括基本类型、string和用户自定义类型  
+3. 使用 [MPC Java Sdk] 的数据服务程序，已经完成了基本数据类型的 `protobuf` 打包和解包处理
+
+## 隐私计算函数使用范例
+
+下面定义一个隐私计算函数实例，并使用用户自定义类型作为参数。
+
+1. 定义用户自定类型Foo（使用Google Protobuf定义）
+
+```protobuf
+syntax = "proto3";
+message Foo {
+    int32 item1 = 1;
+    int32 item2 = 2;
+    string info = 3;
+};
+```
+
+2. 定义函数
+
+	这里定义函数实现进行了取绝对值运算，Alice和Bob的输入值在隐私运算过程都不会泄露，最终获得计算更新后的Foo对象。
+
+代码如下：
+```cpp
+/**
+* 对Alice输入的Foo对象字段item1、item2分别和Bob的输入值in2进行绝对值运算，返回计算后的Foo对象
+*/
+Foo foo_abs(const Foo& in1, int32_t in2)
+{
+    Foo foo = in1;
+    emp::Integer item1(in1.item1(), emp::ALICE);//Alice输入item1
+    emp::Integer item2(in1.item2(), emp::ALICE);//Alice输入item2
+    emp::Integer v2(in2, emp::BOB);//Bob输入
+    emp::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
+    emp::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
+    foo.set_item1(ret1.reveal());//更新item1
+    foo.set_item2(ret2.reveal());//更新item2
+
+    return foo;
+}
+```
+
+3. 调用隐私运算说明
+
+  例如，Alice和Bob分别输入：{1000, 100}， 900进行 `foo_abs` 隐私计算
+
+Alice调用隐私运算代码如下：
+```cpp
+ /**
+ 外部构建Alice对象
+ alice.set_item1(1000);
+ alice.set_item2(100);
+ */
+ Foo alice;
+ int in2 = 0;//Bob输入对本地无意义
+ Foo result = foo_abs(alice, in2);//参数1的值只有Alice知道，参数2对于Alice无意义，依赖隐私计算对端的Bob
+```
+
+Bob调用隐私运算如下：
+```cpp
+
+//Alice输入参数对本地Bob无意义
+Foo alice;
+int in2 = 900;//外部构建Bob输入
+Foo result = foo_abs(alice, in2);//参数2的值只有Bob知道，参数1对于Bob无意义，依赖隐私计算对端的Alice，
+```
+可以发现Alice和Bob调用同样的代码：``Foo result = foo_abs(alice, in2)``， 仅仅输入不一样，并且都只使用自己的输入参与两方计算，另外一个无关输入可以任意（这里默认为0），结果得到相同的结果。
+
+
+## 隐私合约开发流程
+
+编写一个带自定义输入的隐私合约实例，并详细介绍隐私算法的编写细节，编译参数使用等。
+
+### 隐私算法编写
+
+隐私算法定义包含两部分：输入类型定义和算法实现。
+- 类型定义：输入类型使用内置类型和自定义类型（均为Google Protobuf编码）
+- 算法实现：自己定义实现的隐私计算函数，使用隐私计算对象作为MPC计算承载体
+
+**1. protobuf定义**
+
+```protobuf
+syntax = "proto3";
+message Foo {
+    int32 item1 = 1;
+    int32 item2 = 2;
+    string info = 3;
+};
+```
+保存 protobuf 定义为 msg.proto 文件，编译`.proto`文件:
+
+```bash
+$ protoc msg.proto --cpp_out=./ -I{path/to/protobuf/include} --java_out=./
+```
+其中 *{path/to/protobuf/include}* 需替换为 protobuf 安装头文件路径。命令运行后生成 **msg.pb.h**、**msg.pb.cc**、**Msg.java** 三个文件。
+
+
+
+**2. 隐私合约实现**
+
+编写隐私合约可以使用任意文本编辑器编写代码。
+
+下面编写一个输入Foo对象中两个整数item1，item2和另一个整型入参取绝对值，得到一个新的Foo对象。
+
+代码如下：
+
+```cpp
+
+    #include "msg.pb.h"
+    #include "integer.h"
+
+    /**
+    * 对Alice输入的Foo对象字段item1、item2分别和Bob的输入值进行绝对值运算，返回计算后的Foo对象
+    */
+    Foo foo_abs(const Foo& in1, int32_t in2)
+    {
+        Foo foo = in1;
+        emp::Integer item1(in1.item1(), emp::ALICE);//Alice输入item1
+        emp::Integer item2(in1.item2(), emp::ALICE);//Alice输入item2
+        emp::Integer v2(in2, emp::BOB);//Bob输入
+        emp::Integer ret1 = (item1 - v2).abs();//隐私计算绝对值运算
+        emp::Integer ret2 = (item2 - v2).abs();//隐私计算绝对值运算
+        foo.set_item1(ret1.reveal());//更新item1
+        foo.set_item2(ret2.reveal());//更新item2
+        
+        return foo;
+    }
+```
+保存文件为 **foo_sample.cpp**。
 
 ### 数据提供方
 
