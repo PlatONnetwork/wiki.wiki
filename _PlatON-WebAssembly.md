@@ -1,8 +1,5 @@
 ﻿# PlatON WebAssembly
 
-
----
-
 ## WebAssembly 简介
 WebAssembly（简称Wasm）是一种新的适合于编译到Web的，可移植的，大小和加载时间高效的格式。这是一个新的与平台无关的二进制代码格式。Wasm 可以由C++/Rust等高级语言编译而来。
 ## WebAssembly 在PlatON的实践
