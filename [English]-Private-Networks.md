@@ -74,7 +74,7 @@ Download `platon.json` from [here](https://download.platon.network/platon.json) 
 ```
 {
     "config": {
-    "chainId": 300,
+    "chainId": 100,
     "homesteadBlock": 1,
     "eip150Block": 2,
     "eip150Hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -86,10 +86,10 @@ Download `platon.json` from [here](https://download.platon.network/platon.json) 
     }
   },
   "nonce": "0x0",
-  "timestamp": "0x5c074288",
+  "timestamp": "0x5bc94a8a",
   "extraData": "0x00000000000000000000000000000000000000000000000000000000000000007a9ff113afc63a33d11de571a679f914983a085d1e08972dcb449a02319c1661b931b1962bce02dfc6583885512702952b57bba0e307d4ad66668c5fc48a45dfeed85a7e41f0bdee047063066eae02910000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
   "gasLimit": "0x99947b760",
-  "difficulty": "0x40000",
+  "difficulty": "0x1",
   "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
   "coinbase": "0x0000000000000000000000000000000000000000",
   "alloc": {
@@ -166,7 +166,7 @@ $ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 -
 
 At this time, log records containing the words "blockNumber" and "growth" appearing in the standard output **indicate that consensus was reached, the chain started successfully, and that blocks are being successfully created**.
 
-We have now built a Platon private network containing a single node with the network name `platon` and a network `ID` of `300`.
+We have now built a Platon private network containing a single node with the network name `platon` and a network `ID` of `100`.
 You can perform any operation on it, just like on a single node in a public network.
 
 8. **Running in the background**
