@@ -24,9 +24,9 @@
 - iOS SDK
 
 **Technologies**
-- Webassebly on PlatON
-- Concurrent BFT
-- Probability POS
+- [Webassebly on PlatON](https://github.com/PlatONnetwork/wiki/wiki/_PlatON-WebAssembly)
+- [Concurrent BFT](https://github.com/PlatONnetwork/wiki/wiki/_Concurrent-BFT)
+- Probabilistic POS
 - Secure Multi-Party Computation
 - Verifiable Computation
 - RELOAD overlay network

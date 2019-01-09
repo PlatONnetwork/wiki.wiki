@@ -30,11 +30,6 @@ D:\platon-node> platon.exe attach http://localhost:6789
 $ ./platon attach http://localhost:6789
 ```
 
-- Linux command line
-```
-$ ./platon attach ipc:./data/platon.ipc
-```
-
 ## Creating PlatON accounts
 For testing, we can easily create multiple accounts in the `platon` console.
 ```

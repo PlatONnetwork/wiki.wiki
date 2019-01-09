@@ -35,7 +35,7 @@
 1. jdk1.8
 
 ### maven
-1. 仓库地址 http://sdk.platon.network/content/groups/public/
+1. 仓库地址 https://sdk.platon.network/nexus/content/groups/public/
 2. maven方式引用
 ```
 <dependency>
@@ -147,14 +147,22 @@ client-sdk wasm generate /path/to/token.wasm /path/to/token.cpp.abi.json -o /pat
 ```
 Web3j web3j = Web3j.build(new HttpService("http://localhost:6789"));
 Credentials credentials = WalletUtils.loadCredentials("password", "/path/to/walletfile");
-Token contract = Token.load("0x<address>|<ensName>", web3j, credentials, GAS_PRICE, GAS_LIMIT);
+
+byte[] dataBytes = Files.readBytes(new File("<wasm file path>"));
+String binData = Hex.toHexString(dataBytes);
+
+Token contract = Token.load(binData, "0x<address>", web3j, credentials, new StaticGasProvider(GAS_PRICE, GAS_LIMIT));
 ```
 
 ## 部署合约
 ```
 Web3j web3 = Web3j.build(new HttpService("http://localhost:6789"));
 Credentials credentials = WalletUtils.loadCredentials("password", "/path/to/walletfile");
-Token contract = Token.deploy(web3,credentials,GAS_PRICE, GAS_LIMIT,<param1>, ..., <paramN>).send();
+
+byte[] dataBytes = Files.readBytes(new File("<wasm file path>"));
+String binData = Hex.toHexString(dataBytes);
+
+Token contract = Token.deploy(web3, credentials, binData, new StaticGasProvider(GAS_PRICE,GAS_LIMIT)).send();
 ```
 
 ## 合约call调用
