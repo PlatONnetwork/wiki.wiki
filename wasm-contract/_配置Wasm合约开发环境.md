@@ -241,7 +241,7 @@ $ ./ctool.exe <command> [--addr contractAddress] [--type txType(default:2)] [--f
 3.确保节点启动时开启 `personal` 相关RPC接口。解锁持有Energon的账户，输入账户密码
 
 ```
-> personal.unlockAccount(“your-account”)
+> personal.unlockAccount("your-account")
 Unlock account 0x2d616026162ad2d513691b790806fa6f6bc3c2ef
 Passphrase:
 true
