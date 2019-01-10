@@ -102,7 +102,7 @@ $ make all
 ```
 
 >**Hint**：
->MPC is secure multi-party computing feature supported by the Platon platform for privacy calculations. **Currently only Ubuntu supported**. For more information about MPC, please refer [Reference](%5bEnglish%5d-%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97)
+>MPC is secure multi-party computing feature supported by the Platon platform for privacy calculations. **Currently only Ubuntu supported**. For more information about MPC, please refer [Reference](https://github.com/PlatONnetwork/wiki/wiki/%5BEnglish%5D-PlatON-Privacy-Contract-Guide)
 
 To enable MPC functionality on a node, you need to install the `platon` binary executable with `MPC` functionality. The corresponding steps are as follows
 
