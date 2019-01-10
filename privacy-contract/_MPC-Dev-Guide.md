@@ -248,7 +248,25 @@ message Foo {
 ```bash
 $ protoc msg.proto --cpp_out=./ -I{path/to/protobuf/include} --java_out=./
 ```
-其中 *{path/to/protobuf/include}* 需替换为 protobuf 安装头文件路径。命令运行后生成 **msg.pb.h**、**msg.pb.cc**、**Msg.java** 三个文件。
+其中 *{path/to/protobuf/include}* 需替换为 protobuf 安装头文件路径。这里因为使用脚本默认安装，所以为 `/usr/local/include/google/protobuf`。
+
+若编译过程中出现以下错误：
+
+```bash
+msg.proto: File does not reside within any path specified using --proto_path (or -I).  You must specify a --proto_path which encompasses 
+this file.  Note that the proto_path must be an exact prefix of the .proto file names -- protoc is too dumb to figure out when two paths 
+(e.g. absolute and relative) are equivalent (it's harder than you think).
+```
+
+请添加 `--proto_path=./` 或 `-I ./` 选项指定 proto 文件所在路径后重试。修改后命令如下：
+
+```bash
+$ protoc --proto_path=./ msg.proto --cpp_out=./ -I{path/to/protobuf/include} --java_out=./
+```
+
+若出现其他问题，请执行 `protoc --help` 后参考 **protoc** 详细用法再重试。
+
+命令运行后生成 **msg.pb.h**、**msg.pb.cc**、**Msg.java** 三个文件。
 
 #### 隐私合约实现
 

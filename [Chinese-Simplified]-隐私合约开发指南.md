@@ -71,7 +71,11 @@ $ sudo make && make install
 
 - plang 编译器
 
-   `plang` 是`PlatON`定制的编译器，用来编译隐私合约生成 `Wasm智能合约` 源代码文件、JAVA代理程序。安装 plang 请参考开源工程 [privacy-contract-compiler](https://github.com/PlatONnetwork/privacy-contract-compiler)
+   `plang` 是`PlatON`定制的编译器，用来编译隐私合约生成 `Wasm智能合约` 源代码文件、JAVA代理程序。 安装 plang 请参考开源工程 [privacy-contract-compiler](https://github.com/PlatONnetwork/privacy-contract-compiler)。
+
+   > **提示：**   
+   >
+   > plang 编译器集成了llvm 和 clang 编译器源码包，运行时依赖于clang，它需要与clang 安装到同一个目录，一般将 plang 拷贝到 clang 所在的目录即可。
 
 - emp-tool 库
 
@@ -130,7 +134,7 @@ bool YaoMillionairesProblem(int money1, int money2) {
 
 ### 隐私合约编译
 
-编译隐私合约前， 拷贝emp-tool/include，plang到工作目录，查看工作区目录树类似如下：
+编译隐私合约前，拷贝emp-tool/include，plang到工作目录，查看工作区目录树类似如下：
 
 ```bash
 .
