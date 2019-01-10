@@ -83,7 +83,12 @@ $ sudo apt-get update
 $ sudo apt-get upgrade gcc
 ```
 
-2. Clone `platon` source code from the official repository:
+2. Install git
+```
+$ sudo apt-get install git
+```
+
+3. Clone `platon` source code from the official repository:
 ```
 $ git clone https://github.com/PlatONnetwork/PlatON-Go.git
 ```
@@ -95,6 +100,36 @@ $ cd PlatON-Go
 $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all
 ```
+
+>**Hint**：
+>MPC is secure multi-party computing feature supported by the Platon platform for privacy calculations. **Currently only Ubuntu supported**. For more information about MPC, please refer [Reference](%5bEnglish%5d-%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97)
+
+To enable MPC functionality on a node, you need to install the `platon` binary executable with `MPC` functionality. The corresponding steps are as follows
+
+- Download [mpclib](https://download.platon.network/mpclib.tar.gz). Here, we put the file under the platon node path (assume `~/platon-node/`) and extract the file.
+
+```bash
+$ pwd
+/home/platon/platon-node
+$ tar -xzvf mpclib.tar.gz
+```
+
+- After unzipping, the mpclib folder appears in `~/platon-node/`.
+
+- Open the profile file with root or sudo
+
+```bash
+$ vi /etc/profile
+```
+
+- Add an environment variable where `XXXX` is the platon user ID on this machine running platon node. Developers or root user need to change 'XXXX' to corresponding platon user ID.
+
+```bash
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
+```
+
+- use `make all-with-mpc` instead of `make all`
+
 
 5. Copy the compiled `platon` file to `~/platon-node`
 ```
@@ -123,10 +158,10 @@ C:\Users\PlatON> go version
 go version go1.11.1 windows/amd64
 ```
 
-There are three installation methods on Windows.
+There are different ways to install on Windows.
 
 ### Installing official binary 
-Windows version of PlatON have been pre-built and can be downloaded [here](https://download.platon.network/platon-windows-amd64.exe). After downloading, you can copy it to `D:\platon-node` directory and use it directly.
+Pre-built Windows version of PlatON can be downloaded [here](https://download.platon.network/platon-windows-amd64.exe). After downloading, you can copy it to `D:\platon-node` directory and use it directly.
 ```
 C:\Users\PlatON> move platon-windows-amd64.exe D:\platon-node\platon.exe
 ```
@@ -134,8 +169,8 @@ C:\Users\PlatON> move platon-windows-amd64.exe D:\platon-node\platon.exe
 ### Installing Chocolatey
 Todo.
 
-### Installing from source
-The Windows build environment needs to meet the following requirements:
+### Building from source code
+The Windows build environment requires:
 - git:`2.19.1`
 - go language development kit: `go(1.11+)`
 - mingw: `mingw(V6.0.0)`
@@ -165,7 +200,7 @@ If you see the following warning message as a result of above command, it means 
 WARNING: The data being saved is truncated to 1024 characters.
 ```
 
-If this happens, abort and make more room in Path and try again.
+If this happens, abort current process. Adjust Path environment varible length to less than 1024 bytes and try again.
 
 4. Get `platon` source code:
 ```
