@@ -10,23 +10,31 @@
 
 - PlatON
 
-  带有MPC功能的PlatON区块链节点。
+  在这里是带有 MPC 功能的 `PlatON` 区块链节点。
 
 - Privacy Contract
 
-   隐私合约，是一种特殊的安全多方计算(`MPC`) 合约，使用`C++`语言进行开发，运行在`PlatON`节点的 `MPC`执行虚拟机里。隐私合约借助`PlatON`节点提供的`MPC`能力，实现了对计算方数据的隐私保护。
+   隐私合约，一种特殊的安全多方计算(`MPC`) 合约，使用 `C++` 语言进行开发，运行在 PlatON 节点的 `MPC`执行虚拟机(`MPC VM`) 里。隐私合约借助 PlatON 节点提供的 MPC 能力，实现了对计算方数据的隐私保护。
 
 - MPC VM
 
-   `MPC`执行虚拟机，提供隐私合约运行时环境，并在底层执行MPC计算对象，实现MPC算法，其依托于PlatON节点服务提供的计算服务。
-
-- Privacy Data Service
-
-    隐私数据服务，基于隐私数据SDK开发，作为数据提供方，向计算节点提供数据。该服务与`MPC VM`关联起来，参与MPC计算。快速进入[隐私数据服务](#%E9%9A%90%E7%A7%81%E6%95%B0%E6%8D%AE%E6%9C%8D%E5%8A%A1%E5%AE%9E%E7%8E%B0)实现
+   `MPC`执行虚拟机，提供隐私合约运行时环境，并在底层执行 MPC 计算对象，实现 MPC 算法，其依托于 PlatON 节点提供的计算服务。
 
 - Privacy App
 
-  隐私应用客户端，需要基于隐私客户端SDK进行开发，作为计算发起方，向节点发起计算，查询计算结果等。
+  隐私应用客户端，作为隐私`计算发起方`，向节点发起计算请求，查询计算结果等。
+
+  隐私应用客户端需要基于 `隐私客户端SDK` 进行开发，向 `MPC计算节点` 发起计算请求。
+
+  快速进入[隐私应用客户端](#%e9%9a%90%e7%a7%81%e5%ba%94%e7%94%a8%e5%ae%a2%e6%88%b7%e7%ab%af)
+
+- Privacy Data Service
+
+    隐私数据服务，作为隐私计算`数据提供方`，向计算节点提供数据。
+
+    隐私数据服务需要基于 `隐私数据SDK` 开发，该服务与`MPC VM`关联起来，参与MPC计算。
+
+    快速进入[隐私数据服务](#%e9%9a%90%e7%a7%81%e6%95%b0%e6%8d%ae%e6%9c%8d%e5%8a%a1)
 
 - Data Source
 
@@ -35,8 +43,6 @@
 ## 快速开始 
 
 现在使用MPC领域的经典案例 [姚氏百万富翁问题](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_Problem) 开始隐私合约开发介绍。
-
-### 百万富翁问题
 
 **案例表述**：
 
@@ -48,58 +54,66 @@
 
 ### 搭建构建环境
 
-隐私合约工程的构建依赖以下几个组件，下面以Ubuntu16.04操作系统为例搭建构建环境：
+下面以Ubuntu16.04操作系统为例搭建构建环境，我们假设 ${privacy-contract-compiler} 目录为 Ubuntu 对应目录 `/home/platon/privacy-contract-compiler`，  {pWasm} 为 Ubuntu 对应目录 `/home/platon/pWasm` ，其中 `platon` 为当前登录用户。用户对应自己登录的用户即可。
+
+隐私合约工程的构建依赖以下几个组件：
 
 - PlatON 集群环境
 
-   隐私合约运行依赖于`PlatON` 网络[集群环境](%5bChinese-Simplified%5d-%e7%a7%81%e6%9c%89%e7%bd%91%e7%bb%9c#PlatON+%e9%9b%86%e7%be%a4%e7%8e%af%e5%a2%83)，提供区块链的核心功能，这时节点需要[启用 MPC 计算功能](%5bChinese-Simplified%5d-%e7%a7%81%e6%9c%89%e7%bd%91%e7%bb%9c#%e4%b8%ba%e8%8a%82%e7%82%b9%e5%90%af%e7%94%a8MPC%e5%8a%9f%e8%83%bd)。
+   隐私合约运行依赖于`PlatON` 网络集群环境，提供区块链的核心功能，想要让节点提供 MPC 计算能力必须启用MPC计算功能。
+
+   - 安装带 `MPC` 功能的 `platon` 可执行程序，查看 [安装指南]()；
+
+   - 集群环境搭建，查看 [PlatON 集群环境](%5bChinese-Simplified%5d-%e7%a7%81%e6%9c%89%e7%bd%91%e7%bb%9c#PlatON+%e9%9b%86%e7%be%a4%e7%8e%af%e5%a2%83)；
+
+   - 在节点启用 MPC 计算功能，查看[启用 MPC 计算功能](%5bChinese-Simplified%5d-%e7%a7%81%e6%9c%89%e7%bd%91%e7%bb%9c#%e4%b8%ba%e8%8a%82%e7%82%b9%e5%90%af%e7%94%a8MPC%e5%8a%9f%e8%83%bd)。
 
 - protobuf 3.5.2
 
-    在隐私合约中用[protobuf](https://github.com/protocolbuffers/protobuf) 来实现自定义结构体，并提供pb消息打包和解包能力。当前 protobuf 需为 `3.5.2` 版本，安装步骤如下：
+   在隐私合约中用 [protobuf](https://github.com/protocolbuffers/protobuf) 来实现自定义结构体，并提供pb消息打包和解包能力。当前 protobuf 需为 `3.5.2` 版本，安装步骤如下：
 
-```bash
-# 下载v3.5.2代码
-$ git clone https://github.com/protocolbuffers/protobuf.git --recursive
-$ cd protobuf
-$ git checkout v3.5.2
-# 编译安装
-$ mkdir -p build
-$ cd build && cmake ..
-$ sudo make && make install
-```
+   ```bash
+   # 下载v3.5.2代码
+   $ git clone https://github.com/protocolbuffers/protobuf.git --recursive
+   $ cd protobuf
+   $ git checkout v3.5.2
+   # 编译安装
+   $ mkdir -p build
+   $ cd build && cmake ..
+   $ sudo make && make install
+   ```
 
 - plang 编译器
 
-   `plang` 是`PlatON`定制的编译器，用来编译隐私合约生成 `Wasm智能合约` 源代码文件、JAVA代理程序。 安装 plang 请参考开源工程 [privacy-contract-compiler](https://github.com/PlatONnetwork/privacy-contract-compiler)。
+   `plang` 是`PlatON`定制的编译器，用来编译隐私合约生成 `Wasm智能合约` 源代码文件、JAVA代理程序。官网提供了 [privacy-contract-compiler](https://github.com/PlatONnetwork/privacy-contract-compiler#Build)  开源工具包，下载后解压到 ${privacy-contract-compiler} 目录，按照 **README** 安装即可。
 
-   > **提示：**   
-   >
-   > plang 编译器集成了llvm 和 clang 编译器源码包，运行时依赖于clang，它需要与clang 安装到同一个目录，一般将 plang 拷贝到 clang 所在的目录即可。
+   **注意：**
+
+   plang 编译器集成了 `llvm` 和 `clang 编译器` 源码包，运行时依赖于 clang ，它需要与 clang 安装到同一个目录。  
 
 - emp-tool 库
 
-   使用 `emp-tool` 提供核心的MPC计算对象，下载解压到合约开发目录。
+   使用  [emp-tool](https://github.com/PlatONnetwork/emp-tool) 提供核心的MPC计算对象，下载合约包使用以下命令。
 
-```bash
-$ git clone https://github.com/PlatONnetwork/emp-tool.git
-```
+   ```bash
+   $ git clone https://github.com/PlatONnetwork/emp-tool.git
+   ```
 
    emp-tool/include目录包含所需头文件：
 
-```bash
-include/
-├── batcher.h
-├── bit.h
-├── block.h
-├── comparable.h
-├── constants.h
-├── emp-tool.def
-├── float_circuit.h
-├── integer.h
-├── number.h
-└── swappable.h
-```
+   ```bash
+   include/
+   ├── batcher.h
+   ├── bit.h
+   ├── block.h
+   ├── comparable.h
+   ├── constants.h
+   ├── emp-tool.def
+   ├── float_circuit.h
+   ├── integer.h
+   ├── number.h
+   └── swappable.h
+   ```
 
 ### 隐私合约实现
 
@@ -130,31 +144,46 @@ bool YaoMillionairesProblem(int money1, int money2) {
     return ret >= 0;
 } 
 ```
-保存为文件`YaoMillionairesProblem.cpp`
+
+当前，隐私合约项目需要在 `plang` 项目 `make` 之后进入 `{privacy-contract-compiler}/build/bin` 目录下创建工程目录，这里为 `YaoProblem`。
+
+```bash
+$ pwd
+/home/platon/privacy-contract/privacy-contract-compiler/build/bin
+$ mkdir YaoProblem && cd YaoProblem
+```
+
+保存以上代码为文件`YaoMillionairesProblem.cpp`，将代码文件保存到 `YaoProblem` 目录下
+
+更多隐私合约开发细节，请参考：[深入理解隐私合约](_MPC-Dev-Guide)
 
 ### 隐私合约编译
 
-编译隐私合约前，拷贝emp-tool/include，plang到工作目录，查看工作区目录树类似如下：
+编译隐私合约前，拷贝 `emp-tool/include` 到工程目录 `YaoProblem`，查看工作区目录树类似如下：
 
 ```bash
 .
-├── include                                   # 头文件
-│   └── integer.h
+├── clang                                     # clang 编译器
 ├── plang                                     # plang编译器
-├── config.json                               # 配置文件
-└── YaoMillionairesProblem.cpp                # 隐私合约
+├── YaoProblem                                # 合约开发目录
+|   ├── config.json                           # 配置文件
+|   ├── YaoMillionairesProblem.cpp            # 隐私合约
+|   └── include                               # emp-tool库头文件
+|       ├── integer.h                         # 隐私计算对象头文件
+|       └── ...
+└── ...
 ```
 
 * `YaoMillionairesProblem.cpp` 此处拷入上述案例中的代码
-* `plang` 工具是可执行程序，用于编译算法
-* `config.json` 配置了两个参与方的基本信息，配置如下：
+* `plang` 编译器是编译出的可执行程序，用于编译算法
+* `config.json` 配置了两个`数据提供方`的基本信息。配置如下：
 
 ```json
 {
-	"invitor": "0x60ceca9c1290ee56b98d4e160ef0453f7c40d219",
+	"invitor": "0x9a568e649c3a9d43b7f565ff2c835a24934ba447",
 	"parties": [
-		"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219",
-		"0x3771c08952f96e70af27324de11bb380ec388ec3"
+		"0x9a568e649c3a9d43b7f565ff2c835a24934ba447",
+		"0xce3a4aa58432065c4c5fae85106aee4aef77a115"
 	],
 	"method-price": {
 		"YaoMillionairesProblem": 200000
@@ -164,35 +193,44 @@ bool YaoMillionairesProblem(int money1, int money2) {
 		"0x3771c08952f96e70af27324de11bb380ec388ec3": 2
 	},
 	"urls": {
-		"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219": "DirectNodeServer:default -h 10.10.8.155 -p 10001",
-		"0x3771c08952f96e70af27324de11bb380ec388ec3": "DirectNodeServer:default -h 10.10.8.155 -p 10002"
+		"0x60ceca9c1290ee56b98d4e160ef0453f7c40d219": "DirectNodeServer:default -h 127.0.0.1 -p 10001",
+		"0x3771c08952f96e70af27324de11bb380ec388ec3": "DirectNodeServer:default -h 127.0.0.1 -p 10002"
 	}
 }
 ```
 
 配置文件说明：
 
-* `invitor`      指定邀请方的钱包地址，是parties之一
-* `parties`      指定计算参与方的钱包地址，目前只能有两方
-* `method-price `   指定方法价格，为每个算法进行定价，示例中将算法`YaoMillionairesProblem`定价为 **200000**
-* `profit-rules`   指定计算结束后的分配规则，暂时按计算人数等比例分配
-* `urls`         指定计算参与方的通信地址。其中，DirectNodeServer固定，只需要修改ip与port即可，（ip和端口的要求）
+* `invitor`     计算邀请方钱包地址。parties 之一
+* `parties`     `数据提供方` 钱包地址列表，目前只支持两方参与
+* `method-price`    为每个算法进行定价，示例中将算法`YaoMillionairesProblem`定价为 **200000**
+* `profit-rules`    指定计算结束后的分配规则，暂时按计算人数等比例分配
+* `urls`    指定计算参与方MPC服务地址信息。其值为json对象，json对象的 key 为计算参与方地址；json对象的 value 为字符串，用来设置MPC服务地址信息，其中 `DirectNodeServer` 固定，`-h` 和 `-p` 分别为节点地址和 MPC 服务端口。MPC端口在[这里](%5bChinese-Simplified%5d-%e7%a7%81%e6%9c%89%e7%bd%91%e7%bb%9c#为节点启用MPC功能)设定。
 
 编译命令：
+
 ```shell
-$ ./plang ./YaoMillionairesProblem.cpp -config ./config.json -I ./include  
+$ ../plang ./YaoMillionairesProblem.cpp -config ./config.json -I ./include -mpcc YaoMillionairesContract.cpp
 ```
 
 终端输出：
 
+	debug digest:
+	 * IR NAME: MPCYaoMillionairesProblem
+	 * IR HASH: be4bfbbc708c5622e0ff6f274020d654
+	 * <p>
+	 * IR FUNC HASH(MD5)                 IR FUNC NAME            IR FUNC PROT
+	 * 0588f14217b11e0f77e50d03a88ba866  YaoMillionairesProblem  
+	
 	digest:
 	 * IR NAME: MPCYaoMillionairesProblem
-	 * IR HASH: 410bcb121d3904ad63dd6b94c6424f27
+	 * IR HASH: be4bfbbc708c5622e0ff6f274020d654
 	 * <p>
-	 * IR FUNC HASH(MD5)                 IR FUNC NAME
-	 * 0588f14217b11e0f77e50d03a88ba866  YaoMillionairesProblem
+	 * IR FUNC HASH(MD5)                 IR FUNC NAME            IR FUNC PROT
+	 * 0588f14217b11e0f77e50d03a88ba866  YaoMillionairesProblem  YaoMillionairesProblem(int,int)
 
-文件输出如下:
+输出文件如下:
+
 ```
 ├── code
 │   └── java
@@ -200,56 +238,107 @@ $ ./plang ./YaoMillionairesProblem.cpp -config ./config.json -I ./include
 │       ├── MPCYaoMillionairesProblem-README.TXT
 │       ├── ProxyYaoMillionairesProblem.java            # 给计算发起方使用
 │       └── ProxyYaoMillionairesProblem-README.TXT
-├── mpcc.cpp                                            # 生成WASM合约
-└── YaoMillionairesProblem.cpp.bc                       # 生成的ir二进制
+└── YaoMillionairesContract.cpp                           # 生成WASM合约，最终上链的合约文件
 ```
 
-注意：配置文件或隐私合约内容的更新，都需要重新编译。
+更多 `plang` 编译器使用详情，参考 [**Usage**](https://github.com/PlatONnetwork/privacy-contract-compiler#Usage)
 
-`plang`编译器详细使用，参考： [plang编译器使用手册](https://github.com/PlatONnetwork/wiki/wiki/_plang%e7%bc%96%e8%af%91%e5%99%a8%e4%bd%bf%e7%94%a8%e6%89%8b%e5%86%8c)
+**注意：配置文件或隐私合约代码的任何更新，都需要重新编译才能生效。**
 
 ### 隐私合约发布
 
-上一步编译获得的文件`mpcc.cpp`为`WASM`合约，需要经过进一步编译并发布到区块链上。
-具体请参考：[WASM合约使用手册](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D-Wasm%E5%90%88%E7%BA%A6%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)
+隐私合约作为提供隐私计算的链上服务，最终想要发布到 PlatON 网络，需先编译成 [WASM合约](%5bChinese-Simplified%5d-Wasm%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97#Wasm%e5%90%88%e7%ba%a6%e7%ae%80%e8%bf%b0) 文件，然后通过编译、发布 WASM 合约的方式才能最终实现隐私合约发布上链。
+
+下面简要说明在 Ubuntu 上发布编译生成的 Wasm 合约 `YaoMillionairesContract`，完成隐私合约发布流程。
+
+1. 下载 Ubuntu 版本 [Wasm合约开发包 ]() 并解压到 ${pWasm} 。若已下载，跳至下一步。
+
+2. 进入 ${pWasm} 目录，执行以下命令生成Wasm合约项目 `YaoProblem` 
+
+```bash
+$ cd {pWasm}
+$ ./script/autoproject.sh . YaoProblem
+```
+
+3. 拷贝隐私合约编译后的文件 `YaoMillionairesContract.cpp` 内容到 `{pWasm}/user/YaoProblem/YaoProblem.cpp`，然后进入 `{pWasm}/build` 编译
+
+```bash
+$ cp YaoMillionairesContract.cpp ${pWasm}/user/YaoProblem/YaoProblem.cpp
+$ cd {pWasm}/build
+$ make
+```
+
+3. 下载 Ubuntu 版本 [ctool 编译工具](https://download.platon.network/ctool-linux-amd64) ，拷贝到 `${pWasm}/build/user/YaoProblem` 目录，重命名为 ctool 。若目录中已存在 ctool 工具，跳至下一步。
+
+4. 创建 `config.json` 配置文件，配置当前合约发布的信息。此时，合约内容如下：
+
+```bash
+{
+  "url":"http://127.0.0.1:6789",
+  "gas":"0x333330",
+  "gasPrice":"0x333330",
+  "from":"0x9a568e649c3a9d43b7f565ff2c835a24934ba447"
+} 
+```
+**提示：**
+
+`from` 为 Wasm合约部署者钱包地址，**不强制需要**和隐私合约`数据提供方`相同。但 PlatON 隐私计算任务触发有两个前置条件：（1）节点具有MPC 计算能力；（2）数据提供方钱包在 MPC 计算节点上
+
+5. 连接 `http://127.0.0.1:6789` 节点，解锁 `0x9a568e649c3a9d43b7f565ff2c835a24934ba447` 账户
+
+```bash
+$ platon 
+> personal.unlockAccount("your-account")
+Unlock account 0x2d616026162ad2d513691b790806fa6f6bc3c2ef
+Passphrase:
+true
+```
+
+6. 发布 Wasm 合约
+
+```bash
+$ chmod u+x ctool
+$ ./ctool deploy --abi ./firstdemo.cpp.abi.json --code ./firstdemo.wasm --config ./config.json 
+```
 
 假定合约发布后的合约地址为：
 > 0x43355c787c50b647c425f594b441d4bd75198888
 
-更多隐私合约开发细节，请参考：[深入理解隐私合约](_MPC-Dev-Guide)
+***更多 Ubuntu 下 `Wasm 合约` 详情请参考 [Wasm合约开发指南](%5bChinese-Simplified%5d-Wasm%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97#%e7%bc%96%e8%af%91%e5%90%88%e7%ba%a6)***。
+
+## 隐私数据服务
 
 ### 隐私数据服务实现
 
-隐私数据服务接入涉及到两个参与计算节点，一个代表Alice, 一个代表Bob。以下步骤将以最简方式演示
-如何接入MPC-SDK，并最终打包为可执行的`Jar`程序。
+隐私服务`数据提供方`提供隐私数据服务，需要基于 `隐私数据SDK` 开发服务程序。服务程序接入涉及到两个 MPC 计算节点，一个代表 `Alice` ，一个代表 `Bob` 。两个节点分别存储 `数据提供方` 钱包地址。此处 `Alice` 钱包地址为：`0x9a568e649c3a9d43b7f565ff2c835a24934ba447`，`Bob` 钱包地址为：`0xce3a4aa58432065c4c5fae85106aee4aef77a115`。
 
-此步需要动手完成部分编码以便对输入的获取方式进行定义，目前只提供java版本的SDK，读者需具备一定的java编程基础。
+接入以下步骤将以最简方式演示如何接入MPC-SDK，目前只提供 java 版本，因此读者需具备一定的 java 编程基础。另外这一步需要手工完成部分编码以便对输入的获取方式进行定义，并最终打包为可执行的`Jar`程序。
 
-* 创建普通的Java Maven工程，修改`pom.xml`,添加maven仓库地址
+* 创建普通的Java Maven工程，修改`pom.xml`，添加maven仓库地址
 
 ```xml
-    <repositories>
-        <repository>
-            <id>juzixmaven</id>
-            <name>juzix maven</name>
-            <url>http://sdk.juzix.net/content/groups/public/</url>
-        </repository>
-    </repositories>
+<repositories>
+    <repository>
+        <id>juzixmaven</id>
+        <name>juzix maven</name>
+        <url>https://sdk.platon.network/nexus/content/groups/public/</url>
+    </repository>
+</repositories>
 ```
 
 * 引入`mpc-data-sdk`依赖
 
 ```xml
 <dependency>
-	<groupId>net.platon.mpc</groupId>
-	<artifactId>mpc-data-sdk</artifactId>
-	<version>1.0</version>
+    <groupId>net.platon.mpc</groupId>
+    <artifactId>mpc-data-sdk</artifactId>
+    <version>1.0</version>
 </dependency>
 ```
 
 * 编写代码
 
-将`Plang`编译之后生成java代码中`MPCYaoMillionairesProblem.java`放入`net.platon.vm.mpc`包下，
+将`Plang`编译之后生成 java 代码中 `MPCYaoMillionairesProblem.java` 放入 `net.platon.vm.mpc` 包下，
 并实现`inputImpl`方法。`不要修改包名！！！`。`ProxyYaoMillionairesProblem.java`在发起计算时需要使用。
 
 Alice方只需要实现`MPCYaoMillionairesProblem_YaoMillionairesProblem_int_int_01`中的方法即可，如下：
@@ -376,6 +465,9 @@ $ java -jar mpc-data-sdk-client2-1.0-SNAPSHOT.jar --walletPath=./config/3771c089
 ```
 
 **注意：Alice方和Bob方的启动没有先后顺序。**
+
+
+## 隐私应用客户端
 
 ### 隐私应用客户端实现
 
