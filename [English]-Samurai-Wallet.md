@@ -51,12 +51,6 @@ At present，Samurai can run on Windows and Linux, please click [here](https://g
 + **Brief installation instruction on Linux:**
 
 ```
-Installation instruction of .deb file.
-1.Find the corresponding Samurai package, such as Samurai. deb, and download it to a directory.
-2.Open the terminal and make 'su' be the root user.
-3.Enter the directory where the package is located.
-4.Execute `sudo dpkg-i Samurai.deb' to finish the installation.
-
 Installation instruction of tar.xz package.
 1.Download Linux Samurai package,such as Samurai-Linux64.tar.xz
 2.Right click to extract the installation package.
