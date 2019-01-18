@@ -18,13 +18,11 @@ There are four ways of installation on Ubuntu:
 
 ### Installing official binary 
 
-The official binary package file download link for ubuntu version is: [https://download.platon.network/platon-linux-amd64-full.tar.gz](https://download.platon.network/platon-linux-amd64-full.tar.gz)
+The official binary package file download link for ubuntu version is: [https://download.platon.network/platon-ubuntu-amd64-bin.tar.gz](https://download.platon.network/platon-ubuntu-amd64-bin.tar.gz)
 
 ```bash
-# download package
-$ wget https://download.platon.network/platon-linux-amd64-full.tar.gz
-# extract files
-$ tar -xvzf platon-linux-amd64-full.tar.gz
+$ wget https://download.platon.network/platon-ubuntu-amd64-bin.tar.gz
+$ tar -xvzf platon-ubuntu-amd64-bin.tar.gz
 ```
 The extracted files should be as following:
 - `platon` client executable file
@@ -34,9 +32,9 @@ The extracted files should be as following:
 
 Add PPA to your system and update：
 
-```bash
+```
 # add PPA
-$ sudo add-apt-repository ppa:yyl123456/platon-mpc-vm
+$ sudo add-apt-repository ppa:platonnetwork/platon
 $ sudo apt-get update
 
 # install platon
@@ -55,7 +53,6 @@ $ wget https://download.platon.network/platon-all-ubuntu-amd64.deb
 
 # install
 $ sudo dpkg -i platon-all-ubuntu-amd64.deb
-
 ```
 
 After the installation, the binaries and other components of the package should be installed to `/usr/bin/PlatON/`
