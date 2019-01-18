@@ -19,8 +19,8 @@
 **Interact with PlatON**
 - [Javascript SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20JS%20SDK)
 - [Java&Android SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Java%20SDK)
-- Python SDK
 - iOS SDK
+- Python SDK
 
 **Technologies**
 - [Webassebly on PlatON](https://github.com/PlatONnetwork/wiki/wiki/_PlatON-WebAssembly)
