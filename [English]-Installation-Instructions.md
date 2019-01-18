@@ -1,4 +1,4 @@
-**This document provides `PlatON` installation in different environments， After installation, you can refer to the document [Private Network](#https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D-%E7%A7%81%E6%9C%89%E7%BD%91%E7%BB%9C) to start the node。**
+**This document provides `PlatON` installation in different environments， After installation, you can refer to the document [Private Network](https://github.com/PlatONnetwork/wiki/wiki/%5BEnglish%5D-Private-Networks) to start the node。**
 
 Follow the appropriate link below to find installation instructions for your platform.
 + Installation Instructions for Linux/Unix
@@ -173,8 +173,6 @@ choco install mingw
 Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. 
 
 #### 3. Get `PlatON` source code
-
-在当前`%GOPATH&`目录下创建`src/github.com/PlatONnetwork/`和`bin`目录，在`PlatONnetwork`目录下克隆`PlatON-GO`的源码:
 
 Create `src/github.com/PlatONnetwork/` and `bin` directories under the current `%GOPATH%` directory and clone the source code of `PlatON-GO` under the `PlatONnetwork` directory:
 ```
