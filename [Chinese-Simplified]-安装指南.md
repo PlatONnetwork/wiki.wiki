@@ -56,10 +56,10 @@ $ sudo apt-get install platon-all
 
 ```bash
 # 下载安装包 
-$ wget https://download.platon.network/0.3/platon-ubuntu-amd64-0.3.0.dep
+$ wget https://download.platon.network/0.3/platon-ubuntu-amd64-0.3.0.deb
 
 # 安装
-$ sudo dpkg -i platon-ubuntu-amd64-0.3.0.dep
+$ sudo dpkg -i platon-ubuntu-amd64-0.3.0.deb
 ```
 
 安装完成后，可执行程序将安装到： `/usr/bin/`

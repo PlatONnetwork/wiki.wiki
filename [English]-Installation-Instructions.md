@@ -50,10 +50,10 @@ Download the `.deb` package and then install.
 
 ```bash
 # download
-$ wget https://download.platon.network/0.3/platon-ubuntu-amd64-0.3.0.dep
+$ wget https://download.platon.network/0.3/platon-ubuntu-amd64-0.3.0.deb
 
 # install
-$ sudo dpkg -i platon-ubuntu-amd64-0.3.0.dep
+$ sudo dpkg -i platon-ubuntu-amd64-0.3.0.deb
 ```
 
 After the installation, the binaries and other components of the package should be installed to `/usr/bin/`
