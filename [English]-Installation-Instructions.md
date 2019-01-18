@@ -18,15 +18,16 @@ There are four ways of installation on Ubuntu:
 
 ### Binary package based installation
 
-The official binary package file download link for ubuntu is: [https://download.platon.network/platon-ubuntu-amd64-bin.tar.gz](https://download.platon.network/platon-ubuntu-amd64-bin.tar.gz)
+The official binary package file download link for ubuntu is：[https://download.platon.network/0.3/platon-ubuntu-amd64-0.3.0.tar.gz](https://download.platon.network/0.3/platon-ubuntu-amd64-0.3.0.tar.gz)
 
 ```bash
-$ wget https://download.platon.network/platon-ubuntu-amd64-bin.tar.gz
-$ tar -xvzf platon-ubuntu-amd64-bin.tar.gz
+$ wget https://download.platon.network/0.3/platon-ubuntu-amd64-0.3.0.tar.gz
+$ tar -xvzf platon-ubuntu-amd64-0.3.0.tar.gz
 ```
 The extracted files should be as following:
 - `platon` client executable file
 - `ethkey` key generator
+- `ctool`  wasm contract deploy kit
 
 ### PPA based installation
 
@@ -49,10 +50,10 @@ Download the `.deb` package and then install.
 
 ```bash
 # download
-$ wget https://download.platon.network/platon-all-ubuntu-amd64.deb
+$ wget https://download.platon.network/0.3/platon-ubuntu-amd64-0.3.0.dep
 
 # install
-$ sudo dpkg -i platon-all-ubuntu-amd64.deb
+$ sudo dpkg -i platon-ubuntu-amd64-0.3.0.dep
 ```
 
 After the installation, the binaries and other components of the package should be installed to `/usr/bin/`
@@ -110,7 +111,7 @@ $ cd PlatON-Go
 $ find ./build -name "*.sh" -exec chmod u+x {} \;
 $ make all-with-mpc
 ```
-After compilation, the `platon`and `ethkey` executable files will be generated in the `PlatON-Go/build/bin` directory.
+After compilation, the `platon`、 `ethkey` and `ctool` executable files will be generated in the `PlatON-Go/build/bin` directory，and then copy these executable files to your own working directory.
 
 >**Hint**：
 >MPC is secure multi-party computing feature supported by the Platon platform for privacy calculations. **Only Ubuntu supported now**. For more information about MPC, please refer [Reference](https://github.com/PlatONnetwork/wiki/wiki/%5BEnglish%5D-PlatON-Privacy-Contract-Guide)
@@ -125,18 +126,21 @@ The Windows environment supports three installation modes:
 
 ### Binary package based installation
 
-Windows version of the Platon binary download link is: [https://download.platon.network/platon-windows-amd64-bin.zip](https://download.platon.network/platon-windows-amd64-bin.zip) download. No installation is required after downloading, and it can be used directly by decompression.
+Windows version of the Platon binary download link is: [https://download.platon.network/0.3/platon-windows-x86_64-0.3.0.zip](https://download.platon.network/0.3/platon-windows-x86_64-0.3.0.zip) download. No installation is required after downloading, and it can be used directly by decompression.
 
 The extracted files should be as following:
 - `platon` client executable file
 - `ethkey` key generator
+- `ctool`  wasm contract deploy kit
 
 ### Installation via Chocolatey
+
+We use the Chocolatey package manager to install the required build tools. If you don't have Chocolatey, follow the instructions on [https://chocolatey.org](https://chocolatey.org).
 
 Start PowerShell as an administrator and install Platon using the choco command:
 
 ```
-choco install platon --version=0.2.0
+choco install platonnetwork --version=0.3.0
 ```
 
 You will find `platon`,`ethkey` in the default installation path `C:\ProgramData\chocolatey\bin`.
@@ -150,11 +154,8 @@ The Windows build environment requires:
 
 > Note: You can install the above compilation environment by yourself. Before compiling the `Platon` source code, make sure that the above environment works properly. The `chocolatey` installation can also be used, referring to the following ways:
 
-#### 1. Install chocolatey 
 
- We use the Chocolatey package manager to install the required build tools. If you don't have Chocolatey, follow the instructions on [Chocolatey](https://chocolatey.org).
-
-#### 2. Install compilation environment
+#### 1. Install compilation environment
 
 Start PowerShell as an administrator and install Platon using the choco command:
 
@@ -169,14 +170,14 @@ choco install mingw
 
 Most of the software installed with the Chocolatey package manager use the default installation path, although some publishers override the default settings in their software. Installing these packages will modify the PATH environment variable. The final installation path can be found in PATH. 
 
-#### 3. Get `PlatON` source code
+#### 2. Get `PlatON` source code
 
 Create `src/github.com/PlatONnetwork/` and `bin` directories under the current `%GOPATH%` directory and clone the source code of `PlatON-GO` under the `PlatONnetwork` directory:
 ```
 git clone https://github.com/PlatONnetwork/PlatON-Go.git
 ```
 
-#### 4. Compile
+#### 3. Compile
 
 Execute the compilation command under the source directory `PlatON-GO`, as follows:
 
@@ -184,4 +185,4 @@ Execute the compilation command under the source directory `PlatON-GO`, as follo
 go run build/ci.go install ./cmd/platon
 ```
 
-After compilation, the `platon` and `ethkey` executable files will be generated in the `PlatON-Go/build/bin` directory.
+After compilation, the `platon`、 `ethkey` and `ctool` executable files will be generated in the `PlatON-Go/build/bin` directory，and then copy these executable files to your own working directory.
