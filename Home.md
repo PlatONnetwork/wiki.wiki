@@ -26,8 +26,8 @@ PlatON Clients and Tools include:
 - [pWASM-compiler](https://github.com/PlatONnetwork/pWASM-compiler), the compiler for PWasm
 - [pWASM-abigen](https://github.com/PlatONnetwork/pWASM-abigen), ABI code and data generator for pWASM VM
 - [Samurai](https://github.com/PlatONnetwork/Samurai), the Electron host for PlatON Wallet app
-- [ATON iOS], PlatON Wallet app for iOS device
-- [ATON Andriod], PlatON Wallet app for Andriod device
+- [ATON iOS](https://github.com/PlatONnetwork/ATON-iOS), PlatON Wallet app for iOS device
+- [ATON Andriod](https://github.com/PlatONnetwork/ATON-Android), PlatON Wallet app for Andriod device
 
 ## Don't get lost
 
