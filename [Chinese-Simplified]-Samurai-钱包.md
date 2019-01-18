@@ -34,12 +34,15 @@ Windows安装程序下载后，双击安装程序并按照说明进行操作。�
 
 
 ### Linux安装
-```
+
 tar.xz源代码包安装说明：
+
 1.下载Linux版Samurai安装包，如：Samurai-Linux64.tar.xz
+
 2.右键解压安装包
+
 3.进入解压的文件夹，双击可执行文件Samurai即可打开客户端
-```
+
 ## 如何使用Samurai
 
 ### 网络初始化
