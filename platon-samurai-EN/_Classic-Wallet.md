@@ -21,6 +21,7 @@
 
 
 ## <a name="import_wallet"></a>How to import & restore a wallet
+
  After replacing the computer or re-installing the system, it is mandatory to import or restore the existing wallet to the new installed client, as following: 
 
 1.On client’s [Wallet] home page, click [Import Wallet], as below:
@@ -48,6 +49,7 @@ Click [Mnemonic Phrase] tap, input the wallet’s mnemonic phrase, set new [wall
 
 
 ## <a name="send_recv_atp"></a>How to send and receive funds
+
 - **Send Energon**
 
 1.On the home page of [Wallet], select a  Wallet , The client will navigate to the [Wallet Detail] page, Click [Send], the client switches to the page as shown below:
@@ -80,7 +82,7 @@ In order to experience the function of the latest version, you need:
 
 ![Image text](./platon-samurai-EN/image/Keystore_address.png)
 
-2.Click [here](https://download.platon.network/Samurai-windows-amd64.exe) to download the latest installer and reinstall it.
+2.Click [here](https://download.platon.network/0.3/samurai-windows-x86_64-0.3.0.zip) to download the latest installer and reinstall it.
 
 3.After Installation, re-create your wallet and re-apply for the test Energon through [test Energon application channel](https://developer.platon.network/#/).
 
