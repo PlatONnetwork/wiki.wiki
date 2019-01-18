@@ -2,24 +2,11 @@
 
 设置前确保已经按照[PlatON安装指南]([Chinese-Simplified]%20安装指南)安装好PlatON。
 
-本文假设Ubuntu环境下工作目录为 `~/platon-node` ，Windows环境下工作目录为 `D:\platon-node`，请确保将 ***PlatON安装指南*** 中生成的`platon`程序已经拷贝到工作目录。注意后续均在工作目录下进行。
+本文假设Ubuntu环境下工作目录为 `~/platon-node` ，Windows环境下工作目录为 `D:\platon-node`。注意后续均在工作目录下进行。
 
 ## 单节点环境
 
-1.从[这里](https://download.platon.network/ethkey-windows-amd64.exe)下载对应平台的公私钥对生成工具`ethkey`到工作目录
-
-- Windows通过浏览器下载后修改文件名
-```
-D:\platon-node> move ethkey-windows-amd64.exe ethkey.exe
-```
-
-- Ubuntu命令行
-```
-$ wget https://download.platon.network/ethkey-linux-amd64
-$ mv ethkey-linux-amd64 ethkey
-```
-
-2.运行公私钥对生成工具`ethkey`生成节点ID和节点私钥
+1.运行公私钥对生成工具`ethkey`生成节点ID和节点私钥
 
 - Windows命令行：
 ```
@@ -39,7 +26,7 @@ PublicKey : 8917c748513c23db46d23f531cc083d2f6001b4cc2396eb8412d73a3e4450ffc5f52
 ```
 PublicKey是我们需要的 ***节点ID***， PrivateKey是对应的 ***节点私钥*** 。
 
-3.生成coinbase账户（coinbase账户是矿工的钱包地址， 即当前出块的gas和增发奖励应该给到矿工指定的coinbase地址，对于创世区块，由于没有矿工，这个地址应该为0x0000000000000000000000000000000000000000），为方便测试，可以在创世区块为该账户预先分配一定的Energon
+2.生成coinbase账户（coinbase账户是矿工的钱包地址， 即当前出块的gas和增发奖励应该给到矿工指定的coinbase地址，对于创世区块，由于没有矿工，这个地址应该为0x0000000000000000000000000000000000000000），为方便测试，可以在创世区块为该账户预先分配一定的Energon
 
 - Windows命令行：
 ```
@@ -64,7 +51,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 ```
 记下生成的**Address**
 
-4.生成创世块配置文件`platon.json`
+3.生成创世块配置文件`platon.json`
 
 从[这里](https://download.platon.network/platon.json)下载创世配置文件模板`platon.json`保存到工作目录下，修改 `your-node-pubkey` 为第2步生成的 ***节点ID*** ，使本地节点成为共识节点参与共识。修改 `your-account-address` 为第3步生成的 ***Address***。`platon.json`内容如下：
 ```
@@ -99,7 +86,7 @@ Address: {566c274db7ac6d38da2b075b4ae41f4a5c481d21}
 }
 ```
 
-5.生成节点私钥文件
+4.生成节点私钥文件
 
 注意echo命令行参数为节点私钥，需要替换成第2步生成的 ***节点私钥***。
 
@@ -117,7 +104,7 @@ $ echo "1abd1200759d4693f4510fbcf7d5caad743b11b5886dc229da6c0747061fca36" > ./da
 $ cat ./data/platon/nodekey
 ```
 
-6.根据创世配置文件初始化创世信息
+5.根据创世配置文件初始化创世信息
 
 - Windows命令行：
 ```
@@ -133,7 +120,7 @@ $ ./platon --datadir ./data init platon.json
 Successfully wrote genesis state
 ```
 
-7.启动节点
+6.启动节点
 
 - Windows命令行：
 ```
@@ -162,7 +149,7 @@ $ ./platon --identity "platon" --datadir ./data --port 16789 --rpcaddr 0.0.0.0 -
 
 至此我们就搭建好了一个拥有单节点的 PlatON 私有网络。网络名称为 `platon`， 网络 `ID` 为`100`，你可以在你的私有 `PlatON` 网络中像在公网一样的单节点中执行任何操作。
 
-8.后台不挂起运行
+7.后台不挂起运行
 一般情况下，platon 进程一直在前台进行，这样我们就不能进行其他操作了，并且如果中途退出该终端，程序将退出。
 
 Ubuntu下以nohup方式启动程序：
@@ -342,7 +329,7 @@ $ nohup ./platon ... --nodekey "./data1/platon/nodekey" >> node1.log 2>&1 &
 
 MPC 计算功能是PlatON 平台支持的安全多方计算功能，为实现隐私计算提供基础设施。更多MPC相关请[参考这里](%5bChinese-Simplified%5d-%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97)。**MPC计算功能仅能在[集群环境](#PlatON-%e9%9b%86%e7%be%a4%e7%8e%af%e5%a2%83)下启用，并且当前只支持 Ubuntu 系统。**
 
-如需要使用MPC计算功能，首先务必确保是用[源码编译安装](%5bChinese-Simplified%5d-%e5%ae%89%e8%a3%85%e6%8c%87%e5%8d%97#%e6%ba%90%e7%a0%81%e7%bc%96%e8%af%91%e5%ae%89%e8%a3%85)带 `MPC` 功能的 `platon` 二进制可执行程序。并且下载配置了 [mpclib](https://download.platon.network/mpclib.tar.gz) 依赖库文件。
+如需要使用MPC计算功能，首先务必确保是用[源码编译安装](%5bChinese-Simplified%5d-%e5%ae%89%e8%a3%85%e6%8c%87%e5%8d%97#%e6%ba%90%e7%a0%81%e7%bc%96%e8%af%91%e5%ae%89%e8%a3%85)带 `MPC` 功能的 `platon` 二进制可执行程序。并且下载配置了 mpclib 依赖库文件。
 
 在启动节点时还需要如下操作：
 
@@ -351,30 +338,6 @@ MPC 计算功能是PlatON 平台支持的安全多方计算功能，为实现隐
 ```bash
 $ env | grep LD_LIBRARY_PATH
 LD_LIBRARY_PATH=/home/platon/platon-node/mpclib
-```
-
-若没有配置需按以下步骤配置:
-
-- 下载 MPC 计算依赖库 [mpclib](https://download.platon.network/mpclib.tar.gz) 到启动节点的服务器，保存文件在节点路径 `~/platon-node/` 下，解压文件。
-
-```bash
-$ pwd
-/home/platon/platon-node
-$ tar -xzvf mpclib.tar.gz
-```
-
-- 解压后，在`~/platon-node/` 路径下出现 mpclib 文件夹。
-
-- 使用root用户或者sudo权限打开profile文件
-
-```bash
-$ vi /etc/profile
-```
-
-- 添加环境变量，其中，`XXXX` 在本机为 platon 用户。开发者需改为自己登录的用户。
-
-```bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
 ```
 
 2.MPC计算服务通信使用单独的端口，默认为8201。若在一台机器上启用多个计算节点，需启用 `--mpc.ice` 选项，以显式声明的方式开启MPC计算功能
