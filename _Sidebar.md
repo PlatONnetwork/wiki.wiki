@@ -19,7 +19,7 @@
 **Interact with PlatON**
 - [Javascript SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20JS%20SDK)
 - [Java&Android SDK](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Java%20SDK)
-- iOS SDK
+- [iOS SDK](https://github.com/PlatONnetwork/wiki/wiki/%5BChinese-Simplified%5D-Swift-SDK)
 - Python SDK
 
 **Technologies**
