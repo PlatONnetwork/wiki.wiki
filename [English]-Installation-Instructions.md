@@ -136,7 +136,7 @@ The extracted files should be as following:
 Start PowerShell as an administrator and install Platon using the choco command:
 
 ```
-choco install platon
+choco install platon --version=0.2.0
 ```
 
 You will find `platon`,`ethkey` in the default installation path `C:\ProgramData\chocolatey\bin`.

@@ -144,7 +144,7 @@ Windows版本的`platon`二进制文件下载地址：[https://download.platon.n
 用管理员身份启动`PowerShell`,然后使用`choco`命令安装`platon`：
 
 ```
-C:\Users\PlatON> choco install platon --version=0.2.0
+choco install platon --version=0.2.0
 ```
 `platon`,`ethkey`等将默认被安装到`C:\ProgramData\chocolatey\bin`目录。
 

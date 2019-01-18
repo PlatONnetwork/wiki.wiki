@@ -44,7 +44,7 @@ At present，Samurai can run on Windows and Linux, please click [here](https://g
 
 
 
-![Image text](./_platon-samurai-EN/image/Keystore_address.png)
+![Image text](./platon-samurai-EN/image/Keystore_address.png)
 
 
 
