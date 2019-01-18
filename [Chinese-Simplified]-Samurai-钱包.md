@@ -44,7 +44,6 @@ deb文件安装说明：
 
 tar.xz源代码包安装说明：
 
-tar.xz源代码包安装说明：
 下载Linux版Samurai安装包，如：Samurai-Linux64.tar.xz
 右键解压安装包
 进入解压的文件夹，双击可执行文件Samurai即可打开客户端
