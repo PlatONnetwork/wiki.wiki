@@ -41,7 +41,7 @@ $ sudo apt-get update
 $ sudo apt-get install platon-all
 ```
 
-After the installation, the binaries and other components of the package should be installed to `/usr/bin/PlatON/`
+After the installation, the binaries and other components of the package should be installed to `/usr/bin/`
 
 ### Installing using debian package 
 
@@ -55,7 +55,7 @@ $ wget https://download.platon.network/platon-all-ubuntu-amd64.deb
 $ sudo dpkg -i platon-all-ubuntu-amd64.deb
 ```
 
-After the installation, the binaries and other components of the package should be installed to `/usr/bin/PlatON/`
+After the installation, the binaries and other components of the package should be installed to `/usr/bin/`
 
 ### Installing from source
 
