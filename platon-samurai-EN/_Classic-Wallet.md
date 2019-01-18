@@ -75,7 +75,9 @@ The page display the wallet’s [QR Code of Address], [Address], provide them to
 ## <a name="why_is_cleard"></a>Why is the test Energon in the wallet cleard
 
 During your use, if you find that your wallet's test Energon has been cleared for no reason, don't be nervous. Samurai is still in the beta. When its version is greatly updated, the data of test chain will be removed. This means that your wallet test Energon will also be cleared. We apologize for the inconvenience and bad experience of using it.
+
 But it also indicate that Samurai has taken another big step forward. Samurai continues to iterate and optimize, and is committed to providing you with more basic and rich application functions. We hope to get your continuous attention and experience.
+
 In order to experience the function of the latest version, you need:
 
 1.Uninstall the Samurai client, then delete the saving folder of your wallets, as shown in the following figure:
